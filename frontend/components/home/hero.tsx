@@ -11,8 +11,8 @@ export default function Hero() {
       {/* ========================================================= */}
       {/* MOBILE HERO VIEW (Matches user design 100% on < md screens) */}
       {/* ========================================================= */}
-      <section className="relative w-full bg-[#04422B] overflow-hidden select-none md:hidden">
-        <div className="relative w-full max-w-[540px] mx-auto aspect-[646/1024]">
+      <section className="relative w-full bg-[#04422B] overflow-hidden select-none md:hidden pt-[60px] sm:pt-[70px]">
+        <div className="relative w-full max-w-[540px] mx-auto aspect-[646/1024] min-h-[580px]">
           {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
             src="/images/hero/hero-mobile-art.jpg"
@@ -20,20 +20,20 @@ export default function Hero() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top select-none z-0"
+            className="object-cover object-bottom select-none z-0"
           />
 
-          {/* Foreground Text & CTA Button positioned under navbar */}
-          <div className="relative z-10 px-6 sm:px-8 pt-18 sm:pt-20 max-w-[90%] sm:max-w-[85%]">
+          {/* Foreground Text & CTA Button */}
+          <div className="relative z-10 px-6 sm:px-8 pt-7 sm:pt-9 max-w-[92%] sm:max-w-[85%]">
             <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
               Horizontal Directional Drilling in Oman
             </p>
-            <h1 className="text-[24px] sm:text-[28px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
+            <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-5 drop-shadow-md">
               Innovative Trenchless Solutions for Modern Infrastructure.
             </h1>
             <Link
               href="#contact"
-              className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-4 py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+              className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
             >
               <span>Free Consultation</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
