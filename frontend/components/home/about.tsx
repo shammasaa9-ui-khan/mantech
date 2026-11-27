@@ -1,79 +1,67 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import { aboutData, AboutData } from "@/data/home/aboutData";
 
 interface AboutProps {
   data?: AboutData;
 }
 
+const heroSlides = [
+  {
+    src: "/images/hero/hero1.png",
+    alt: "HDD Pipeline Construction 1",
+    tag: "Trenchless Drilling",
+  },
+  {
+    src: "/images/hero/hero2.png",
+    alt: "HDD Pipeline Construction 2",
+    tag: "Underground Infrastructure",
+  },
+  {
+    src: "/images/hero/hero3.png",
+    alt: "HDD Pipeline Construction 3",
+    tag: "Heavy Equipment & Precision",
+  },
+];
+
 export default function About({ data = aboutData }: AboutProps) {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 3800);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const goToPrev = () => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const goToNext = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  };
+
   return (
     <section
       id="about"
-      className="relative w-full bg-[#083C2F] text-[#FAF3DF] pt-0 pb-14 sm:pb-16 lg:pb-20 overflow-hidden"
+      className="relative w-full bg-[#083C2F] text-[#FAF3DF] pt-6 pb-16 sm:pb-20 lg:pb-24 overflow-hidden"
     >
-      {/* Keyframe Animations for Physics-based Sway & Realistic Bulb Illumination (കത്തുന്നതുപോലെ) */}
-      <style>{`
-        @keyframes bulbPendulum {
-          0% {
-            transform: rotate(-2.4deg);
-          }
-          50% {
-            transform: rotate(2.4deg);
-          }
-          100% {
-            transform: rotate(-2.4deg);
-          }
-        }
-        @keyframes bulbIllumination {
-          0%, 100% {
-            filter: brightness(1.15) drop-shadow(0 0 18px rgba(255, 180, 0, 0.75)) drop-shadow(0 0 45px rgba(255, 120, 0, 0.5)) drop-shadow(0 0 85px rgba(255, 80, 0, 0.3));
-          }
-          30% {
-            filter: brightness(1.24) drop-shadow(0 0 26px rgba(255, 200, 40, 0.9)) drop-shadow(0 0 58px rgba(255, 140, 0, 0.65)) drop-shadow(0 0 100px rgba(255, 100, 0, 0.4));
-          }
-          65% {
-            filter: brightness(1.18) drop-shadow(0 0 20px rgba(255, 185, 20, 0.8)) drop-shadow(0 0 48px rgba(255, 130, 0, 0.55)) drop-shadow(0 0 90px rgba(255, 85, 0, 0.35));
-          }
-          85% {
-            filter: brightness(1.28) drop-shadow(0 0 32px rgba(255, 220, 60, 0.95)) drop-shadow(0 0 70px rgba(255, 150, 0, 0.75)) drop-shadow(0 0 125px rgba(255, 110, 0, 0.5));
-          }
-        }
-        @keyframes coreFlicker {
-          0%, 100% {
-            opacity: 0.75;
-            transform: translate(-50%, -50%) scale(0.96);
-          }
-          50% {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1.1);
-          }
-        }
-        @keyframes lightBeamPulse {
-          0%, 100% {
-            opacity: 0.4;
-            transform: translate(-50%, -50%) scale(0.92);
-          }
-          50% {
-            opacity: 0.7;
-            transform: translate(-50%, -50%) scale(1.08);
-          }
-        }
-      `}</style>
-
       {/* Atmospheric background highlights */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FAF3DF]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Column: Text Content */}
-          <div className="lg:col-span-7 flex flex-col justify-center pt-6 sm:pt-8 lg:pt-10">
+          <div className="lg:col-span-7 flex flex-col justify-center">
             {/* Tagline / Subtitle with Accent Underline */}
             <div className="inline-block mb-3">
               <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#FAF3DF]/80">
@@ -134,46 +122,85 @@ export default function About({ data = aboutData }: AboutProps) {
             </div>
           </div>
 
-          {/* Right Column: Luminous Glowing Bulb (കത്തുന്നതുപോലെ) */}
-          <div className="lg:col-span-5 relative flex justify-center items-start pt-0">
-            {/* Suspended Light Unit with smooth pendulum swing anchored at top */}
+          {/* Right Column: Hero Image Slider Box (Replaces Bulb) */}
+          <div className="lg:col-span-5 relative flex justify-center items-center">
+            {/* Ambient Back Glow */}
+            <div className="absolute -inset-2 bg-gradient-to-tr from-amber-400/20 via-[#FAF3DF]/10 to-emerald-500/20 rounded-[32px] blur-xl opacity-70 pointer-events-none" />
+
+            {/* Slider Frame */}
             <div
-              className="relative flex flex-col items-center origin-top will-change-transform"
-              style={{
-                animation: "bulbPendulum 5.5s ease-in-out infinite",
-              }}
+              className="relative w-full max-w-[460px] aspect-[4/3] sm:aspect-[14/11] rounded-[28px] overflow-hidden border-2 border-[#FAF3DF]/25 shadow-2xl shadow-black/50 bg-[#062F25] group select-none"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
             >
-              {/* Ceiling socket mount cap fixed directly at the top junction */}
-              <div className="w-6 h-2 bg-zinc-800 border-b border-white/20 rounded-b-xs shadow-md z-30 -mb-0.5" />
+              {/* Slides */}
+              {heroSlides.map((slide, index) => {
+                const isActive = index === currentSlide;
+                return (
+                  <div
+                    key={slide.src}
+                    className={`absolute inset-0 transition-all duration-700 ease-out ${
+                      isActive
+                        ? "opacity-100 scale-100 pointer-events-auto"
+                        : "opacity-0 scale-105 pointer-events-none"
+                    }`}
+                  >
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 460px"
+                      priority={index === 0}
+                      className="object-cover object-center"
+                    />
 
-              {/* Bulb Container with Realistic Incandescent Light Illumination */}
-              <div className="relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px] flex justify-center">
-                {/* 1. Bright Golden Core Filament Radiance */}
-                <div
-                  className="absolute top-[62%] left-1/2 w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-amber-400 via-yellow-200 to-amber-500 blur-2xl pointer-events-none z-0"
-                  style={{ animation: "coreFlicker 3.2s ease-in-out infinite" }}
-                />
+                    {/* Gradient Overlay for Cinematic Depth */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
-                {/* 2. Wide Ambient Room Light Spill */}
-                <div
-                  className="absolute top-[60%] left-1/2 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-r from-amber-500/35 via-orange-500/18 to-transparent blur-3xl pointer-events-none z-0"
-                  style={{ animation: "lightBeamPulse 4.5s ease-in-out infinite" }}
-                />
+                    {/* Slide Tag Badge */}
+                    <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 z-20">
+                      <span className="inline-block bg-[#083C2F]/90 backdrop-blur-md text-[#FAF3DF] border border-[#FAF3DF]/30 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                        {slide.tag}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
 
-                {/* 3. The Lit Bulb Image with Multi-layer Incandescent Glow */}
-                <div className="relative z-10 w-full flex justify-center">
-                  <Image
-                    src={data.image}
-                    alt={data.imageAlt}
-                    width={1024}
-                    height={1536}
-                    priority
-                    className="w-full h-auto max-w-[270px] sm:max-w-[310px] lg:max-w-[350px] object-contain transition-transform duration-300 hover:scale-[1.03] cursor-pointer"
-                    style={{
-                      animation: "bulbIllumination 4s ease-in-out infinite",
-                    }}
+              {/* Prev / Next Arrows (Visible on hover or mobile tap) */}
+              <button
+                type="button"
+                onClick={goToPrev}
+                aria-label="Previous Slide"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/45 hover:bg-[#083C2F] text-[#FAF3DF] border border-[#FAF3DF]/30 backdrop-blur-sm flex items-center justify-center transition-all duration-200 opacity-80 sm:opacity-0 group-hover:opacity-100 hover:scale-110 cursor-pointer shadow-lg"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={goToNext}
+                aria-label="Next Slide"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/45 hover:bg-[#083C2F] text-[#FAF3DF] border border-[#FAF3DF]/30 backdrop-blur-sm flex items-center justify-center transition-all duration-200 opacity-80 sm:opacity-0 group-hover:opacity-100 hover:scale-110 cursor-pointer shadow-lg"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              {/* Dot Indicators */}
+              <div className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-[#FAF3DF]/20">
+                {heroSlides.map((_, dotIdx) => (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    onClick={() => setCurrentSlide(dotIdx)}
+                    aria-label={`Go to slide ${dotIdx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      dotIdx === currentSlide
+                        ? "w-6 bg-[#FAF3DF]"
+                        : "w-2 bg-[#FAF3DF]/40 hover:bg-[#FAF3DF]/70"
+                    }`}
                   />
-                </div>
+                ))}
               </div>
             </div>
           </div>
