@@ -24,7 +24,7 @@ export default function Hero() {
           />
 
           {/* Foreground Text & CTA Button positioned nicely in the upper portion */}
-          <div className="relative z-10 px-6 sm:px-8 pt-[110px] sm:pt-[125px] max-w-[92%] sm:max-w-[85%]">
+          <div className="relative z-10 px-6 sm:px-8 pt-20 sm:pt-24 max-w-[92%] sm:max-w-[85%]">
             <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
               Horizontal Directional Drilling in Oman
             </p>
