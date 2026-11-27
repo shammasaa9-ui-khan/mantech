@@ -12,30 +12,33 @@ export default function Hero() {
       {/* MOBILE HERO VIEW (Matches user design 100% on < md screens) */}
       {/* ========================================================= */}
       <section className="relative w-full bg-[#04422B] overflow-hidden select-none md:hidden pt-[60px] sm:pt-[70px]">
-        {/* Semantic Content for SEO & Accessibility */}
-        <div className="sr-only">
-          <p>Horizontal Directional Drilling in Oman</p>
-          <h1>Innovative Trenchless Solutions for Modern Infrastructure.</h1>
-          <Link href="#contact">Free Consultation</Link>
-        </div>
-
-        {/* 100% Pixel-matched Mobile Visual Container */}
-        <div className="relative w-full max-w-[540px] mx-auto aspect-[647/911]">
+        <div className="relative w-full max-w-[540px] mx-auto aspect-[646/1024] min-h-[580px]">
+          {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
-            src="/images/hero/hero-mobile.jpg"
+            src="/images/hero/hero-mobile-art.jpg"
             alt="Innovative Trenchless Solutions for Modern Infrastructure - Mantech Oman"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top select-none"
+            className="object-cover object-bottom select-none z-0"
           />
 
-          {/* Interactive Clickable 'Free Consultation' Button Area */}
-          <Link
-            href="#contact"
-            aria-label="Free Consultation"
-            className="absolute top-[27.2%] left-[8.3%] w-[42.7%] h-[6.6%] rounded-full cursor-pointer z-30 transition-transform active:scale-95 hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          />
+          {/* Foreground Text & CTA Button */}
+          <div className="relative z-10 px-6 sm:px-8 pt-7 sm:pt-9 max-w-[92%] sm:max-w-[85%]">
+            <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
+              Horizontal Directional Drilling in Oman
+            </p>
+            <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-5 drop-shadow-md">
+              Innovative Trenchless Solutions for Modern Infrastructure.
+            </h1>
+            <Link
+              href="#contact"
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-xl hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+            >
+              <span>Free Consultation</span>
+              <ArrowRight className="w-4 h-4 text-[#083C2F]" />
+            </Link>
+          </div>
         </div>
       </section>
 
