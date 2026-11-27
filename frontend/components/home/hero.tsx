@@ -33,10 +33,10 @@ export default function Hero() {
             </h1>
             <Link
               href="#contact"
-              className="inline-flex items-center gap-2 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-xl hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+              className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
             >
               <span>Free Consultation</span>
-              <ArrowRight className="w-4 h-4 text-[#083C2F]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
             </Link>
           </div>
         </div>
