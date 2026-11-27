@@ -12,7 +12,7 @@ export default function Hero() {
       {/* MOBILE HERO VIEW (Matches user design 100% on < md screens) */}
       {/* ========================================================= */}
       <section className="relative w-full bg-[#041816] overflow-hidden select-none md:hidden">
-        <div className="relative w-full max-w-[480px] mx-auto aspect-[409/1024] min-h-[640px]">
+        <div className="relative w-full max-w-[480px] mx-auto aspect-[475/1024] min-h-[640px]">
           {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
             src="/images/hero/hero-mobile-art.jpg"
