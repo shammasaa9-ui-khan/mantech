@@ -11,8 +11,8 @@ export default function Hero() {
       {/* ========================================================= */}
       {/* MOBILE HERO VIEW (Matches user design 100% on < md screens) */}
       {/* ========================================================= */}
-      <section className="relative w-full bg-[#04422B] overflow-hidden select-none md:hidden pt-[60px] sm:pt-[70px]">
-        <div className="relative w-full max-w-[540px] mx-auto aspect-[646/1024] min-h-[580px]">
+      <section className="relative w-full bg-[#041816] overflow-hidden select-none md:hidden">
+        <div className="relative w-full max-w-[480px] mx-auto aspect-[409/1024] min-h-[640px]">
           {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
             src="/images/hero/hero-mobile-art.jpg"
@@ -23,12 +23,12 @@ export default function Hero() {
             className="object-cover object-bottom select-none z-0"
           />
 
-          {/* Foreground Text & CTA Button */}
-          <div className="relative z-10 px-6 sm:px-8 pt-7 sm:pt-9 max-w-[92%] sm:max-w-[85%]">
+          {/* Foreground Text & CTA Button positioned nicely in the upper portion */}
+          <div className="relative z-10 px-6 sm:px-8 pt-20 sm:pt-24 max-w-[92%] sm:max-w-[85%]">
             <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
               Horizontal Directional Drilling in Oman
             </p>
-            <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-5 drop-shadow-md">
+            <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4.5 drop-shadow-md">
               Innovative Trenchless Solutions for Modern Infrastructure.
             </h1>
             <Link
