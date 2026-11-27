@@ -1,0 +1,40 @@
+const express = require('express');
+const cors = require('cors');
+const errorHandler = require('./middleware/errorHandler');
+const dashboardRoutes = require('./routes/dashboardRoutes');
+
+const app = express();
+
+// Middleware
+app.use(cors({
+  origin: process.env.FRONTEND_URL || '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Health Check
+app.get('/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'mantech-backend',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// Mount Routes
+app.use('/api/dashboard', dashboardRoutes);
+
+// 404 Handler
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Cannot ${req.method} ${req.originalUrl}`
+  });
+});
+
+// Error Handler
+app.use(errorHandler);
+
+module.exports = app;
