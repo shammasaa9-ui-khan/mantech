@@ -34,7 +34,7 @@ export default function Nave() {
         className={`w-full pointer-events-auto transition-all duration-300 ease-out ${
           isScrolled
             ? "max-w-[95%] sm:max-w-6xl xl:max-w-7xl mt-2 sm:mt-3 rounded-2xl bg-[#083C2F]/95 backdrop-blur-md shadow-xl shadow-black/20 border border-[#FAF3DF]/20 px-4 sm:px-6 lg:px-8 py-1.5 sm:py-2 text-[#FAF3DF]"
-            : "max-w-full mt-0 rounded-none bg-[#FAF3DF] shadow-none border-none px-4 sm:px-6 lg:px-10 xl:px-12 py-2.5 sm:py-3 text-[#083C2F]"
+            : "max-w-full mt-0 rounded-none bg-white lg:bg-[#FAF3DF] shadow-none border-none px-4 sm:px-6 lg:px-10 xl:px-12 py-2.5 sm:py-3 text-[#083C2F]"
         }`}
       >
         <div
