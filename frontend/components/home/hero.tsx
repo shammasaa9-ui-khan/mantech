@@ -1,11 +1,19 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export default function Hero() {
+  const [mobileSlide, setMobileSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setMobileSlide((prev) => (prev === 0 ? 1 : 0));
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
   return (
     <>
       {/* ========================================================= */}
@@ -23,21 +31,66 @@ export default function Hero() {
             className="object-cover object-bottom select-none z-0"
           />
 
-          {/* Foreground Text & CTA Button positioned nicely in the upper portion */}
-          <div className="relative z-10 px-6 sm:px-8 pt-[110px] sm:pt-[125px] max-w-[92%] sm:max-w-[85%]">
-            <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
-              Horizontal Directional Drilling in Oman
-            </p>
-            <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4.5 drop-shadow-md">
-              Innovative Trenchless Solutions for Modern Infrastructure.
-            </h1>
-            <Link
-              href="#contact"
-              className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+          {/* Foreground Sliding Text & CTA Button positioned nicely in the upper portion */}
+          <div className="relative z-10 px-6 sm:px-8 pt-[105px] sm:pt-[120px] max-w-[95%] sm:max-w-[88%] overflow-hidden">
+            <div
+              className="flex transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
+              style={{ transform: `translateX(-${mobileSlide * 100}%)` }}
             >
-              <span>Free Consultation</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
-            </Link>
+              {/* Slide 1 */}
+              <div className="w-full shrink-0 pr-3">
+                <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
+                  Horizontal Directional Drilling in Oman
+                </p>
+                <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
+                  Innovative Trenchless Solutions for Modern Infrastructure.
+                </h1>
+                <Link
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+                >
+                  <span>Free Consultation</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
+                </Link>
+              </div>
+
+              {/* Slide 2 */}
+              <div className="w-full shrink-0 pr-3">
+                <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
+                  Horizontal Directional Drilling in Oman
+                </p>
+                <h2 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
+                  Oman&apos;s HDD Experts – Precision &amp; Efficiency
+                </h2>
+                <Link
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+                >
+                  <span>Free Quote</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Slide Indicators */}
+            <div className="flex items-center gap-1.5 mt-4">
+              <button
+                type="button"
+                onClick={() => setMobileSlide(0)}
+                aria-label="Slide 1"
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  mobileSlide === 0 ? "w-5 bg-white" : "w-1.5 bg-white/40"
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setMobileSlide(1)}
+                aria-label="Slide 2"
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  mobileSlide === 1 ? "w-5 bg-white" : "w-1.5 bg-white/40"
+                }`}
+              />
+            </div>
           </div>
         </div>
       </section>
