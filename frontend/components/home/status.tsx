@@ -23,9 +23,11 @@ function parseMetric(val: string) {
 function AnimatedCounter({
   value,
   isVisible,
+  className,
 }: {
   value: string;
   isVisible: boolean;
+  className: string;
 }) {
   const [count, setCount] = useState(0);
   const { target, suffix, hasComma } = useMemo(() => parseMetric(value), [value]);
@@ -58,7 +60,7 @@ function AnimatedCounter({
   const displayCount = hasComma ? count.toLocaleString() : count.toString();
 
   return (
-    <span className="text-2xl sm:text-3xl lg:text-[32px] font-black text-[#083C2F] tracking-tight leading-tight">
+    <span className={className}>
       {displayCount}
       {suffix}
     </span>
@@ -93,18 +95,25 @@ export default function Status({
   return (
     <section
       ref={sectionRef}
-      className={`relative z-20 w-full ${bgColor} shadow-lg py-6 sm:py-8 lg:py-9 border-y border-[#FAF3DF]/15`}
+      className={`relative z-20 w-full ${bgColor} shadow-lg py-5 sm:py-6 lg:py-7 border-y border-[#FAF3DF]/15`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Responsive Grid with Cream Color Box Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-4.5">
+        
+        {/* ========================================================= */}
+        {/* 1. MOBILE & TABLET VIEW (< lg): Individual Cream Box Cards */}
+        {/* ========================================================= */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:hidden">
           {items.map((item) => (
             <div
               key={item.id}
-              className="group relative bg-[#FAF3DF] hover:bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-center text-left transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 border border-[#FAF3DF]"
+              className="group relative bg-[#FAF3DF] hover:bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-4 flex flex-col justify-center text-left transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 border border-[#FAF3DF]"
             >
               {/* Bold Metric Number counting up from 0 */}
-              <AnimatedCounter value={item.value} isVisible={isVisible} />
+              <AnimatedCounter
+                value={item.value}
+                isVisible={isVisible}
+                className="text-2xl sm:text-3xl font-black text-[#083C2F] tracking-tight leading-tight"
+              />
 
               {/* Subtitle Metric Label */}
               <span className="text-xs sm:text-[13px] font-bold text-[#083C2F]/80 mt-1.5 leading-snug">
@@ -113,6 +122,33 @@ export default function Status({
             </div>
           ))}
         </div>
+
+        {/* ========================================================= */}
+        {/* 2. DESKTOP VIEW (>= lg): Original Sleek Horizontal Divider Layout */}
+        {/* ========================================================= */}
+        <div className="hidden lg:grid lg:grid-cols-6">
+          {items.map((item, index) => (
+            <div
+              key={item.id}
+              className={`flex flex-col justify-center px-4 sm:px-6 py-2.5 sm:py-2 text-left ${
+                index !== items.length - 1 ? "border-r border-[#FAF3DF]/20" : ""
+              }`}
+            >
+              {/* Bold Metric Number in Cream counting up from 0 */}
+              <AnimatedCounter
+                value={item.value}
+                isVisible={isVisible}
+                className="text-3xl lg:text-[38px] font-extrabold text-[#FAF3DF] tracking-tight drop-shadow-sm leading-tight"
+              />
+
+              {/* Subtitle Metric Label */}
+              <span className="text-xs sm:text-sm font-medium text-[#FAF3DF]/90 mt-1 leading-snug">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );
