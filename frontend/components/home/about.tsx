@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { aboutData, AboutData } from "@/data/home/aboutData";
 
 interface AboutProps {
@@ -39,14 +39,6 @@ export default function About({ data = aboutData }: AboutProps) {
     }, 3800);
     return () => clearInterval(interval);
   }, [isPaused]);
-
-  const goToPrev = () => {
-    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
-  };
-
-  const goToNext = () => {
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  };
 
   return (
     <section
@@ -178,53 +170,10 @@ export default function About({ data = aboutData }: AboutProps) {
                     />
 
                     {/* Gradient Overlay for Cinematic Depth */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-
-                    {/* Slide Tag Badge */}
-                    <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 z-20">
-                      <span className="inline-block bg-[#083C2F]/90 backdrop-blur-md text-[#FAF3DF] border border-[#FAF3DF]/30 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full shadow-md">
-                        {slide.tag}
-                      </span>
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   </div>
                 );
               })}
-
-              {/* Prev / Next Arrows (Visible on hover or mobile tap) */}
-              <button
-                type="button"
-                onClick={goToPrev}
-                aria-label="Previous Slide"
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/45 hover:bg-[#083C2F] text-[#FAF3DF] border border-[#FAF3DF]/30 backdrop-blur-sm flex items-center justify-center transition-all duration-200 opacity-80 sm:opacity-0 group-hover:opacity-100 hover:scale-110 cursor-pointer shadow-xl"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-
-              <button
-                type="button"
-                onClick={goToNext}
-                aria-label="Next Slide"
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/45 hover:bg-[#083C2F] text-[#FAF3DF] border border-[#FAF3DF]/30 backdrop-blur-sm flex items-center justify-center transition-all duration-200 opacity-80 sm:opacity-0 group-hover:opacity-100 hover:scale-110 cursor-pointer shadow-xl"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-
-              {/* Dot Indicators */}
-              <div className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-2 rounded-full border border-[#FAF3DF]/20">
-                {heroSlides.map((_, dotIdx) => (
-                  <button
-                    key={dotIdx}
-                    type="button"
-                    onClick={() => setCurrentSlide(dotIdx)}
-                    aria-label={`Go to slide ${dotIdx + 1}`}
-                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      dotIdx === currentSlide
-                        ? "w-7 bg-[#FAF3DF]"
-                        : "w-2.5 bg-[#FAF3DF]/40 hover:bg-[#FAF3DF]/70"
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
           </div>
 
