@@ -102,7 +102,7 @@ export default function Status({
         {/* ========================================================= */}
         {/* 1. MOBILE & TABLET VIEW (< lg): Individual Cream Box Cards */}
         {/* ========================================================= */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 lg:hidden">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:hidden">
           {items.map((item) => (
             <div
               key={item.id}
@@ -126,7 +126,7 @@ export default function Status({
         {/* ========================================================= */}
         {/* 2. DESKTOP VIEW (>= lg): Original Sleek Horizontal Divider Layout */}
         {/* ========================================================= */}
-        <div className="hidden lg:grid lg:grid-cols-6">
+        <div className="hidden lg:grid lg:grid-cols-4">
           {items.map((item, index) => (
             <div
               key={item.id}
