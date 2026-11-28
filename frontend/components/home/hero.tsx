@@ -32,48 +32,52 @@ export default function Hero() {
           />
 
           {/* Foreground Sliding Text & CTA Button positioned nicely in the upper portion */}
-          <div className="relative z-10 px-6 sm:px-8 pt-[105px] sm:pt-[120px] max-w-[95%] sm:max-w-[88%] overflow-hidden">
+          <div className="relative z-10 w-full pt-[105px] sm:pt-[120px] overflow-hidden">
             <div
-              className="flex transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
+              className="flex w-full transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
               style={{ transform: `translateX(-${mobileSlide * 100}%)` }}
             >
               {/* Slide 1 */}
-              <div className="w-full shrink-0 pr-3">
-                <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
-                  Horizontal Directional Drilling in Oman
-                </p>
-                <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
-                  Innovative Trenchless Solutions for Modern Infrastructure.
-                </h1>
-                <Link
-                  href="#contact"
-                  className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
-                >
-                  <span>Free Consultation</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
-                </Link>
+              <div className="w-full shrink-0 px-6 sm:px-8">
+                <div className="max-w-[90%] sm:max-w-[85%]">
+                  <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
+                    Horizontal Directional Drilling in Oman
+                  </p>
+                  <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
+                    Innovative Trenchless Solutions for Modern Infrastructure.
+                  </h1>
+                  <Link
+                    href="#contact"
+                    className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+                  >
+                    <span>Free Consultation</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
+                  </Link>
+                </div>
               </div>
 
               {/* Slide 2 */}
-              <div className="w-full shrink-0 pr-3">
-                <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
-                  Horizontal Directional Drilling in Oman
-                </p>
-                <h2 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
-                  Oman&apos;s HDD Experts – Precision &amp; Efficiency
-                </h2>
-                <Link
-                  href="#contact"
-                  className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
-                >
-                  <span>Free Quote</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
-                </Link>
+              <div className="w-full shrink-0 px-6 sm:px-8">
+                <div className="max-w-[90%] sm:max-w-[85%]">
+                  <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
+                    Horizontal Directional Drilling in Oman
+                  </p>
+                  <h2 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
+                    Oman&apos;s HDD Experts – Precision &amp; Efficiency
+                  </h2>
+                  <Link
+                    href="#contact"
+                    className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+                  >
+                    <span>Free Quote</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
+                  </Link>
+                </div>
               </div>
             </div>
 
             {/* Slide Indicators */}
-            <div className="flex items-center gap-1.5 mt-4">
+            <div className="flex items-center gap-1.5 mt-4 px-6 sm:px-8">
               <button
                 type="button"
                 onClick={() => setMobileSlide(0)}
