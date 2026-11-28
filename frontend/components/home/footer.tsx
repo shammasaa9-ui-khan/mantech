@@ -192,19 +192,6 @@ export default function Footer() {
                   info@mantechoman.com
                 </a>
               </div>
-
-              {/* CR NO & Website */}
-              <div className="pt-1 text-[11px] text-[#FAF3DF]/75 flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span>CR NO: 1680318</span>
-                <a
-                  href="https://www.mantechoman.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white underline underline-offset-2"
-                >
-                  www.mantechoman.com
-                </a>
-              </div>
             </div>
           </div>
 
@@ -562,19 +549,6 @@ export default function Footer() {
                   className="hover:text-white transition-colors tracking-wide font-medium"
                 >
                   info@mantechoman.com
-                </a>
-              </div>
-
-              {/* CR NO & Website */}
-              <div className="pt-1 text-xs text-[#FAF3DF]/75 flex flex-col gap-1">
-                <span>CR NO: 1680318</span>
-                <a
-                  href="https://www.mantechoman.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white underline underline-offset-2"
-                >
-                  www.mantechoman.com
                 </a>
               </div>
             </div>
