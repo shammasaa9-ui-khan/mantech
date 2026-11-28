@@ -8,15 +8,10 @@ import {
   Phone,
   Mail,
   ChevronRight,
-  ArrowUp,
 } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <footer className="relative w-full bg-[#083C2F] text-[#FAF3DF] overflow-hidden select-none">
@@ -566,16 +561,6 @@ export default function Footer() {
             <p className="font-medium text-[11px] sm:text-xs">
               Developed By <span className="font-extrabold text-[#FAF3DF]">SEABRAND AI</span>
             </p>
-
-            {/* Scroll-To-Top Button matching screenshot */}
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Scroll to top"
-              className="w-6 h-6 sm:w-7 sm:h-7 bg-[#FAF3DF] hover:bg-white text-[#083C2F] flex items-center justify-center rounded transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
-            >
-              <ArrowUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
-            </button>
           </div>
         </div>
 
