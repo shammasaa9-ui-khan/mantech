@@ -126,7 +126,7 @@ export default function Faq({
           <div className="lg:col-span-5 w-full lg:sticky lg:top-28 self-start">
             <div className="rounded-[32px] bg-[#083C2F] border border-[#083C2F] p-6 sm:p-8 md:p-9 shadow-2xl shadow-[#083C2F]/20 transition-all">
               {/* Form Top Header Pill */}
-              <div className="w-full py-4 px-6 rounded-2xl bg-[#FAF3DF] text-[#083C2F] text-center font-bold text-base sm:text-lg tracking-wide shadow-md mb-6 sm:mb-8">
+              <div className="w-full py-3.5 sm:py-4 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-[#00342B] border border-[#FAF3DF]/25 text-[#FAF3DF] text-center font-bold text-sm sm:text-base lg:text-lg tracking-wide shadow-md mb-5 sm:mb-8">
                 {header.formHeader}
               </div>
 
