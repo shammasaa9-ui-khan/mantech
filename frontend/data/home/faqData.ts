@@ -18,7 +18,7 @@ export const faqHeaderData: FaqHeaderData = {
   titlePrefix: "Frequently",
   titleMain: "Asked Questions",
   subtitle:
-    "Have questions about our horizontal directional drilling, pipeline installations, or trenchless engineering services in Qatar? Explore our common inquiries or reach out directly to our engineering team.",
+    "Have questions about our horizontal directional drilling, pipeline installations, or trenchless engineering services in Oman? Explore our common inquiries or reach out directly to our engineering team.",
   formHeader: "Any Questions? Ask Us!!",
   submitButtonText: "SUBMIT QUESTIONS",
 };
@@ -28,13 +28,13 @@ export const faqData: FaqItem[] = [
     id: 1,
     question: "How We Become Best Among Others?",
     answer:
-      "Mantech combines high-tonnage drilling rigs, certified trenchless engineering specialists, and millimeter-precise DigiTrak guidance systems. We execute complex crossings across rocky and urban strata with zero surface disruption and 100% adherence to Ashghal and Kahramaa standards.",
+      "Mantech combines high-tonnage drilling rigs, certified trenchless engineering specialists, and millimeter-precise DigiTrak guidance systems. We execute complex crossings across rocky and urban strata with zero surface disruption and 100% adherence to Oman and regional utility standards.",
   },
   {
     id: 2,
     question: "Why Choose Us For Your Projects?",
     answer:
-      "With over 8 years of proven track record across Qatar Energy, Ashghal, and major GCC contractors, we deliver rapid mobilization, unmatched safety compliance, and robust heavy fleet machinery capable of handling pipes up to 1600mm diameter.",
+      "With over 8 years of proven track record across Petroleum Development Oman (PDO), Nama, and major GCC contractors, we deliver rapid mobilization, unmatched safety compliance, and robust heavy fleet machinery capable of handling pipes up to 1600mm diameter.",
   },
   {
     id: 3,
