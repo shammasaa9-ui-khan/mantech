@@ -12,10 +12,10 @@ export default function Hero() {
       {/* MOBILE HERO VIEW (Matches user design 100% on < md screens) */}
       {/* ========================================================= */}
       <section className="relative w-full bg-[#04422B] overflow-hidden select-none md:hidden pt-[60px] sm:pt-[70px]">
-        <div className="relative w-full max-w-[540px] mx-auto aspect-[646/1024] min-h-[580px]">
+        <div className="relative w-full max-w-[540px] mx-auto aspect-[941/1672] min-h-[580px]">
           {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
-            src="/images/hero/hero-mobile-art.jpg"
+            src="/images/hero/man.png"
             alt="Innovative Trenchless Solutions for Modern Infrastructure - Mantech Oman"
             fill
             priority
