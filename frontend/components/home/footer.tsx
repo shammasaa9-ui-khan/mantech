@@ -21,7 +21,7 @@ export default function Footer() {
       {/* Background ambient lighting and subtle texture */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#062F25] via-[#083C2F] to-[#0A4738] opacity-95 pointer-events-none" />
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#FAF3DF]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#0DBAAE]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#FAF3DF]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-6">
         {/* ========================================================= */}
@@ -59,43 +59,43 @@ export default function Footer() {
               <ul className="space-y-2 text-xs text-[#FAF3DF]/85 font-medium">
                 <li>
                   <Link href="/" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Home</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#about" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>About Us</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#statements" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Statements</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Asset</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#projects" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Projects</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#major-projects" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Major Projects</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#contact" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Contact</span>
                   </Link>
                 </li>
@@ -110,43 +110,43 @@ export default function Footer() {
               <ul className="space-y-2 text-xs text-[#FAF3DF]/85 font-medium">
                 <li>
                   <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Ditch Witch JT 4020</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Ditch Witch 4020 AT</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Ditch Witch 3020 AT</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>HDPE Pipe Welding</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Drilling Fluid System</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Hdd40 Hard Rock</span>
                   </Link>
                 </li>
                 <li className="pt-0.5">
-                  <Link href="#assets" className="inline-flex items-center gap-1.5 text-[#0DBAAE] hover:text-white font-bold">
-                    <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <Link href="#assets" className="inline-flex items-center gap-1.5 text-[#FAF3DF] hover:text-white font-bold">
+                    <ChevronRight className="w-3 h-3 text-[#FAF3DF]" />
                     <span>See More..</span>
                   </Link>
                 </li>
@@ -379,7 +379,7 @@ export default function Footer() {
                   href="/"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Home</span>
                 </Link>
               </li>
@@ -388,7 +388,7 @@ export default function Footer() {
                   href="#about"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>About Us</span>
                 </Link>
               </li>
@@ -397,7 +397,7 @@ export default function Footer() {
                   href="#statements"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Statements</span>
                 </Link>
               </li>
@@ -406,7 +406,7 @@ export default function Footer() {
                   href="#assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Asset</span>
                 </Link>
               </li>
@@ -415,7 +415,7 @@ export default function Footer() {
                   href="#projects"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Projects</span>
                 </Link>
               </li>
@@ -424,7 +424,7 @@ export default function Footer() {
                   href="#major-projects"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Major Projects</span>
                 </Link>
               </li>
@@ -433,7 +433,7 @@ export default function Footer() {
                   href="#contact"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Contact</span>
                 </Link>
               </li>
@@ -452,7 +452,7 @@ export default function Footer() {
                   href="#assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Ditch Witch JT 4020</span>
                 </Link>
               </li>
@@ -461,7 +461,7 @@ export default function Footer() {
                   href="#assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Ditch Witch 4020 AT</span>
                 </Link>
               </li>
@@ -470,7 +470,7 @@ export default function Footer() {
                   href="#assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Ditch Witch 3020 AT</span>
                 </Link>
               </li>
@@ -479,7 +479,7 @@ export default function Footer() {
                   href="#assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>HDPE Pipe Welding Machine</span>
                 </Link>
               </li>
@@ -488,7 +488,7 @@ export default function Footer() {
                   href="#assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Drilling Fluid Mixing System</span>
                 </Link>
               </li>
@@ -497,16 +497,16 @@ export default function Footer() {
                   href="#assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                   <span>Hdd40 Hard Rock Horizontal Direction Drilling System</span>
                 </Link>
               </li>
               <li className="pt-0.5">
                 <Link
                   href="#assets"
-                  className="inline-flex items-center gap-1.5 text-[#0DBAAE] hover:text-white hover:translate-x-1 transition-all font-bold"
+                  className="inline-flex items-center gap-1.5 text-[#FAF3DF] hover:text-white hover:translate-x-1 transition-all font-bold"
                 >
-                  <ChevronRight className="w-3 h-3 text-[#0DBAAE]" />
+                  <ChevronRight className="w-3 h-3 text-[#FAF3DF]" />
                   <span>See More..</span>
                 </Link>
               </li>
@@ -570,7 +570,7 @@ export default function Footer() {
               type="button"
               onClick={scrollToTop}
               aria-label="Scroll to top"
-              className="w-6 h-6 sm:w-7 sm:h-7 bg-[#0DBAAE] hover:bg-[#178D7D] text-white flex items-center justify-center rounded transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
+              className="w-6 h-6 sm:w-7 sm:h-7 bg-[#FAF3DF] hover:bg-white text-[#083C2F] flex items-center justify-center rounded transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
             >
               <ArrowUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
             </button>

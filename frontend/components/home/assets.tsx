@@ -208,7 +208,7 @@ export default function Assets({
 
                     {/* Card Content at Bottom */}
                     <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 flex flex-col justify-end">
-                      <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-[#0DBAAE] drop-shadow-sm">
+                      <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-[#FAF3DF] drop-shadow-sm">
                         {item.category}
                       </span>
                       <h3 className="text-lg sm:text-2xl font-black text-white mt-1 leading-snug tracking-tight drop-shadow-md">

@@ -120,7 +120,7 @@ export default function Testimonials({
     >
       {/* Background ambient lighting */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#062F25] via-[#083C2F] to-[#0A4738] opacity-95 pointer-events-none" />
-      <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#0DBAAE]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#FAF3DF]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-[#FAF3DF]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
