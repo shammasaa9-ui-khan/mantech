@@ -125,10 +125,10 @@ export default function Faq({
           {/* Right Column: "Any Questions? Ask Us!!" Form Card (Sticky in position) */}
           <div className="lg:col-span-5 w-full lg:sticky lg:top-28 self-start">
             <div className="rounded-[32px] bg-[#083C2F] border border-[#083C2F] p-6 sm:p-8 md:p-9 shadow-2xl shadow-[#083C2F]/20 transition-all">
-              {/* Form Top Header Pill */}
-              <div className="w-full py-3.5 sm:py-4 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-[#00342B] border border-[#FAF3DF]/25 text-[#FAF3DF] text-center font-bold text-sm sm:text-base lg:text-lg tracking-wide shadow-md mb-5 sm:mb-8">
+              {/* Form Top Header */}
+              <h3 className="text-[#FAF3DF] text-center font-bold text-lg sm:text-xl md:text-2xl tracking-wide mb-5 sm:mb-8">
                 {header.formHeader}
-              </div>
+              </h3>
 
               {isSubmitted ? (
                 <div className="py-12 flex flex-col items-center justify-center text-center animate-in zoom-in-95 duration-300">
