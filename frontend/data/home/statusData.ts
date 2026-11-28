@@ -12,7 +12,7 @@ export const statusData: StatusItem[] = [
   },
   {
     id: 2,
-    value: "18+",
+    value: "100%",
     label: "Smiles",
   },
   {
