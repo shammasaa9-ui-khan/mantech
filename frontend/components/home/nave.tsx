@@ -31,7 +31,7 @@ export default function Nave() {
     >
       {/* Dynamic Navbar: Floating Rounded Green Pill on Mobile (Always like scrolled), Desktop dynamic */}
       <div
-        className={`w-full pointer-events-auto transition-all duration-300 ease-out max-w-[95%] mt-2 rounded-2xl bg-[#083C2F]/95 backdrop-blur-md shadow-xl shadow-black/20 border border-[#FAF3DF]/20 px-4 py-1.5 text-[#FAF3DF] ${
+        className={`w-full pointer-events-auto transition-all duration-300 ease-out max-w-[95%] mt-2 rounded-2xl bg-[#083C2F]/80 backdrop-blur-xl shadow-xl shadow-black/25 border border-[#FAF3DF]/20 px-4 py-1.5 text-[#FAF3DF] ${
           isScrolled
             ? "sm:max-w-6xl xl:max-w-7xl sm:mt-3 sm:px-6 lg:px-8 sm:py-2"
             : "lg:max-w-full lg:mt-0 lg:rounded-none lg:bg-[#FAF3DF] lg:shadow-none lg:border-none lg:px-10 xl:px-12 lg:py-2.5 xl:py-3 lg:text-[#083C2F]"
@@ -207,9 +207,9 @@ export default function Nave() {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div
-            className="lg:hidden mt-3 pt-4 pb-4 border rounded-2xl p-4 shadow-xl animate-in slide-in-from-top-2 duration-200 bg-[#083C2F] text-[#FAF3DF] border-[#FAF3DF]/20"
+            className="lg:hidden mt-2 pt-3 pb-1 border-t border-[#FAF3DF]/15 animate-in slide-in-from-top-2 duration-200 bg-transparent text-[#FAF3DF]"
           >
-            <nav className="flex flex-col space-y-3">
+            <nav className="flex flex-col space-y-3 px-1">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
