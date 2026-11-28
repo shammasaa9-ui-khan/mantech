@@ -29,23 +29,34 @@ export default function Nave() {
         mobileMenuOpen ? "z-[80]" : isScrolled ? "z-[70]" : "z-50"
       } flex justify-center pointer-events-none transition-all duration-300 ease-out`}
     >
-      {/* Dynamic Navbar: Curved on Mobile Hero, Flat on Desktop, Curved Green Bar on Scroll */}
+      {/* Dynamic Navbar: Floating Rounded Green Pill on Mobile (Always like scrolled), Desktop dynamic */}
       <div
-        className={`w-full pointer-events-auto transition-all duration-300 ease-out ${
+        className={`w-full pointer-events-auto transition-all duration-300 ease-out max-w-[95%] mt-2 rounded-2xl bg-[#083C2F]/95 backdrop-blur-md shadow-xl shadow-black/20 border border-[#FAF3DF]/20 px-4 py-1.5 text-[#FAF3DF] ${
           isScrolled
-            ? "max-w-[95%] sm:max-w-6xl xl:max-w-7xl mt-2 sm:mt-3 rounded-2xl bg-[#083C2F]/95 backdrop-blur-md shadow-xl shadow-black/20 border border-[#FAF3DF]/20 px-4 sm:px-6 lg:px-8 py-1.5 sm:py-2 text-[#FAF3DF]"
-            : "max-w-full mt-0 rounded-b-2xl sm:rounded-b-3xl md:rounded-none bg-white lg:bg-[#FAF3DF] shadow-sm md:shadow-none border-none px-4 sm:px-6 lg:px-10 xl:px-12 py-2.5 sm:py-3 text-[#083C2F]"
+            ? "sm:max-w-6xl xl:max-w-7xl sm:mt-3 sm:px-6 lg:px-8 sm:py-2"
+            : "lg:max-w-full lg:mt-0 lg:rounded-none lg:bg-[#FAF3DF] lg:shadow-none lg:border-none lg:px-10 xl:px-12 lg:py-2.5 xl:py-3 lg:text-[#083C2F]"
         }`}
       >
         <div
-          className={`flex items-center justify-between w-full transition-all duration-300 ${
-            isScrolled ? "h-12 sm:h-14" : "h-14 sm:h-16 lg:h-18"
+          className={`flex items-center justify-between w-full transition-all duration-300 h-12 sm:h-14 ${
+            isScrolled ? "" : "lg:h-18"
           }`}
         >
           
           {/* 1. LEFT: Brand Logo (Maintained constant previous size & authentic colors) */}
           <Link href="/" className="shrink-0 flex items-center group py-1 pr-3 xl:pr-5">
             <div className="relative flex items-center h-9 sm:h-11 md:h-12 w-auto transition-all duration-300">
+              {/* Mobile (< lg): Light Logo */}
+              <Image
+                src="/images/logo/logo-light.png"
+                alt={navData.logo.alt}
+                width={220}
+                height={75}
+                unoptimized
+                priority
+                className="object-contain h-full w-auto transition-transform group-hover:scale-102 lg:hidden"
+              />
+              {/* Desktop (>= lg): Dynamic based on isScrolled */}
               <Image
                 src={isScrolled ? "/images/logo/logo-light.png" : navData.logo.src}
                 alt={navData.logo.alt}
@@ -53,7 +64,7 @@ export default function Nave() {
                 height={75}
                 unoptimized
                 priority
-                className="object-contain h-full w-auto transition-transform group-hover:scale-102"
+                className="object-contain h-full w-auto transition-transform group-hover:scale-102 hidden lg:block"
               />
             </div>
           </Link>
@@ -180,9 +191,7 @@ export default function Nave() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`lg:hidden p-1.5 transition-colors cursor-pointer ${
-                isScrolled ? "text-[#FAF3DF]" : "text-[#083C2F]"
-              }`}
+              className="lg:hidden p-1.5 transition-colors cursor-pointer text-[#FAF3DF]"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? (
@@ -198,19 +207,13 @@ export default function Nave() {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div
-            className={`lg:hidden mt-3 pt-4 pb-4 border rounded-2xl p-4 shadow-xl animate-in slide-in-from-top-2 duration-200 ${
-              isScrolled
-                ? "bg-[#083C2F] text-[#FAF3DF] border-[#FAF3DF]/20"
-                : "bg-[#FAF3DF] text-[#083C2F] border-[#083C2F]/15"
-            }`}
+            className="lg:hidden mt-3 pt-4 pb-4 border rounded-2xl p-4 shadow-xl animate-in slide-in-from-top-2 duration-200 bg-[#083C2F] text-[#FAF3DF] border-[#FAF3DF]/20"
           >
             <nav className="flex flex-col space-y-3">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-sm font-bold tracking-wider py-1 uppercase ${
-                  isScrolled ? "text-[#FAF3DF]" : "text-[#083C2F]"
-                }`}
+                className="text-sm font-bold tracking-wider py-1 uppercase text-[#FAF3DF]"
               >
                 HOME
               </Link>
@@ -235,15 +238,6 @@ export default function Nave() {
               >
                 ASSET
               </Link>
-              {!isScrolled && (
-                <Link
-                  href="#oman"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="font-sans text-xl sm:text-2xl font-bold tracking-[0.03em] py-2 uppercase hover:opacity-80"
-                >
-                  MANTECH OMAN
-                </Link>
-              )}
               <Link
                 href="#projects"
                 onClick={() => setMobileMenuOpen(false)}
@@ -267,15 +261,11 @@ export default function Nave() {
               </Link>
 
               {/* Mobile CTA */}
-              <div className={`pt-3 border-t ${isScrolled ? "border-[#FAF3DF]/20" : "border-[#083C2F]/15"}`}>
+              <div className="pt-3 border-t border-[#FAF3DF]/20">
                 <Link
                   href={navData.cta.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`w-full inline-flex items-center justify-center gap-2 font-bold py-2.5 rounded-full text-xs uppercase tracking-wider shadow-md ${
-                    isScrolled
-                      ? "bg-[#FAF3DF] text-[#083C2F]"
-                      : "bg-[#083C2F] text-white"
-                  }`}
+                  className="w-full inline-flex items-center justify-center gap-2 font-bold py-2.5 rounded-full text-xs uppercase tracking-wider shadow-md bg-[#FAF3DF] text-[#083C2F] hover:bg-white"
                 >
                   <span>{navData.cta.label}</span>
                   <ArrowRight className="h-4 w-4" />
