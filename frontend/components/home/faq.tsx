@@ -56,11 +56,6 @@ export default function Faq({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* 1. First: Heading Block */}
         <div className="mb-10 sm:mb-12 max-w-3xl">
-          {/* Top Tag Pill */}
-          <div className="inline-block px-5 py-1.5 rounded-full border border-[#083C2F]/20 bg-white shadow-xs text-xs font-bold tracking-widest text-[#083C2F] uppercase mb-4">
-            {header.tag}
-          </div>
-
           {/* Main Section Heading */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#083C2F] tracking-tight leading-tight">
             <span>{header.titlePrefix}</span>{" "}
