@@ -13,7 +13,7 @@ export const statusData: StatusItem[] = [
   {
     id: 2,
     value: "18+",
-    label: "Major Categories",
+    label: "Smiles",
   },
   {
     id: 3,
