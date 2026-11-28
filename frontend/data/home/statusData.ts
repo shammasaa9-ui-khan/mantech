@@ -18,7 +18,7 @@ export const statusData: StatusItem[] = [
   {
     id: 3,
     value: "3",
-    label: "Branches in Kerala",
+    label: "Projects Ongoing",
   },
   {
     id: 4,
