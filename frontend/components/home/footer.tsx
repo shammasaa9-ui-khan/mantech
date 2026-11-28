@@ -557,11 +557,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright, Developer Credit & Scroll to Top */}
-        <div className="pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#FAF3DF]/75">
-          <p>© 2021 - 2026 Mantech. All Right Reserved.</p>
+        <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs text-[#FAF3DF]/75">
+          <p>© 2021 – 2026 Mantech. All Right Reserved.</p>
 
-          <div className="flex items-center gap-4 sm:gap-6">
-            <p className="font-medium">
+          <div className="flex items-center gap-3 sm:gap-5">
+            <p className="font-medium text-[11px] sm:text-xs">
               Developed By <span className="font-extrabold text-[#FAF3DF]">SEABRAND AI</span>
             </p>
 
@@ -570,9 +570,9 @@ export default function Footer() {
               type="button"
               onClick={scrollToTop}
               aria-label="Scroll to top"
-              className="w-8 h-8 sm:w-9 sm:h-9 bg-[#0DBAAE] hover:bg-[#178D7D] text-white flex items-center justify-center rounded transition-all duration-200 shadow-md active:scale-95 cursor-pointer"
+              className="w-6 h-6 sm:w-7 sm:h-7 bg-[#0DBAAE] hover:bg-[#178D7D] text-white flex items-center justify-center rounded transition-all duration-200 shadow-sm active:scale-95 cursor-pointer"
             >
-              <ArrowUp className="w-4 h-4 stroke-[2.5]" />
+              <ArrowUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
             </button>
           </div>
         </div>
