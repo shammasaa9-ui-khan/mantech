@@ -159,7 +159,7 @@ export default function Testimonials({
                   key={item.id}
                   className="w-full shrink-0 flex-none"
                 >
-                  <div className="w-full min-h-[460px] sm:min-h-[400px] md:min-h-[370px] rounded-[24px] sm:rounded-[28px] bg-[#FAF3DF] border border-[#FAF3DF] p-6 sm:p-8 md:p-9 shadow-none md:shadow-2xl md:shadow-black/35 flex flex-col md:flex-row items-stretch justify-between gap-6 sm:gap-8 text-[#083C2F]">
+                  <div className="w-full min-h-0 md:min-h-[370px] rounded-[24px] sm:rounded-[28px] bg-[#FAF3DF] border border-[#FAF3DF] p-4 sm:p-6 md:p-9 shadow-none md:shadow-2xl md:shadow-black/35 flex flex-col md:flex-row items-stretch justify-between gap-5 sm:gap-8 text-[#083C2F]">
                     {/* Left Column: Brand Logo, Quote Highlight, Body & Author */}
                     <div className="flex-1 flex flex-col justify-between py-1 sm:py-2">
                       {/* Brand Identifier */}
@@ -171,11 +171,11 @@ export default function Testimonials({
                       </div>
 
                       {/* Testimonial Quote */}
-                      <div className="my-auto py-3">
-                        <h3 className="text-[#083C2F] font-bold text-lg sm:text-xl leading-snug">
+                      <div className="my-auto py-2.5 sm:py-3">
+                        <h3 className="text-[#083C2F] font-bold text-base sm:text-xl leading-snug">
                           {item.headline}
                         </h3>
-                        <p className="mt-2.5 text-[#083C2F]/85 text-sm sm:text-base leading-relaxed font-normal">
+                        <p className="mt-2 text-[#083C2F]/85 text-xs sm:text-base leading-relaxed font-normal">
                           &ldquo;{item.quote}&rdquo;
                         </p>
                       </div>
@@ -192,7 +192,7 @@ export default function Testimonials({
                     </div>
 
                     {/* Right Column: High Quality Portrait Photo */}
-                    <div className="relative w-full md:w-[310px] lg:w-[350px] h-[220px] sm:h-[260px] md:h-auto rounded-[20px] overflow-hidden bg-black/10 border border-[#083C2F]/15 shrink-0">
+                    <div className="relative w-full md:w-[310px] lg:w-[350px] aspect-[16/10] sm:aspect-[16/9] md:aspect-auto md:h-auto rounded-[18px] md:rounded-[20px] overflow-hidden bg-black/10 border border-[#083C2F]/15 shrink-0">
                       <Image
                         src={item.image}
                         alt={item.author}
@@ -211,7 +211,7 @@ export default function Testimonials({
         </div>
 
         {/* Bottom Navigation Buttons */}
-        <div className="mt-10 sm:mt-12 flex justify-center items-center gap-3">
+        <div className="mt-6 sm:mt-10 md:mt-12 flex justify-center items-center gap-3">
           <button
             type="button"
             onClick={prevSlide}
