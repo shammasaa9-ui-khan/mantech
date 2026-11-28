@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { statusData, StatusItem } from "@/data/home/statusData";
 
 interface StatusProps {
@@ -8,27 +8,106 @@ interface StatusProps {
   bgColor?: string;
 }
 
+// Helper to parse numeric string like "1,000+" or "100%" into target and suffix
+function parseMetric(val: string) {
+  const cleanStr = val.replace(/,/g, "");
+  const match = cleanStr.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return { target: 0, suffix: val, hasComma: false };
+  const target = parseFloat(match[1]);
+  const suffix = match[2];
+  const hasComma = val.includes(",");
+  return { target, suffix, hasComma };
+}
+
+// Animated Counter component starting from 0 to target
+function AnimatedCounter({
+  value,
+  isVisible,
+}: {
+  value: string;
+  isVisible: boolean;
+}) {
+  const [count, setCount] = useState(0);
+  const { target, suffix, hasComma } = useMemo(() => parseMetric(value), [value]);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let startTimestamp: number | null = null;
+    const duration = 1800; // 1.8 seconds smooth count up
+
+    const step = (timestamp: number) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      // easeOutExpo curve for smooth deceleration
+      const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = Math.floor(easeProgress * target);
+      setCount(current);
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        setCount(target);
+      }
+    };
+
+    const animId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(animId);
+  }, [isVisible, target]);
+
+  const displayCount = hasComma ? count.toLocaleString() : count.toString();
+
+  return (
+    <span className="text-2xl sm:text-3xl lg:text-[32px] font-black text-[#083C2F] tracking-tight leading-tight">
+      {displayCount}
+      {suffix}
+    </span>
+  );
+}
+
 export default function Status({
   items = statusData,
   bgColor = "bg-[#083C2F]", // Brand Dark Green
 }: StatusProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className={`relative z-20 w-full ${bgColor} shadow-lg py-6 sm:py-8 lg:py-9 border-y border-[#FAF3DF]/15`}>
+    <section
+      ref={sectionRef}
+      className={`relative z-20 w-full ${bgColor} shadow-lg py-6 sm:py-8 lg:py-9 border-y border-[#FAF3DF]/15`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Responsive Grid with Individual Box Cards */}
+        {/* Responsive Grid with Cream Color Box Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-4.5">
           {items.map((item) => (
             <div
               key={item.id}
-              className="group relative bg-[#FAF3DF]/[0.06] hover:bg-[#FAF3DF]/[0.10] border border-[#FAF3DF]/15 hover:border-[#FAF3DF]/35 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-center text-left transition-all duration-300 shadow-sm hover:-translate-y-0.5"
+              className="group relative bg-[#FAF3DF] hover:bg-white rounded-xl sm:rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-center text-left transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 border border-[#FAF3DF]"
             >
-              {/* Bold Metric Number */}
-              <span className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-[#FAF3DF] tracking-tight drop-shadow-sm leading-tight">
-                {item.value}
-              </span>
+              {/* Bold Metric Number counting up from 0 */}
+              <AnimatedCounter value={item.value} isVisible={isVisible} />
 
               {/* Subtitle Metric Label */}
-              <span className="text-xs sm:text-[13px] font-medium text-[#FAF3DF]/85 mt-1.5 leading-snug">
+              <span className="text-xs sm:text-[13px] font-bold text-[#083C2F]/80 mt-1.5 leading-snug">
                 {item.label}
               </span>
             </div>
