@@ -75,26 +75,6 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-
-            {/* Slide Indicators */}
-            <div className="flex items-center gap-1.5 mt-4 px-6 sm:px-8">
-              <button
-                type="button"
-                onClick={() => setMobileSlide(0)}
-                aria-label="Slide 1"
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  mobileSlide === 0 ? "w-5 bg-white" : "w-1.5 bg-white/40"
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setMobileSlide(1)}
-                aria-label="Slide 2"
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  mobileSlide === 1 ? "w-5 bg-white" : "w-1.5 bg-white/40"
-                }`}
-              />
-            </div>
           </div>
         </div>
       </section>
