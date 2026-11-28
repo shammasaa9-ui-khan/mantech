@@ -23,7 +23,7 @@ export const statusData: StatusItem[] = [
   {
     id: 4,
     value: "2",
-    label: "Mantech Chapters",
+    label: "Chapter",
   },
 ];
 
