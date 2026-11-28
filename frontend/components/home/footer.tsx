@@ -45,7 +45,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-[#FAF3DF]/80 leading-relaxed font-normal">
-              Mantech is a premier Horizontal Directional Drilling (HDD) and trenchless infrastructure specialist delivering cutting-edge underground utility solutions with precision, safety, and operational excellence across Oman and Qatar.
+              MANTECH ENGINEERING AND INVESTMENT LLC is a premier Horizontal Directional Drilling (HDD) and trenchless infrastructure specialist delivering cutting-edge underground utility solutions with precision, safety, and operational excellence across the Sultanate of Oman.
             </p>
           </div>
 
@@ -165,7 +165,9 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#FAF3DF] shrink-0 mt-0.5" />
                 <p>
-                  Muntaza Building, 2nd Floor, Door No.2, Al Muntaza, Doha-Qatar
+                  Al Maabela, Seeb, Muscat
+                  <br />
+                  Sultanate of Oman
                 </p>
               </div>
 
@@ -173,32 +175,34 @@ export default function Footer() {
               <div className="flex items-center gap-2.5 pt-0.5">
                 <Phone className="w-3.5 h-3.5 text-[#FAF3DF] shrink-0" />
                 <a
-                  href="tel:0097455912450"
+                  href="tel:+96872657373"
                   className="hover:text-white transition-colors tracking-wide font-medium"
                 >
-                  00974 55912450
+                  +968 7265 73 73
                 </a>
               </div>
 
-              {/* Email 1 */}
+              {/* Email */}
               <div className="flex items-center gap-2.5">
                 <Mail className="w-3.5 h-3.5 text-[#FAF3DF] shrink-0" />
                 <a
-                  href="mailto:info@mantechqatar.com"
+                  href="mailto:info@mantechoman.com"
                   className="hover:text-white transition-colors tracking-wide font-medium"
                 >
-                  info@mantechqatar.com
+                  info@mantechoman.com
                 </a>
               </div>
 
-              {/* Email 2 */}
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-3.5 h-3.5 text-[#FAF3DF] shrink-0" />
+              {/* CR NO & Website */}
+              <div className="pt-1 text-[11px] text-[#FAF3DF]/75 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span>CR NO: 1680318</span>
                 <a
-                  href="mailto:mf@mantechqatar.com"
-                  className="hover:text-white transition-colors tracking-wide font-medium"
+                  href="https://www.mantechoman.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white underline underline-offset-2"
                 >
-                  mf@mantechqatar.com
+                  www.mantechoman.com
                 </a>
               </div>
             </div>
@@ -209,7 +213,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               {/* WhatsApp */}
               <a
-                href="https://wa.me/97455912450"
+                href="https://wa.me/96872657373"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -300,14 +304,14 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs sm:text-[13px] text-[#FAF3DF]/80 leading-relaxed font-normal pr-0 lg:pr-4">
-              Mantech is a premier Horizontal Directional Drilling (HDD) and trenchless infrastructure specialist delivering cutting-edge underground utility solutions with precision, safety, and operational excellence across Oman and Qatar.
+              MANTECH ENGINEERING AND INVESTMENT LLC is a premier Horizontal Directional Drilling (HDD) and trenchless infrastructure specialist delivering cutting-edge underground utility solutions with precision, safety, and operational excellence across the Sultanate of Oman.
             </p>
 
             {/* Social Icons in Circles */}
             <div className="flex items-center gap-2 mt-4">
               {/* WhatsApp */}
               <a
-                href="https://wa.me/97455912450"
+                href="https://wa.me/96872657373"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -533,11 +537,9 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#FAF3DF] shrink-0 mt-0.5" />
                 <p>
-                  Muntaza Building
+                  Al Maabela, Seeb, Muscat
                   <br />
-                  2nd Floor, Door No.2
-                  <br />
-                  Al Muntaza, Doha-Qatar
+                  Sultanate of Oman
                 </p>
               </div>
 
@@ -545,32 +547,34 @@ export default function Footer() {
               <div className="flex items-center gap-2.5 pt-0.5">
                 <Phone className="w-3.5 h-3.5 text-[#FAF3DF] shrink-0" />
                 <a
-                  href="tel:0097455912450"
+                  href="tel:+96872657373"
                   className="hover:text-white transition-colors tracking-wide font-medium"
                 >
-                  00974 55912450
+                  +968 7265 73 73
                 </a>
               </div>
 
-              {/* Email 1 */}
+              {/* Email */}
               <div className="flex items-center gap-2.5">
                 <Mail className="w-3.5 h-3.5 text-[#FAF3DF] shrink-0" />
                 <a
-                  href="mailto:info@mantechqatar.com"
+                  href="mailto:info@mantechoman.com"
                   className="hover:text-white transition-colors tracking-wide font-medium"
                 >
-                  info@mantechqatar.com
+                  info@mantechoman.com
                 </a>
               </div>
 
-              {/* Email 2 */}
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-3.5 h-3.5 text-[#FAF3DF] shrink-0" />
+              {/* CR NO & Website */}
+              <div className="pt-1 text-xs text-[#FAF3DF]/75 flex flex-col gap-1">
+                <span>CR NO: 1680318</span>
                 <a
-                  href="mailto:mf@mantechqatar.com"
-                  className="hover:text-white transition-colors tracking-wide font-medium"
+                  href="https://www.mantechoman.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white underline underline-offset-2"
                 >
-                  mf@mantechqatar.com
+                  www.mantechoman.com
                 </a>
               </div>
             </div>
