@@ -43,12 +43,12 @@ export default function Hero() {
                   <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
                     Horizontal Directional Drilling in Oman
                   </p>
-                  <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
+                  <h1 className="text-[25px] sm:text-[30px] font-extrabold text-[#FAF3DF] tracking-tight leading-[1.18] mb-4 drop-shadow-md">
                     Innovative Trenchless Solutions for Modern Infrastructure.
                   </h1>
                   <Link
                     href="#contact"
-                    className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+                    className="inline-flex items-center gap-1.5 bg-[#FAF3DF] hover:bg-white text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
                   >
                     <span>Free Consultation</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
@@ -62,12 +62,12 @@ export default function Hero() {
                   <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
                     Horizontal Directional Drilling in Oman
                   </p>
-                  <h2 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4 drop-shadow-md">
+                  <h2 className="text-[25px] sm:text-[30px] font-extrabold text-[#FAF3DF] tracking-tight leading-[1.18] mb-4 drop-shadow-md">
                     Oman&apos;s HDD Experts – Precision &amp; Efficiency
                   </h2>
                   <Link
                     href="#contact"
-                    className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF3DF] text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+                    className="inline-flex items-center gap-1.5 bg-[#FAF3DF] hover:bg-white text-[#083C2F] font-bold text-[11px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-lg hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
                   >
                     <span>Free Quote</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#083C2F]" />
@@ -95,7 +95,7 @@ export default function Hero() {
           <div className="flex items-center gap-3">
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center bg-[#083C2F] hover:bg-[#052920] text-white font-bold text-xs sm:text-sm tracking-wide px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all shadow-md hover:scale-103 active:scale-95 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-[#083C2F] hover:bg-[#052920] text-[#FAF3DF] font-bold text-xs sm:text-sm tracking-wide px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all shadow-md hover:scale-103 active:scale-95 cursor-pointer whitespace-nowrap"
             >
               Free Quote
             </Link>
@@ -149,7 +149,7 @@ export default function Hero() {
           </h2>
           <Link
             href="#contact"
-            className="inline-flex items-center justify-center bg-[#083C2F] hover:bg-[#052920] text-white font-bold text-xs sm:text-sm tracking-wide px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all shadow-md hover:scale-103 active:scale-95 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center bg-[#083C2F] hover:bg-[#052920] text-[#FAF3DF] font-bold text-xs sm:text-sm tracking-wide px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all shadow-md hover:scale-103 active:scale-95 cursor-pointer whitespace-nowrap"
           >
             Free Quote
           </Link>
