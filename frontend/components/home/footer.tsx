@@ -560,7 +560,7 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright, Developer Credit & Scroll to Top */}
         <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs text-[#FAF3DF]/75">
-          <p>© 2021 – {currentYear} Mantech. All Right Reserved.</p>
+          <p>© {currentYear} Mantech. All Right Reserved.</p>
 
           <div className="flex items-center gap-3 sm:gap-5">
             <p className="font-medium text-[11px] sm:text-xs">
