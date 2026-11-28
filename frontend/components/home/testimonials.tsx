@@ -159,7 +159,7 @@ export default function Testimonials({
                   key={item.id}
                   className="w-full shrink-0 flex-none"
                 >
-                  <div className="w-full min-h-[460px] sm:min-h-[400px] md:min-h-[370px] rounded-[24px] sm:rounded-[28px] bg-[#FAF3DF] border border-[#FAF3DF] p-6 sm:p-8 md:p-9 shadow-2xl shadow-black/35 flex flex-col md:flex-row items-stretch justify-between gap-6 sm:gap-8 text-[#083C2F]">
+                  <div className="w-full min-h-[460px] sm:min-h-[400px] md:min-h-[370px] rounded-[24px] sm:rounded-[28px] bg-[#FAF3DF] border border-[#FAF3DF] p-6 sm:p-8 md:p-9 shadow-none md:shadow-2xl md:shadow-black/35 flex flex-col md:flex-row items-stretch justify-between gap-6 sm:gap-8 text-[#083C2F]">
                     {/* Left Column: Brand Logo, Quote Highlight, Body & Author */}
                     <div className="flex-1 flex flex-col justify-between py-1 sm:py-2">
                       {/* Brand Identifier */}
