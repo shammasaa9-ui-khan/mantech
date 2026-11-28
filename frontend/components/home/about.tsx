@@ -58,26 +58,49 @@ export default function About({ data = aboutData }: AboutProps) {
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
-          {/* Left Column: Text Content */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            {/* Tagline / Subtitle with Accent Underline */}
-            <div className="inline-block mb-3">
-              <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#FAF3DF]/80">
-                {data.tag}
-              </span>
-              <div className="w-10 h-0.5 bg-[#FAF3DF] rounded-full mt-1.5 shadow-sm shadow-[#FAF3DF]/30" />
-            </div>
+        {/* 1. Mobile-Only Heading (Shown 1st on mobile, hidden on desktop) */}
+        <div className="lg:hidden mb-6">
+          {/* Tagline / Subtitle with Accent Underline */}
+          <div className="inline-block mb-3">
+            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#FAF3DF]/80">
+              {data.tag}
+            </span>
+            <div className="w-10 h-0.5 bg-[#FAF3DF] rounded-full mt-1.5 shadow-sm shadow-[#FAF3DF]/30" />
+          </div>
 
-            {/* Main Headline */}
-            <h2 className="text-2xl sm:text-3xl lg:text-[2.35rem] font-black tracking-tight text-[#FAF3DF] leading-[1.18] drop-shadow-sm">
-              {data.titlePrimary}{" "}
-              <span className="text-amber-300 inline-block drop-shadow-sm">
-                {data.highlightYear}
-              </span>{" "}
-              {data.titleSecondary}
-            </h2>
+          {/* Main Headline */}
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#FAF3DF] leading-[1.18] drop-shadow-sm">
+            {data.titlePrimary}{" "}
+            <span className="text-amber-300 inline-block drop-shadow-sm">
+              {data.highlightYear}
+            </span>{" "}
+            {data.titleSecondary}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+          
+          {/* 3. Text Content (Shown 3rd on mobile with order-2, Left Column on desktop with lg:order-1) */}
+          <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center">
+            {/* Desktop-Only Tagline & Headline (Hidden on mobile as it's shown 1st above) */}
+            <div className="hidden lg:block">
+              {/* Tagline / Subtitle with Accent Underline */}
+              <div className="inline-block mb-3">
+                <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#FAF3DF]/80">
+                  {data.tag}
+                </span>
+                <div className="w-10 h-0.5 bg-[#FAF3DF] rounded-full mt-1.5 shadow-sm shadow-[#FAF3DF]/30" />
+              </div>
+
+              {/* Main Headline */}
+              <h2 className="text-2xl sm:text-3xl lg:text-[2.35rem] font-black tracking-tight text-[#FAF3DF] leading-[1.18] drop-shadow-sm">
+                {data.titlePrimary}{" "}
+                <span className="text-amber-300 inline-block drop-shadow-sm">
+                  {data.highlightYear}
+                </span>{" "}
+                {data.titleSecondary}
+              </h2>
+            </div>
 
             {/* Paragraphs */}
             <div className="mt-4 space-y-3.5 text-[#FAF3DF]/85 text-sm sm:text-base leading-relaxed font-normal">
@@ -122,8 +145,8 @@ export default function About({ data = aboutData }: AboutProps) {
             </div>
           </div>
 
-          {/* Right Column: Hero Image Slider Box (Enlarged) */}
-          <div className="lg:col-span-6 relative flex justify-center lg:justify-end items-center w-full">
+          {/* 2. Hero Image Slider Box (Shown 2nd on mobile with order-1, Right Column on desktop with lg:order-2) */}
+          <div className="order-1 lg:order-2 lg:col-span-6 relative flex justify-center lg:justify-end items-center w-full">
             {/* Ambient Back Glow */}
             <div className="absolute -inset-3 bg-gradient-to-tr from-amber-400/25 via-[#FAF3DF]/15 to-emerald-500/25 rounded-[36px] blur-2xl opacity-75 pointer-events-none" />
 
