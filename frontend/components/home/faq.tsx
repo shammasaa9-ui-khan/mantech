@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, CheckCircle2, Send } from "lucide-react";
+import { ChevronDown, CheckCircle2 } from "lucide-react";
 import {
   faqData,
   faqHeaderData,
@@ -200,19 +200,16 @@ export default function Faq({
                   </div>
 
                   {/* Submit Button */}
-                  <div className="pt-2">
+                  <div className="pt-2 flex justify-center">
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-auto px-8 py-3.5 rounded-full bg-[#FAF3DF] hover:bg-white text-[#083C2F] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all hover:scale-103 active:scale-95 cursor-pointer disabled:opacity-70 flex items-center justify-center gap-2"
+                      className="w-auto px-8 py-3.5 rounded-full bg-[#0DBAAE] hover:bg-[#178D7D] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all hover:scale-103 active:scale-95 cursor-pointer disabled:opacity-70 flex items-center justify-center text-center"
                     >
                       {isSubmitting ? (
                         <span>Sending...</span>
                       ) : (
-                        <>
-                          <span>{header.submitButtonText}</span>
-                          <Send className="w-3.5 h-3.5" />
-                        </>
+                        <span>{header.submitButtonText}</span>
                       )}
                     </button>
                   </div>
