@@ -11,7 +11,7 @@ export default function Hero() {
       {/* ========================================================= */}
       {/* MOBILE HERO VIEW (Matches user design 100% on < md screens) */}
       {/* ========================================================= */}
-      <section className="relative w-full bg-[#012016] overflow-hidden select-none md:hidden">
+      <section className="relative w-full bg-[#012016] overflow-hidden select-none md:hidden pt-[60px] sm:pt-[70px]">
         <div className="relative w-full max-w-[540px] mx-auto aspect-[941/1672] min-h-[580px]">
           {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
@@ -23,11 +23,8 @@ export default function Hero() {
             className="object-cover object-bottom select-none z-0"
           />
 
-          {/* Top Blend Gradient Overlay: 100% seamless transition from top into artwork with zero hard lines */}
-          <div className="absolute top-0 left-0 right-0 h-44 sm:h-56 bg-gradient-to-b from-[#012016] via-[#012016]/80 to-transparent z-[5] pointer-events-none" />
-
           {/* Foreground Text & CTA Button positioned nicely in the upper portion */}
-          <div className="relative z-10 px-6 sm:px-8 pt-[100px] sm:pt-[115px] max-w-[92%] sm:max-w-[85%]">
+          <div className="relative z-10 px-6 sm:px-8 pt-[110px] sm:pt-[125px] max-w-[92%] sm:max-w-[85%]">
             <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
               Horizontal Directional Drilling in Oman
             </p>
