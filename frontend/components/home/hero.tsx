@@ -11,7 +11,7 @@ export default function Hero() {
       {/* ========================================================= */}
       {/* MOBILE HERO VIEW (Matches user design 100% on < md screens) */}
       {/* ========================================================= */}
-      <section className="relative w-full bg-[#04422B] overflow-hidden select-none md:hidden pt-[60px] sm:pt-[70px]">
+      <section className="relative w-full bg-[#012016] overflow-hidden select-none md:hidden pt-[60px] sm:pt-[70px]">
         <div className="relative w-full max-w-[540px] mx-auto aspect-[941/1672] min-h-[580px]">
           {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
@@ -23,12 +23,12 @@ export default function Hero() {
             className="object-cover object-bottom select-none z-0"
           />
 
-          {/* Foreground Text & CTA Button */}
-          <div className="relative z-10 px-6 sm:px-8 pt-7 sm:pt-9 max-w-[92%] sm:max-w-[85%]">
+          {/* Foreground Text & CTA Button positioned nicely in the upper portion */}
+          <div className="relative z-10 px-6 sm:px-8 pt-[110px] sm:pt-[125px] max-w-[92%] sm:max-w-[85%]">
             <p className="text-xs sm:text-sm font-medium tracking-wide text-[#FAF3DF]/90 mb-2 drop-shadow-sm">
               Horizontal Directional Drilling in Oman
             </p>
-            <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-5 drop-shadow-md">
+            <h1 className="text-[25px] sm:text-[30px] font-extrabold text-white tracking-tight leading-[1.18] mb-4.5 drop-shadow-md">
               Innovative Trenchless Solutions for Modern Infrastructure.
             </h1>
             <Link
@@ -46,7 +46,7 @@ export default function Hero() {
       {/* DESKTOP HERO VIEW (100% UNTOUCHED, exact current layout) */}
       {/* ========================================================= */}
       <section className="relative w-full h-screen min-h-[640px] max-h-[1080px] overflow-hidden bg-[#FAF3DF] text-[#083C2F] select-none hidden md:block">
-        
+
         {/* 1. TOP-LEFT CONTENT BLOCK (Slides in from the left side) */}
         <div className="absolute left-[6%] sm:left-[8%] lg:left-[10%] xl:left-[11%] top-[18%] sm:top-[20%] lg:top-[22%] z-30 max-w-sm sm:max-w-md lg:max-w-[460px] pointer-events-auto animate-slide-in-left">
           <p className="text-xs sm:text-sm font-normal tracking-wide text-[#083C2F]/80 mb-2 sm:mb-2.5">
@@ -85,10 +85,10 @@ export default function Hero() {
           <div className="relative h-full aspect-[1024/1535]">
             {/* Ambient Ground Shadow across feet */}
             <div className="absolute -bottom-1 sm:-bottom-1.5 left-1/2 -translate-x-1/2 w-[82%] h-6 sm:h-8 bg-black/35 rounded-[100%] blur-md pointer-events-none" />
-            
+
             {/* Front Left Foot Ground Contact Shadow */}
             <div className="absolute -bottom-0.5 sm:-bottom-1 left-[20%] sm:left-[22%] w-[34%] h-4 sm:h-5 bg-black/65 rounded-[100%] blur-[3px] sm:blur-[4px] pointer-events-none" />
-            
+
             {/* Rear Right Foot Stepping Shadow (Slightly diffused as heel lifts) */}
             <div className="absolute bottom-1 sm:bottom-1.5 right-[16%] sm:right-[18%] w-[32%] h-3.5 sm:h-4.5 bg-black/45 rounded-[100%] blur-[5px] sm:blur-[6px] pointer-events-none" />
 
