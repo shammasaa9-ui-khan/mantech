@@ -34,10 +34,10 @@ export const navData: NavData = {
     href: "#oman",
   },
   links: [
-    { label: "HOME", href: "/", isActive: true },
+    { label: "HOME", href: "#home", isActive: true },
     { label: "ABOUT US", href: "#about" },
     { label: "STATEMENTS", href: "#statements" },
-    { label: "ASSET", href: "#asset" },
+    { label: "ASSET", href: "#assets" },
     { label: "PROJECTS", href: "#projects" },
     { label: "MAJOR PROJECTS", href: "#major-projects" },
     { label: "CONTACT", href: "#contact" },

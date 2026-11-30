@@ -44,7 +44,17 @@ export default function Nave() {
         >
           
           {/* 1. LEFT: Brand Logo (Maintained constant previous size & authentic colors) */}
-          <Link href="/" className="shrink-0 flex items-center group py-1 pr-3 xl:pr-5">
+          <Link
+            href="#home"
+            onClick={(e) => {
+              if (window.location.pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.history.pushState(null, "", "#home");
+              }
+            }}
+            className="shrink-0 flex items-center group py-1 pr-3 xl:pr-5 cursor-pointer"
+          >
             <div className="relative flex items-center h-9 sm:h-11 md:h-12 w-auto transition-all duration-300">
               {/* Mobile (< lg): Light Logo */}
               <Image
@@ -80,7 +90,14 @@ export default function Nave() {
           <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-5 flex-1 justify-center">
             {/* HOME */}
             <Link
-              href="/"
+              href="#home"
+              onClick={(e) => {
+                if (window.location.pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.history.pushState(null, "", "#home");
+                }
+              }}
               className={`relative text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
                 isScrolled ? "text-[#FAF3DF]" : "text-[#083C2F]"
               }`}
@@ -115,7 +132,7 @@ export default function Nave() {
 
             {/* ASSET */}
             <Link
-              href="#asset"
+              href="#assets"
               className={`text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
                 isScrolled ? "text-[#FAF3DF]/85 hover:text-white" : "text-[#083C2F] hover:opacity-75"
               }`}
@@ -173,8 +190,8 @@ export default function Nave() {
             }`}
           />
 
-          {/* 3. RIGHT: CTA Button */}
-          <div className="flex items-center pl-3 xl:pl-5 shrink-0">
+          {/* 3. RIGHT: CTA Button + Mobile Quick HOME + Hamburger Toggle */}
+          <div className="flex items-center gap-2 pl-3 xl:pl-5 shrink-0">
             <Link
               href={navData.cta.href}
               className={`hidden sm:inline-flex items-center gap-1.5 font-bold text-xs tracking-wider px-5 py-2.5 rounded-full uppercase transition-all duration-200 shadow-sm hover:scale-103 cursor-pointer shrink-0 whitespace-nowrap ${
@@ -185,6 +202,21 @@ export default function Nave() {
             >
               <span>{navData.cta.label}</span>
               <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+
+            {/* Mobile Direct HOME button right on the pill */}
+            <Link
+              href="#home"
+              onClick={(e) => {
+                if (window.location.pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.history.pushState(null, "", "#home");
+                }
+              }}
+              className="lg:hidden text-[11px] sm:text-xs font-bold tracking-wider text-[#FAF3DF] uppercase px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-all cursor-pointer whitespace-nowrap active:scale-95"
+            >
+              HOME
             </Link>
 
             {/* Mobile Hamburger Toggle */}
@@ -211,8 +243,12 @@ export default function Nave() {
           >
             <nav className="flex flex-col space-y-3 px-1">
               <Link
-                href="/"
-                onClick={() => setMobileMenuOpen(false)}
+                href="#home"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.history.pushState(null, "", "#home");
+                }}
                 className="text-sm font-bold tracking-wider py-1 uppercase text-[#FAF3DF]"
               >
                 HOME
@@ -232,7 +268,7 @@ export default function Nave() {
                 STATEMENTS
               </Link>
               <Link
-                href="#asset"
+                href="#assets"
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-sm font-bold tracking-wider py-1 uppercase opacity-90 hover:opacity-100"
               >

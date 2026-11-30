@@ -18,8 +18,10 @@ export default function Home() {
       {/* 1. Top Navigation */}
       <Nave />
 
-      {/* 2. Hero Section */}
-      <Hero />
+      {/* 2. Hero Section (Home) */}
+      <div id="home" className="relative w-full scroll-mt-24">
+        <Hero />
+      </div>
 
       {/* 3. Status Stats Banner */}
       <Status />
