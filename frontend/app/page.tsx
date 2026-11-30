@@ -9,6 +9,7 @@ import Testimonials from "@/components/home/testimonials";
 import Faq from "@/components/home/faq";
 import DirectInquiry from "@/components/home/directInquiry";
 import Footer from "@/components/home/footer";
+import WhatsAppButton from "@/components/home/whatsappButton";
 
 export default function Home() {
   return (
@@ -42,6 +43,9 @@ export default function Home() {
 
       {/* 10. Footer Section */}
       <Footer />
+
+      {/* 11. Floating WhatsApp Chat Button */}
+      <WhatsAppButton />
     </main>
   );
 }
