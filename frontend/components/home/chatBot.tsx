@@ -145,6 +145,8 @@ export default function ChatBot() {
             className="object-contain select-none pointer-events-none group-hover:brightness-105 transition-all"
           />
         </span>
+        {/* Subtle Online Pulse Ring */}
+        <span className="absolute top-0 right-0 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-emerald-500 border-2 border-white rounded-full animate-pulse pointer-events-none" />
       </button>
 
       {/* ========================================================= */}
