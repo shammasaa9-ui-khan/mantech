@@ -129,6 +129,18 @@ export default function Nave() {
       window.addEventListener("touchstart", cancelOnUserInput, { passive: true, once: true });
 
       let startTime: number | null = null;
+      const triggerArrivalAnimation = () => {
+        if (href === "#home") return;
+        const targetEl = document.getElementById(href.slice(1));
+        if (!targetEl) return;
+        targetEl.classList.remove("section-arrive");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("section-arrive");
+        window.setTimeout(() => {
+          targetEl.classList.remove("section-arrive");
+        }, 650);
+      };
+
       const step = (timestamp: number) => {
         if (startTime === null) startTime = timestamp;
         const elapsed = timestamp - startTime;
@@ -144,6 +156,7 @@ export default function Nave() {
           rootEl.style.scrollBehavior = "";
           window.removeEventListener("wheel", cancelOnUserInput);
           window.removeEventListener("touchstart", cancelOnUserInput);
+          triggerArrivalAnimation();
         }
       };
 
@@ -298,29 +311,38 @@ export default function Nave() {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden mt-2 pt-3 pb-1 border-t border-[#FAF3DF]/15 animate-in slide-in-from-top-2 duration-200 bg-transparent text-[#FAF3DF]">
-            <nav className="flex flex-col space-y-3 px-1">
-              {navData.links.map((item) => {
+            <nav className="flex flex-col space-y-2.5 px-1">
+              {navData.links.map((item, idx) => {
                 const isActive = activeHref === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className={`text-sm font-bold tracking-wider py-1 uppercase transition-opacity ${
-                      isActive ? "text-[#FAF3DF] opacity-100" : "opacity-90 hover:opacity-100"
+                    style={{ animationDelay: `${idx * 45}ms` }}
+                    className={`animate-nav-item flex items-center justify-between text-sm font-bold tracking-wider py-1.5 px-2 rounded-xl uppercase transition-all active:scale-98 ${
+                      isActive
+                        ? "text-[#FAF3DF] bg-white/10"
+                        : "opacity-90 hover:opacity-100 hover:bg-white/5"
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FAF3DF]" />
+                    )}
                   </Link>
                 );
               })}
 
               {/* Mobile CTA */}
-              <div className="pt-3 border-t border-[#FAF3DF]/20">
+              <div
+                style={{ animationDelay: `${navData.links.length * 45}ms` }}
+                className="animate-nav-item pt-3 border-t border-[#FAF3DF]/20"
+              >
                 <Link
                   href={navData.cta.href}
                   onClick={(e) => handleNavClick(e, navData.cta.href, "#contact")}
-                  className="w-full inline-flex items-center justify-center gap-2 font-bold py-2.5 rounded-full text-xs uppercase tracking-wider shadow-md bg-[#FAF3DF] text-[#083C2F] hover:bg-white"
+                  className="w-full inline-flex items-center justify-center gap-2 font-bold py-2.5 rounded-full text-xs uppercase tracking-wider shadow-md bg-[#FAF3DF] text-[#083C2F] hover:bg-white active:scale-98 transition-transform"
                 >
                   <span>{navData.cta.label}</span>
                   <ArrowRight className="h-4 w-4" />

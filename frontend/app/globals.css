@@ -83,3 +83,33 @@ body {
   animation: slideInFromRight 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;
 }
+
+@keyframes navItemIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-nav-item {
+  animation: navItemIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sectionArrive {
+  0% {
+    opacity: 0.88;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-arrive {
+  animation: sectionArrive 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
