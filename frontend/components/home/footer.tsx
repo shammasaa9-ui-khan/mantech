@@ -55,7 +55,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs text-[#FAF3DF]/85 font-medium">
                 <li>
-                  <Link href="/" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+                  <Link href="#home" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
                     <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Home</span>
                   </Link>
@@ -373,7 +373,7 @@ export default function Footer() {
             <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-[13px] text-[#FAF3DF]/85 font-medium">
               <li>
                 <Link
-                  href="/"
+                  href="#home"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
                   <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />

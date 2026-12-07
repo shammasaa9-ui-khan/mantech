@@ -1,27 +1,185 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { navData } from "@/data/home/naveData";
+import { navData, NavItem } from "@/data/home/naveData";
+
+const LEFT_NAV_LINKS = navData.links.slice(0, 4);
+const RIGHT_NAV_LINKS = navData.links.slice(4);
+const SCROLL_SECTIONS = ["#home", "#projects", "#about", "#assets", "#statements", "#contact"] as const;
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
 
 export default function Nave() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("#home");
+  const scrollRafRef = useRef<number | null>(null);
+  const activeHrefRef = useRef<string>("#home");
+
+  const updateActiveHref = useCallback((href: string) => {
+    activeHrefRef.current = href;
+    setActiveHref(href);
+  }, []);
+
+  const stopScrollAnimation = useCallback(() => {
+    if (scrollRafRef.current !== null) {
+      window.cancelAnimationFrame(scrollRafRef.current);
+      scrollRafRef.current = null;
+      document.documentElement.style.scrollBehavior = "";
+    }
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      const y = window.scrollY;
+      setIsScrolled(y > 30);
+
+      // Skip scroll-spy updates while programmatic smooth scroll is running
+      if (scrollRafRef.current !== null) return;
+
+      if (y < 120) {
+        updateActiveHref("#home");
+        return;
       }
+
+      const probeY = y + (window.innerWidth >= 1024 ? 140 : 120);
+      let matched: string = "#home";
+      for (const selector of SCROLL_SECTIONS) {
+        if (selector === "#home") continue;
+        const el = document.getElementById(selector.slice(1));
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + y;
+        if (probeY >= top) {
+          matched = selector;
+        }
+      }
+
+      // Preserve MAJOR PROJECTS highlight when user stays inside Projects section
+      if (matched === "#projects" && activeHrefRef.current === "#major-projects") {
+        return;
+      }
+      updateActiveHref(matched);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      stopScrollAnimation();
+    };
+  }, [stopScrollAnimation, updateActiveHref]);
+
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string, highlightHref?: string) => {
+      if (!href.startsWith("#") || window.location.pathname !== "/") {
+        setMobileMenuOpen(false);
+        return;
+      }
+
+      e.preventDefault();
+      setMobileMenuOpen(false);
+
+      if (highlightHref) {
+        updateActiveHref(highlightHref);
+      } else if (navData.links.some((link) => link.href === href)) {
+        updateActiveHref(href);
+      }
+
+      let targetY = 0;
+      if (href !== "#home") {
+        const targetEl = document.getElementById(href.slice(1));
+        if (!targetEl) return;
+        const navOffset = window.innerWidth >= 1024 ? 76 : 68;
+        const rawTop = targetEl.getBoundingClientRect().top + window.scrollY - navOffset;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        targetY = Math.max(0, Math.min(rawTop, maxScroll));
+      }
+
+      window.history.pushState(null, "", href);
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        stopScrollAnimation();
+        window.scrollTo({ top: targetY, behavior: "auto" });
+        return;
+      }
+
+      stopScrollAnimation();
+
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      if (Math.abs(delta) < 2) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      const duration = Math.min(1000, Math.max(460, 380 + Math.abs(delta) * 0.18));
+      const rootEl = document.documentElement;
+      rootEl.style.scrollBehavior = "auto";
+
+      const cancelOnUserInput = () => {
+        stopScrollAnimation();
+        window.removeEventListener("wheel", cancelOnUserInput);
+        window.removeEventListener("touchstart", cancelOnUserInput);
+      };
+      window.addEventListener("wheel", cancelOnUserInput, { passive: true, once: true });
+      window.addEventListener("touchstart", cancelOnUserInput, { passive: true, once: true });
+
+      let startTime: number | null = null;
+      const step = (timestamp: number) => {
+        if (startTime === null) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeInOutCubic(progress);
+
+        window.scrollTo(0, startY + delta * eased);
+
+        if (progress < 1) {
+          scrollRafRef.current = window.requestAnimationFrame(step);
+        } else {
+          scrollRafRef.current = null;
+          rootEl.style.scrollBehavior = "";
+          window.removeEventListener("wheel", cancelOnUserInput);
+          window.removeEventListener("touchstart", cancelOnUserInput);
+        }
+      };
+
+      scrollRafRef.current = window.requestAnimationFrame(step);
+    },
+    [stopScrollAnimation, updateActiveHref]
+  );
+
+  const renderDesktopLink = (item: NavItem) => {
+    const isActive = activeHref === item.href;
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={(e) => handleNavClick(e, item.href)}
+        className={`relative text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
+          isActive
+            ? isScrolled
+              ? "text-[#FAF3DF]"
+              : "text-[#083C2F]"
+            : isScrolled
+              ? "text-[#FAF3DF]/85 hover:text-white"
+              : "text-[#083C2F] hover:opacity-75"
+        }`}
+      >
+        <span>{item.label}</span>
+        {isActive && (
+          <span
+            className={`absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full transition-colors duration-300 ${
+              isScrolled ? "bg-[#FAF3DF]" : "bg-[#083C2F]"
+            }`}
+          />
+        )}
+      </Link>
+    );
+  };
 
   return (
     <header
@@ -42,17 +200,10 @@ export default function Nave() {
             isScrolled ? "" : "lg:h-18"
           }`}
         >
-          
-          {/* 1. LEFT: Brand Logo (Maintained constant previous size & authentic colors) */}
+          {/* 1. LEFT: Brand Logo */}
           <Link
             href="#home"
-            onClick={(e) => {
-              if (window.location.pathname === "/") {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                window.history.pushState(null, "", "#home");
-              }
-            }}
+            onClick={(e) => handleNavClick(e, "#home")}
             className="shrink-0 flex items-center group py-1 pr-3 xl:pr-5 cursor-pointer"
           >
             <div className="relative flex items-center h-9 sm:h-11 md:h-12 w-auto transition-all duration-300">
@@ -88,99 +239,22 @@ export default function Nave() {
 
           {/* 2. CENTER: Linear Nav Items */}
           <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-5 flex-1 justify-center">
-            {/* HOME */}
-            <Link
-              href="#home"
-              onClick={(e) => {
-                if (window.location.pathname === "/") {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                  window.history.pushState(null, "", "#home");
-                }
-              }}
-              className={`relative text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
-                isScrolled ? "text-[#FAF3DF]" : "text-[#083C2F]"
-              }`}
-            >
-              <span>HOME</span>
-              <span
-                className={`absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full transition-colors duration-300 ${
-                  isScrolled ? "bg-[#FAF3DF]" : "bg-[#083C2F]"
-                }`}
-              />
-            </Link>
-
-            {/* ABOUT US */}
-            <Link
-              href="#about"
-              className={`text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
-                isScrolled ? "text-[#FAF3DF]/85 hover:text-white" : "text-[#083C2F] hover:opacity-75"
-              }`}
-            >
-              ABOUT US
-            </Link>
-
-            {/* STATEMENTS */}
-            <Link
-              href="#statements"
-              className={`text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
-                isScrolled ? "text-[#FAF3DF]/85 hover:text-white" : "text-[#083C2F] hover:opacity-75"
-              }`}
-            >
-              STATEMENTS
-            </Link>
-
-            {/* ASSET */}
-            <Link
-              href="#assets"
-              className={`text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
-                isScrolled ? "text-[#FAF3DF]/85 hover:text-white" : "text-[#083C2F] hover:opacity-75"
-              }`}
-            >
-              ASSET
-            </Link>
+            {LEFT_NAV_LINKS.map(renderDesktopLink)}
 
             {/* CENTER BRAND TITLE: MANTECH OMAN (Only visible at start, hidden when scrolled/moving) */}
             {!isScrolled && (
               <Link
-                href="#oman"
+                href={navData.centerBrand.href}
+                onClick={(e) => handleNavClick(e, navData.centerBrand.href, "#about")}
                 className="px-2 xl:px-4 pb-0.5 cursor-pointer transition-transform hover:scale-103 shrink-0 flex items-center animate-in fade-in duration-300"
               >
                 <span className="font-sans text-2xl sm:text-3xl lg:text-[30px] xl:text-[36px] 2xl:text-[40px] font-bold tracking-[0.02em] text-[#083C2F] uppercase leading-none hover:opacity-85 transition-opacity whitespace-nowrap">
-                  MANTECH OMAN
+                  {navData.centerBrand.title}
                 </span>
               </Link>
             )}
 
-            {/* PROJECTS */}
-            <Link
-              href="#projects"
-              className={`text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
-                isScrolled ? "text-[#FAF3DF]/85 hover:text-white" : "text-[#083C2F] hover:opacity-75"
-              }`}
-            >
-              PROJECTS
-            </Link>
-
-            {/* MAJOR PROJECTS */}
-            <Link
-              href="#major-projects"
-              className={`text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
-                isScrolled ? "text-[#FAF3DF]/85 hover:text-white" : "text-[#083C2F] hover:opacity-75"
-              }`}
-            >
-              MAJOR PROJECTS
-            </Link>
-
-            {/* CONTACT */}
-            <Link
-              href="#contact"
-              className={`text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
-                isScrolled ? "text-[#FAF3DF]/85 hover:text-white" : "text-[#083C2F] hover:opacity-75"
-              }`}
-            >
-              CONTACT
-            </Link>
+            {RIGHT_NAV_LINKS.map(renderDesktopLink)}
           </nav>
 
           {/* Right Vertical Divider */}
@@ -190,10 +264,11 @@ export default function Nave() {
             }`}
           />
 
-          {/* 3. RIGHT: CTA Button + Mobile Quick HOME + Hamburger Toggle */}
-          <div className="flex items-center gap-2 pl-3 xl:pl-5 shrink-0">
+          {/* 3. RIGHT: CTA Button + Hamburger Toggle */}
+          <div className="flex items-center pl-3 xl:pl-5 shrink-0">
             <Link
               href={navData.cta.href}
+              onClick={(e) => handleNavClick(e, navData.cta.href, "#contact")}
               className={`hidden sm:inline-flex items-center gap-1.5 font-bold text-xs tracking-wider px-5 py-2.5 rounded-full uppercase transition-all duration-200 shadow-sm hover:scale-103 cursor-pointer shrink-0 whitespace-nowrap ${
                 isScrolled
                   ? "bg-[#FAF3DF] hover:bg-white text-[#083C2F]"
@@ -202,21 +277,6 @@ export default function Nave() {
             >
               <span>{navData.cta.label}</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-
-            {/* Mobile Direct HOME button right on the pill */}
-            <Link
-              href="#home"
-              onClick={(e) => {
-                if (window.location.pathname === "/") {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                  window.history.pushState(null, "", "#home");
-                }
-              }}
-              className="lg:hidden text-[11px] sm:text-xs font-bold tracking-wider text-[#FAF3DF] uppercase px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition-all cursor-pointer whitespace-nowrap active:scale-95"
-            >
-              HOME
             </Link>
 
             {/* Mobile Hamburger Toggle */}
@@ -233,74 +293,33 @@ export default function Nave() {
               )}
             </button>
           </div>
-
         </div>
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div
-            className="lg:hidden mt-2 pt-3 pb-1 border-t border-[#FAF3DF]/15 animate-in slide-in-from-top-2 duration-200 bg-transparent text-[#FAF3DF]"
-          >
+          <div className="lg:hidden mt-2 pt-3 pb-1 border-t border-[#FAF3DF]/15 animate-in slide-in-from-top-2 duration-200 bg-transparent text-[#FAF3DF]">
             <nav className="flex flex-col space-y-3 px-1">
-              <Link
-                href="#home"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                  window.history.pushState(null, "", "#home");
-                }}
-                className="text-sm font-bold tracking-wider py-1 uppercase text-[#FAF3DF]"
-              >
-                HOME
-              </Link>
-              <Link
-                href="#about"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold tracking-wider py-1 uppercase opacity-90 hover:opacity-100"
-              >
-                ABOUT US
-              </Link>
-              <Link
-                href="#statements"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold tracking-wider py-1 uppercase opacity-90 hover:opacity-100"
-              >
-                STATEMENTS
-              </Link>
-              <Link
-                href="#assets"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold tracking-wider py-1 uppercase opacity-90 hover:opacity-100"
-              >
-                ASSET
-              </Link>
-              <Link
-                href="#projects"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold tracking-wider py-1 uppercase opacity-90 hover:opacity-100"
-              >
-                PROJECTS
-              </Link>
-              <Link
-                href="#major-projects"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold tracking-wider py-1 uppercase opacity-90 hover:opacity-100"
-              >
-                MAJOR PROJECTS
-              </Link>
-              <Link
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold tracking-wider py-1 uppercase opacity-90 hover:opacity-100"
-              >
-                CONTACT
-              </Link>
+              {navData.links.map((item) => {
+                const isActive = activeHref === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`text-sm font-bold tracking-wider py-1 uppercase transition-opacity ${
+                      isActive ? "text-[#FAF3DF] opacity-100" : "opacity-90 hover:opacity-100"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
 
               {/* Mobile CTA */}
               <div className="pt-3 border-t border-[#FAF3DF]/20">
                 <Link
                   href={navData.cta.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, navData.cta.href, "#contact")}
                   className="w-full inline-flex items-center justify-center gap-2 font-bold py-2.5 rounded-full text-xs uppercase tracking-wider shadow-md bg-[#FAF3DF] text-[#083C2F] hover:bg-white"
                 >
                   <span>{navData.cta.label}</span>

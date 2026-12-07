@@ -19,18 +19,22 @@ export default function Home() {
       <Nave />
 
       {/* 2. Hero Section (Home) */}
-      <div id="home" className="relative w-full scroll-mt-24">
+      <div id="home" className="relative w-full scroll-mt-0">
         <Hero />
       </div>
 
       {/* 3. Status Stats Banner */}
       <Status />
 
-      {/* 4. Recent Projects Section */}
-      <Projects />
+      {/* 4. Recent Projects Section (Projects & Major Projects) */}
+      <div id="major-projects" className="relative w-full">
+        <Projects />
+      </div>
 
-      {/* 5. About Us Section */}
-      <About />
+      {/* 5. About Us Section (About & Mantech Oman) */}
+      <div id="oman" className="relative w-full">
+        <About />
+      </div>
 
       {/* 6. Major Assets Section (3D Coverflow Carousel) */}
       <Assets />
@@ -38,11 +42,15 @@ export default function Home() {
       {/* 7. Frequently Asked Questions & Contact Form */}
       <Faq />
 
-      {/* 8. Testimonials Section (Brands That Trust Us) */}
-      <Testimonials />
+      {/* 8. Testimonials Section (Statements / Brands That Trust Us) */}
+      <div id="statements" className="relative w-full">
+        <Testimonials />
+      </div>
 
-      {/* 9. Direct Inquiry Section */}
-      <DirectInquiry />
+      {/* 9. Direct Inquiry Section (Contact & Quote) */}
+      <div id="contact" className="relative w-full">
+        <DirectInquiry />
+      </div>
 
       {/* 10. Footer Section */}
       <Footer />

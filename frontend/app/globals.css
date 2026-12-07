@@ -12,6 +12,11 @@
   --font-sora: var(--font-sora), system-ui, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 html, body {
   overflow-x: hidden;
 }
