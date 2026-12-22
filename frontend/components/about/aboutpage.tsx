@@ -62,8 +62,8 @@ export default function AboutPage() {
               A COMPLETE RANGE OF TRENCHLESS &amp; HDD SOLUTIONS FOR MODERN INFRASTRUCTURE.
             </p>
 
-            {/* 3-Row Feature Card */}
-            <div className="mt-8 rounded-2xl border border-[#083C2F]/15 bg-white/70 shadow-sm divide-y divide-[#083C2F]/10 overflow-hidden">
+            {/* 3-Row Feature Card (Dark Green) */}
+            <div className="mt-8 rounded-2xl border border-[#083C2F] bg-[#083C2F] shadow-md divide-y divide-[#FAF3DF]/15 overflow-hidden text-[#FAF3DF]">
               {HIGHLIGHTS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -71,14 +71,14 @@ export default function AboutPage() {
                     key={item.title}
                     className="flex items-center gap-4 p-4 sm:p-5"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#083C2F]/10 text-[#083C2F] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#FAF3DF]/15 text-[#FAF3DF] flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#083C2F]">
+                      <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#FAF3DF]">
                         {item.title}
                       </h3>
-                      <p className="text-xs text-[#083C2F]/70 mt-0.5">
+                      <p className="text-xs text-[#FAF3DF]/80 mt-0.5">
                         {item.subtitle}
                       </p>
                     </div>
