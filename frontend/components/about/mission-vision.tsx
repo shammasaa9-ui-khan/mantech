@@ -8,12 +8,20 @@ export default function MissionVision() {
       <div className="grid grid-cols-1 md:grid-cols-2">
         {/* LEFT HALF: MISSION (Dark Forest Green #083C2F) */}
         <div className="relative bg-[#083C2F] text-[#FAF3DF] px-6 sm:px-10 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center overflow-hidden">
-          {/* Subtle geometric puzzle-like block pattern */}
-          <div className="pointer-events-none absolute inset-0 opacity-15">
-            <div className="absolute top-0 left-0 w-32 h-32 bg-white/10" />
-            <div className="absolute top-32 left-32 w-28 h-28 bg-black/20" />
-            <div className="absolute bottom-0 right-10 w-36 h-36 bg-white/10" />
-            <div className="absolute bottom-24 left-10 w-24 h-24 bg-black/15" />
+          {/* Subtle spaced square grid pattern */}
+          <div className="pointer-events-none absolute inset-0 p-4 sm:p-6 grid grid-cols-6 gap-3 sm:gap-4 opacity-20">
+            {Array.from({ length: 24 }).map((_, idx) => (
+              <div
+                key={idx}
+                className={`aspect-square rounded-md ${
+                  idx % 3 === 0
+                    ? "bg-[#FAF3DF]/20"
+                    : idx % 2 === 0
+                      ? "bg-black/20"
+                      : "bg-[#FAF3DF]/10"
+                }`}
+              />
+            ))}
           </div>
 
           <div className="relative z-10 max-w-lg">
@@ -38,12 +46,20 @@ export default function MissionVision() {
 
         {/* RIGHT HALF: VISION (Off-White / Cream #FAF3DF) */}
         <div className="relative bg-[#FAF3DF] text-[#083C2F] px-6 sm:px-10 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center md:items-end overflow-hidden">
-          {/* Subtle geometric puzzle-like block pattern */}
-          <div className="pointer-events-none absolute inset-0 opacity-20">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#083C2F]/10" />
-            <div className="absolute top-28 right-32 w-28 h-28 bg-[#083C2F]/5" />
-            <div className="absolute bottom-0 left-10 w-36 h-36 bg-[#083C2F]/10" />
-            <div className="absolute bottom-24 right-12 w-24 h-24 bg-[#083C2F]/5" />
+          {/* Subtle spaced square grid pattern */}
+          <div className="pointer-events-none absolute inset-0 p-4 sm:p-6 grid grid-cols-6 gap-3 sm:gap-4 opacity-25">
+            {Array.from({ length: 24 }).map((_, idx) => (
+              <div
+                key={idx}
+                className={`aspect-square rounded-md ${
+                  idx % 3 === 0
+                    ? "bg-[#083C2F]/15"
+                    : idx % 2 === 0
+                      ? "bg-[#083C2F]/8"
+                      : "bg-[#083C2F]/12"
+                }`}
+              />
+            ))}
           </div>
 
           {/* Interlocking puzzle tabs along the center seam (desktop) */}
