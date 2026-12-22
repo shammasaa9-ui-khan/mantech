@@ -3,6 +3,8 @@ export const aboutPageData = {
   about: {
     label: "ABOUT US",
     title: "The Best HDD Professionals With 20 Years of Experience",
+    image: "/images/hero/hero1.png",
+    imageAlt: "ManTech Horizontal Directional Drilling Equipment",
     paragraphs: [
       "ManTech Trading and Contracting is a leading Horizontal Directional Drilling (HDD) company in Qatar, specializing in trenchless technology for efficient underground construction.",
 
