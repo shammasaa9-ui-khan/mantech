@@ -187,20 +187,6 @@ export default function Contact() {
               </form>
             )}
           </div>
-          </div>
-
-          {/* Right Column: Embedded Google Map */}
-          <div className="lg:col-span-6">
-            <div className="h-full min-h-[360px] w-full rounded-2xl overflow-hidden border border-[#FAF3DF]/30 shadow-[0_0_45px_rgba(250,243,223,0.08)] bg-[#041D15]">
-              <iframe
-                title="MANTECH Location - Al Maabela, Seeb, Muscat, Oman"
-                src="https://www.google.com/maps?q=Al+Maabela,+Seeb,+Muscat,+Oman&output=embed"
-                className="w-full h-full min-h-[360px] border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </div>
         </div>
       </section>
 
