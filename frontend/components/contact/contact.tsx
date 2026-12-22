@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import {
   Phone,
   Mail,
@@ -205,23 +204,9 @@ export default function Contact() {
           className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 bg-[#FAF3DF]/5 rounded-full blur-3xl"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Large Mantech Logo */}
-          <div className="lg:col-span-6 flex items-center justify-center">
-            <div className="relative w-64 sm:w-80 lg:w-96 aspect-[3/1]">
-              <Image
-                src="/images/logo/logo-light.png"
-                alt="Mantech Trenchless Solutions"
-                fill
-                sizes="(max-width: 1024px) 320px, 384px"
-                className="object-contain drop-shadow-2xl"
-              />
-            </div>
-          </div>
-
-          {/* Right Column: Glowing Branch Contact Card */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-md rounded-2xl bg-[#041D15]/85 backdrop-blur-md text-[#FAF3DF] p-6 sm:p-8 shadow-[0_0_45px_rgba(250,243,223,0.08)] border border-[#FAF3DF]/30">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex justify-center">
+          {/* Centered Glowing Branch Contact Card */}
+          <div className="w-full max-w-md rounded-2xl bg-[#041D15]/85 backdrop-blur-md text-[#FAF3DF] p-6 sm:p-8 shadow-[0_0_45px_rgba(250,243,223,0.08)] border border-[#FAF3DF]/30">
           {/* Top Badge */}
           <span className="inline-block px-3.5 py-1 rounded-full bg-[#FAF3DF]/15 border border-[#FAF3DF]/25 text-[10px] font-extrabold uppercase tracking-widest text-[#FAF3DF]">
             {branchCard.badge}
@@ -322,7 +307,6 @@ export default function Contact() {
             </span>
             <ExternalLink className="w-3.5 h-3.5 opacity-75" />
           </a>
-            </div>
           </div>
         </div>
       </section>
