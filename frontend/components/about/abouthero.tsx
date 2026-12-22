@@ -36,13 +36,13 @@ export default function AboutHero() {
 
           {/* RIGHT COLUMN: Framed Square Image + Brand Caption */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-square rounded-lg overflow-hidden border border-[#FAF3DF]/40 shadow-2xl bg-[#062E24]">
+            <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-full h-[340px] sm:h-[400px] lg:h-[430px] rounded-lg overflow-hidden border border-[#FAF3DF]/40 shadow-2xl bg-[#062E24]">
               <Image
                 src="/images/hero/hero1.png"
                 alt="MANTECH Trenchless Solutions"
                 fill
                 priority
-                sizes="(max-width: 1024px) 90vw, 380px"
+                sizes="(max-width: 1024px) 95vw, 520px"
                 className="object-cover"
               />
             </div>
