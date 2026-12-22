@@ -108,7 +108,7 @@ export default function Faq({
 
                   {/* Collapsible Answer */}
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#FAF3DF]/85 leading-relaxed font-normal border-t border-[#FAF3DF]/15 animate-in fade-in duration-200">
+                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#FAF3DF]/85 leading-relaxed font-normal text-justify border-t border-[#FAF3DF]/15 animate-in fade-in duration-200">
                       {item.answer}
                     </div>
                   )}
