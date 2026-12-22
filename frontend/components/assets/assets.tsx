@@ -30,17 +30,15 @@ export default function AssetsPageSection() {
               key={item.id}
               className="group bg-white rounded-2xl border border-[#083C2F]/10 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
             >
-              {/* Clean White Image Container */}
-              <div className="relative w-full aspect-[16/10] bg-white p-6 sm:p-8 flex items-center justify-center">
-                <div className="relative w-full h-full">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-contain transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
+              {/* Full-Bleed Image Container */}
+              <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
 
               {/* Subtle Bottom Caption */}
