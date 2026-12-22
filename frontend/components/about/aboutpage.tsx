@@ -18,10 +18,8 @@ export default function AboutPage() {
               {about.title}
             </h1>
 
-            <div className="mt-8 space-y-5 text-gray-600 leading-8">
-              {about.paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+            <div className="mt-8 text-gray-600 leading-8 text-justify">
+              <p>{about.paragraphs.join(" ")}</p>
             </div>
           </div>
 
