@@ -30,6 +30,17 @@ const STEPS = [
 export default function HowWeServe() {
   return (
     <section className="relative w-full bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] py-16 sm:py-20 lg:py-24 overflow-hidden select-none">
+      {/* Subtle architectural grid background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-10"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #FAF3DF 1px, transparent 1px), linear-gradient(to bottom, #FAF3DF 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+        }}
+      />
+
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         {/* Top Tagline & Heading */}
         <div className="max-w-2xl">
