@@ -295,18 +295,20 @@ export default function Contact() {
             </a>
           </div>
 
-          <a
-            href={branchCard.mapsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2.5 w-full inline-flex items-center justify-between py-2.5 px-4 rounded-xl border border-[#FAF3DF]/25 hover:border-[#FAF3DF]/50 bg-[#FAF3DF]/5 hover:bg-[#FAF3DF]/10 text-[#FAF3DF] font-bold text-xs transition-all cursor-pointer"
-          >
-            <span className="inline-flex items-center gap-2">
-              <Navigation className="w-3.5 h-3.5" />
-              <span>Google Maps Directions</span>
-            </span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-75" />
-          </a>
+          <div className="mt-3 flex justify-center">
+            <a
+              href={branchCard.mapsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 py-2.5 px-6 rounded-xl border border-[#FAF3DF]/25 hover:border-[#FAF3DF]/50 bg-[#FAF3DF]/5 hover:bg-[#FAF3DF]/10 text-[#FAF3DF] font-bold text-xs transition-all cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Navigation className="w-3.5 h-3.5" />
+                <span>Google Maps Directions</span>
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-75" />
+            </a>
+          </div>
           </div>
         </div>
       </section>
