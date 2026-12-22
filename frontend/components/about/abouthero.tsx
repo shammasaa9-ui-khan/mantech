@@ -1,6 +1,15 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function AboutHero() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 80);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <section className="relative w-full bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] pt-28 sm:pt-32 pb-16 sm:pb-20 lg:pb-24 overflow-hidden select-none">
       {/* Subtle architectural grid background */}
@@ -31,8 +40,14 @@ export default function AboutHero() {
             </p>
           </div>
 
-          {/* RIGHT COLUMN: Framed Image + Brand Caption */}
-          <div className="lg:col-span-6 flex flex-col items-center">
+          {/* RIGHT COLUMN: Framed Image + Brand Caption (Pop-up on page open) */}
+          <div
+            className={`lg:col-span-6 flex flex-col items-center transition-all duration-700 ease-out ${
+              isVisible
+                ? "opacity-100 scale-100 translate-y-0"
+                : "opacity-0 scale-90 translate-y-4"
+            }`}
+          >
             <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-full h-[340px] sm:h-[400px] lg:h-[430px] rounded-lg overflow-hidden border border-[#FAF3DF]/30 shadow-2xl bg-black">
               <Image
                 src="/images/hero/hero1.png"
