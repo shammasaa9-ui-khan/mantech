@@ -50,7 +50,7 @@ export default function Contact() {
           {contactData.heading}
         </h1>
 
-        <div className="mt-10 sm:mt-12 rounded-2xl border border-[#083C2F]/15 bg-[#FAF3DF] shadow-lg p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="mt-8 sm:mt-10 rounded-2xl border border-[#083C2F]/15 bg-[#FAF3DF] shadow-lg p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Meta Info */}
           <div className="lg:col-span-3 space-y-6 text-xs sm:text-sm text-[#083C2F]/80 font-medium">
             <div>
@@ -79,7 +79,7 @@ export default function Contact() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <p className="text-xs sm:text-sm font-bold text-[#083C2F] mb-3">
                     Name (required)
@@ -167,7 +167,7 @@ export default function Contact() {
                     Project description
                   </label>
                   <textarea
-                    rows={3}
+                    rows={2}
                     value={formData.description}
                     onChange={(e) =>
                       setFormData({ ...formData, description: e.target.value })
