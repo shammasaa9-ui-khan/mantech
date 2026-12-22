@@ -25,8 +25,14 @@ export default function AboutHero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* LEFT COLUMN: Bold Multi-line Headline + Short Intro */}
-          <div className="lg:col-span-6">
+          {/* LEFT COLUMN: Bold Multi-line Headline + Short Intro (Slides in from left) */}
+          <div
+            className={`lg:col-span-6 transition-all duration-[1200ms] ease-out ${
+              isVisible
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 -translate-x-16"
+            }`}
+          >
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] text-[#FAF3DF]">
               <span className="block">Built on Precision.</span>
               <span className="block mt-1">Driven by Excellence.</span>
@@ -40,9 +46,9 @@ export default function AboutHero() {
             </p>
           </div>
 
-          {/* RIGHT COLUMN: Framed Image + Brand Caption (Pop-up on page open) */}
+          {/* RIGHT COLUMN: Framed Image + Brand Caption (Slow Pop-up on page open) */}
           <div
-            className={`lg:col-span-6 flex flex-col items-center transition-all duration-700 ease-out ${
+            className={`lg:col-span-6 flex flex-col items-center transition-all duration-[1200ms] ease-out ${
               isVisible
                 ? "opacity-100 scale-100 translate-y-0"
                 : "opacity-0 scale-90 translate-y-4"
