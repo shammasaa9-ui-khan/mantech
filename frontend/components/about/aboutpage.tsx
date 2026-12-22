@@ -63,7 +63,7 @@ export default function AboutPage() {
             </p>
 
             {/* 3-Row Feature Card (Dark Green Gradient + Grid) */}
-            <div className="relative mt-8 rounded-2xl border border-[#FAF3DF]/20 bg-gradient-to-r from-[#02100B] via-[#05261D] to-[#083C2F] shadow-md divide-y divide-[#FAF3DF]/15 overflow-hidden text-[#FAF3DF]">
+            <div className="relative mt-8 rounded-2xl border border-[#FAF3DF]/20 bg-gradient-to-r from-[#02100B] via-[#05261D] to-[#083C2F] shadow-md overflow-hidden text-[#FAF3DF]">
               {/* Subtle architectural grid background */}
               <div
                 aria-hidden="true"
@@ -74,27 +74,29 @@ export default function AboutPage() {
                   backgroundSize: "64px 64px",
                 }}
               />
-              {HIGHLIGHTS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="relative z-10 flex items-center gap-4 p-4 sm:p-5"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-[#FAF3DF]/15 text-[#FAF3DF] flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5" />
+              <div className="relative z-10 divide-y divide-[#FAF3DF]/15">
+                {HIGHLIGHTS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex items-center gap-4 p-4 sm:p-5"
+                    >
+                      <div className="w-10 h-10 rounded-full bg-[#FAF3DF]/15 text-[#FAF3DF] flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#FAF3DF]">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-[#FAF3DF]/80 mt-0.5">
+                          {item.subtitle}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#FAF3DF]">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-[#FAF3DF]/80 mt-0.5">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
 
