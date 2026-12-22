@@ -18,12 +18,9 @@ export default function AboutHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* LEFT COLUMN: Bold Multi-line Headline + Short Intro */}
           <div className="lg:col-span-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
-              <span className="block text-white">Built on</span>
-              <span className="block text-white">Precision.</span>
-              <span className="block text-[#FAF3DF] mt-1">
-                Driven by Excellence.
-              </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] text-[#FAF3DF]">
+              <span className="block">Built on Precision.</span>
+              <span className="block mt-1">Driven by Excellence.</span>
             </h1>
 
             <p className="mt-6 text-sm sm:text-base text-[#FAF3DF]/85 max-w-xl leading-relaxed text-justify">
