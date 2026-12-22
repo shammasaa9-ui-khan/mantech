@@ -6,8 +6,6 @@ import {
   Mail,
   MapPin,
   Clock,
-  Navigation,
-  ExternalLink,
   CheckCircle2,
 } from "lucide-react";
 import { contactData } from "@/data/contact/contactData";
@@ -293,21 +291,6 @@ export default function Contact() {
               className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20BA5C] text-white font-bold text-xs transition-all shadow-sm cursor-pointer"
             >
               <span>WhatsApp</span>
-            </a>
-          </div>
-
-          <div className="mt-3 flex justify-center">
-            <a
-              href={branchCard.mapsHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 py-2.5 px-6 rounded-xl border border-[#FAF3DF]/25 hover:border-[#FAF3DF]/50 bg-[#FAF3DF]/5 hover:bg-[#FAF3DF]/10 text-[#FAF3DF] font-bold text-xs transition-all cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Navigation className="w-3.5 h-3.5" />
-                <span>Google Maps Directions</span>
-              </span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-75" />
             </a>
           </div>
           </div>
