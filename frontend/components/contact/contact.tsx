@@ -53,7 +53,7 @@ export default function Contact() {
 
         <div className="mt-10 sm:mt-12 rounded-2xl border border-[#083C2F]/15 bg-white/70 shadow-lg p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Meta Info */}
-          <div className="lg:col-span-5 space-y-6 text-xs sm:text-sm text-[#083C2F]/80 font-medium">
+          <div className="lg:col-span-3 space-y-6 text-xs sm:text-sm text-[#083C2F]/80 font-medium">
             <div>
               <p className="text-[#083C2F] font-semibold">{contactData.location}</p>
               <p className="mt-0.5">{contactData.year}</p>
@@ -67,7 +67,7 @@ export default function Contact() {
           </div>
 
           {/* Right Underline Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-9">
             {isSubmitted ? (
               <div className="py-10 px-6 rounded-2xl border border-[#083C2F]/20 bg-white/60 flex flex-col items-center text-center">
                 <CheckCircle2 className="w-10 h-10 text-[#083C2F] mb-3" />
