@@ -27,13 +27,13 @@ export default function AboutPage() {
 
           {/* Right Column: Side Image */}
           {about.image && (
-            <div className="lg:col-span-5">
-              <div className="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-xl border border-[#083C2F]/15 bg-[#083C2F]/5">
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-sm lg:max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-[#083C2F]/15 bg-[#083C2F]/5">
                 <Image
                   src={about.image}
                   alt={about.imageAlt || about.title}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  sizes="(max-width: 1024px) 100vw, 360px"
                   className="object-cover"
                 />
               </div>
