@@ -1,0 +1,65 @@
+import Image from "next/image";
+
+export default function AboutHero() {
+  return (
+    <section className="relative w-full bg-[#083C2F] text-[#FAF3DF] pt-28 sm:pt-32 pb-16 sm:pb-20 lg:pb-24 overflow-hidden select-none">
+      {/* Subtle architectural grid background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-10"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #FAF3DF 1px, transparent 1px), linear-gradient(to bottom, #FAF3DF 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* LEFT COLUMN: Bold Multi-line Headline + Short Intro */}
+          <div className="lg:col-span-7">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
+              <span className="block text-white">Built on</span>
+              <span className="block text-white">Precision.</span>
+              <span className="block text-[#FAF3DF] mt-1">
+                Driven by Excellence.
+              </span>
+            </h1>
+
+            <p className="mt-6 text-sm sm:text-base text-[#FAF3DF]/85 max-w-xl leading-relaxed text-justify">
+              MANTECH is a leading Horizontal Directional Drilling (HDD) and
+              trenchless infrastructure specialist in Oman, delivering reliable
+              underground utility crossings, modern machinery, and sustainable
+              engineering solutions.
+            </p>
+          </div>
+
+          {/* RIGHT COLUMN: Framed Square Image + Brand Caption */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] aspect-square rounded-lg overflow-hidden border border-[#FAF3DF]/40 shadow-2xl bg-[#062E24]">
+              <Image
+                src="/images/hero/hero1.png"
+                alt="MANTECH Trenchless Solutions"
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 380px"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="mt-5 text-center">
+              <p className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-[#FAF3DF]">
+                MANTECH
+              </p>
+              <p className="mt-1.5 text-[10px] sm:text-xs font-medium uppercase tracking-[0.2em] text-[#FAF3DF]/65">
+                TRENCHLESS &amp; HDD
+                <br />
+                INFRASTRUCTURE SOLUTIONS
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
