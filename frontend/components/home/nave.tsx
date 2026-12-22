@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { navData, NavItem } from "@/data/home/naveData";
 
@@ -15,9 +16,13 @@ function easeInOutCubic(t: number): number {
 }
 
 export default function Nave() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>("#home");
+  const [activeHref, setActiveHref] = useState<string>(
+    pathname === "/about" ? "/about" : "#home"
+  );
+  const showPill = isScrolled || pathname !== "/";
   const scrollRafRef = useRef<number | null>(null);
   const activeHrefRef = useRef<string>("#home");
 
@@ -176,10 +181,10 @@ export default function Nave() {
         onClick={(e) => handleNavClick(e, item.href)}
         className={`relative text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
           isActive
-            ? isScrolled
+            ? showPill
               ? "text-[#FAF3DF]"
               : "text-[#083C2F]"
-            : isScrolled
+            : showPill
               ? "text-[#FAF3DF]/85 hover:text-white"
               : "text-[#083C2F] hover:opacity-75"
         }`}
@@ -188,7 +193,7 @@ export default function Nave() {
         {isActive && (
           <span
             className={`absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full transition-colors duration-300 ${
-              isScrolled ? "bg-[#FAF3DF]" : "bg-[#083C2F]"
+              showPill ? "bg-[#FAF3DF]" : "bg-[#083C2F]"
             }`}
           />
         )}
@@ -199,20 +204,20 @@ export default function Nave() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 ${
-        mobileMenuOpen ? "z-[80]" : isScrolled ? "z-[70]" : "z-50"
+        mobileMenuOpen ? "z-[80]" : showPill ? "z-[70]" : "z-50"
       } flex justify-center pointer-events-none transition-all duration-300 ease-out`}
     >
       {/* Dynamic Navbar: Floating Rounded Green Pill on Mobile (Always like scrolled), Desktop dynamic */}
       <div
         className={`w-full pointer-events-auto transition-all duration-300 ease-out max-w-[95%] mt-2 rounded-2xl bg-[#083C2F]/80 backdrop-blur-xl shadow-xl shadow-black/25 border border-[#FAF3DF]/20 px-4 py-1.5 text-[#FAF3DF] ${
-          isScrolled
+          showPill
             ? "sm:max-w-6xl xl:max-w-7xl sm:mt-3 sm:px-6 lg:px-8 sm:py-2"
             : "lg:max-w-full lg:mt-0 lg:rounded-none lg:bg-[#FAF3DF] lg:shadow-none lg:border-none lg:px-10 xl:px-12 lg:py-2.5 xl:py-3 lg:text-[#083C2F]"
         }`}
       >
         <div
           className={`flex items-center justify-between w-full transition-all duration-300 h-12 sm:h-14 ${
-            isScrolled ? "" : "lg:h-18"
+            showPill ? "" : "lg:h-18"
           }`}
         >
           {/* 1. LEFT: Brand Logo */}
@@ -232,9 +237,9 @@ export default function Nave() {
                 priority
                 className="object-contain h-full w-auto transition-transform group-hover:scale-102 lg:hidden"
               />
-              {/* Desktop (>= lg): Dynamic based on isScrolled */}
+              {/* Desktop (>= lg): Dynamic based on showPill */}
               <Image
-                src={isScrolled ? "/images/logo/logo-light.png" : navData.logo.src}
+                src={showPill ? "/images/logo/logo-light.png" : navData.logo.src}
                 alt={navData.logo.alt}
                 width={220}
                 height={75}
@@ -248,7 +253,7 @@ export default function Nave() {
           {/* Left Vertical Divider */}
           <div
             className={`hidden lg:block h-6 w-[1px] shrink-0 mr-3 xl:mr-5 transition-colors duration-300 ${
-              isScrolled ? "bg-[#FAF3DF]/25" : "bg-[#083C2F]/20"
+              showPill ? "bg-[#FAF3DF]/25" : "bg-[#083C2F]/20"
             }`}
           />
 
@@ -256,8 +261,8 @@ export default function Nave() {
           <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-5 flex-1 justify-center">
             {LEFT_NAV_LINKS.map(renderDesktopLink)}
 
-            {/* CENTER BRAND TITLE: MANTECH OMAN (Only visible at start, hidden when scrolled/moving) */}
-            {!isScrolled && (
+            {/* CENTER BRAND TITLE: MANTECH OMAN (Only visible at start on home, hidden when scrolled) */}
+            {!showPill && (
               <Link
                 href={navData.centerBrand.href}
                 onClick={(e) => handleNavClick(e, navData.centerBrand.href, "#about")}
@@ -275,7 +280,7 @@ export default function Nave() {
           {/* Right Vertical Divider */}
           <div
             className={`hidden lg:block h-6 w-[1px] shrink-0 ml-3 xl:ml-5 transition-colors duration-300 ${
-              isScrolled ? "bg-[#FAF3DF]/25" : "bg-[#083C2F]/20"
+              showPill ? "bg-[#FAF3DF]/25" : "bg-[#083C2F]/20"
             }`}
           />
 
@@ -285,7 +290,7 @@ export default function Nave() {
               href={navData.cta.href}
               onClick={(e) => handleNavClick(e, navData.cta.href, "#contact")}
               className={`hidden sm:inline-flex items-center gap-1.5 font-bold text-xs tracking-wider px-5 py-2.5 rounded-full uppercase transition-all duration-200 shadow-sm hover:scale-103 cursor-pointer shrink-0 whitespace-nowrap ${
-                isScrolled
+                showPill
                   ? "bg-[#FAF3DF] hover:bg-white text-[#083C2F]"
                   : "bg-[#083C2F] hover:bg-[#052920] text-white"
               }`}
