@@ -45,7 +45,7 @@ export default function MissionVision() {
         </div>
 
         {/* RIGHT HALF: VISION (Off-White / Cream #FAF3DF) */}
-        <div className="relative bg-[#FAF3DF] text-[#083C2F] px-6 sm:px-10 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center md:items-end overflow-hidden">
+        <div className="relative bg-[#FAF3DF] text-[#083C2F] px-6 sm:px-10 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-start overflow-hidden">
           {/* Subtle spaced square grid pattern */}
           <div className="pointer-events-none absolute inset-0 p-4 sm:p-6 grid grid-cols-6 gap-3 sm:gap-4 opacity-25">
             {Array.from({ length: 24 }).map((_, idx) => (
@@ -62,7 +62,7 @@ export default function MissionVision() {
             ))}
           </div>
 
-          <div className="relative z-10 max-w-lg md:text-right">
+          <div className="relative z-10 max-w-lg text-left">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#083C2F]">
               VISION
             </h2>
@@ -70,7 +70,7 @@ export default function MissionVision() {
               {vision.title}
             </p>
 
-            <p className="mt-6 text-sm sm:text-base text-[#083C2F]/90 leading-relaxed text-justify md:text-right">
+            <p className="mt-6 text-sm sm:text-base text-[#083C2F]/90 leading-relaxed text-justify">
               {vision.description}
             </p>
           </div>
