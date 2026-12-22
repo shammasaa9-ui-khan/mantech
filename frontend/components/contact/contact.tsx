@@ -187,6 +187,20 @@ export default function Contact() {
               </form>
             )}
           </div>
+          </div>
+
+          {/* Right Column: Embedded Google Map */}
+          <div className="lg:col-span-6">
+            <div className="h-full min-h-[360px] w-full rounded-2xl overflow-hidden border border-[#FAF3DF]/30 shadow-[0_0_45px_rgba(250,243,223,0.08)] bg-[#041D15]">
+              <iframe
+                title="MANTECH Location - Al Maabela, Seeb, Muscat, Oman"
+                src="https://www.google.com/maps?q=Al+Maabela,+Seeb,+Muscat,+Oman&output=embed"
+                className="w-full h-full min-h-[360px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -204,9 +218,10 @@ export default function Contact() {
           className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 bg-[#FAF3DF]/5 rounded-full blur-3xl"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex justify-center">
-          {/* Centered Glowing Branch Contact Card */}
-          <div className="w-full max-w-2xl rounded-2xl bg-[#041D15]/85 backdrop-blur-md text-[#FAF3DF] p-6 sm:p-8 shadow-[0_0_45px_rgba(250,243,223,0.08)] border border-[#FAF3DF]/30">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left Column: Glowing Branch Contact Card */}
+          <div className="lg:col-span-6">
+            <div className="h-full w-full rounded-2xl bg-[#041D15]/85 backdrop-blur-md text-[#FAF3DF] p-6 sm:p-8 shadow-[0_0_45px_rgba(250,243,223,0.08)] border border-[#FAF3DF]/30 flex flex-col justify-between">
           {/* Top Badge */}
           <span className="inline-block px-3.5 py-1 rounded-full bg-[#FAF3DF]/15 border border-[#FAF3DF]/25 text-[10px] font-extrabold uppercase tracking-widest text-[#FAF3DF]">
             {branchCard.badge}
@@ -309,6 +324,20 @@ export default function Contact() {
               <ExternalLink className="w-3.5 h-3.5 opacity-75" />
             </a>
           </div>
+          </div>
+          </div>
+
+          {/* Right Column: Embedded Google Map */}
+          <div className="lg:col-span-6">
+            <div className="h-full min-h-[360px] w-full rounded-2xl overflow-hidden border border-[#FAF3DF]/30 shadow-[0_0_45px_rgba(250,243,223,0.08)] bg-[#041D15]">
+              <iframe
+                title="MANTECH Location - Al Maabela, Seeb, Muscat, Oman"
+                src="https://www.google.com/maps?q=Al+Maabela,+Seeb,+Muscat,+Oman&output=embed"
+                className="w-full h-full min-h-[360px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
         </div>
       </section>
