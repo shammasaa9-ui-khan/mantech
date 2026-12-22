@@ -19,12 +19,6 @@ export default function MissionVision() {
             <p className="mt-6 text-sm sm:text-base text-[#FAF3DF]/90 leading-relaxed text-justify">
               {mission.description}
             </p>
-
-            {mission.details && (
-              <p className="mt-4 text-sm sm:text-base text-[#FAF3DF]/80 leading-relaxed text-justify">
-                {mission.details}
-              </p>
-            )}
           </div>
         </div>
 
