@@ -20,7 +20,11 @@ export default function Nave() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>(
-    pathname === "/about" ? "/about" : "#home"
+    pathname === "/about"
+      ? "/about"
+      : pathname === "/contact"
+        ? "/contact"
+        : "#home"
   );
   const showPill = isScrolled || pathname !== "/";
   const scrollRafRef = useRef<number | null>(null);

@@ -40,7 +40,7 @@ export const navData: NavData = {
     { label: "ASSET", href: "#assets" },
     { label: "PROJECTS", href: "#projects" },
     { label: "MAJOR PROJECTS", href: "#major-projects" },
-    { label: "CONTACT", href: "#contact" },
+    { label: "CONTACT", href: "/contact" },
   ],
   cta: {
     label: "GET A QUOTE",
