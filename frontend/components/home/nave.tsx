@@ -172,12 +172,22 @@ export default function Nave() {
     [stopScrollAnimation, updateActiveHref]
   );
 
+  const resolveHref = useCallback(
+    (href: string) => {
+      if (href.startsWith("#") && pathname !== "/") {
+        return `/${href}`;
+      }
+      return href;
+    },
+    [pathname]
+  );
+
   const renderDesktopLink = (item: NavItem) => {
     const isActive = activeHref === item.href;
     return (
       <Link
         key={item.href}
-        href={item.href}
+        href={resolveHref(item.href)}
         onClick={(e) => handleNavClick(e, item.href)}
         className={`relative text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
           isActive
@@ -222,7 +232,7 @@ export default function Nave() {
         >
           {/* 1. LEFT: Brand Logo */}
           <Link
-            href="#home"
+            href={resolveHref("#home")}
             onClick={(e) => handleNavClick(e, "#home")}
             className="shrink-0 flex items-center group py-1 pr-3 xl:pr-5 cursor-pointer"
           >
@@ -287,7 +297,7 @@ export default function Nave() {
           {/* 3. RIGHT: CTA Button + Hamburger Toggle */}
           <div className="flex items-center pl-3 xl:pl-5 shrink-0">
             <Link
-              href={navData.cta.href}
+              href={resolveHref(navData.cta.href)}
               onClick={(e) => handleNavClick(e, navData.cta.href, "#contact")}
               className={`hidden sm:inline-flex items-center gap-1.5 font-bold text-xs tracking-wider px-5 py-2.5 rounded-full uppercase transition-all duration-200 shadow-sm hover:scale-103 cursor-pointer shrink-0 whitespace-nowrap ${
                 showPill
@@ -324,7 +334,7 @@ export default function Nave() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={resolveHref(item.href)}
                     onClick={(e) => handleNavClick(e, item.href)}
                     style={{ animationDelay: `${idx * 45}ms` }}
                     className={`animate-nav-item flex items-center justify-between text-sm font-bold tracking-wider py-1.5 px-2 rounded-xl uppercase transition-all active:scale-98 ${
@@ -347,7 +357,7 @@ export default function Nave() {
                 className="animate-nav-item pt-3 border-t border-[#FAF3DF]/20"
               >
                 <Link
-                  href={navData.cta.href}
+                  href={resolveHref(navData.cta.href)}
                   onClick={(e) => handleNavClick(e, navData.cta.href, "#contact")}
                   className="w-full inline-flex items-center justify-center gap-2 font-bold py-2.5 rounded-full text-xs uppercase tracking-wider shadow-md bg-[#FAF3DF] text-[#083C2F] hover:bg-white active:scale-98 transition-transform"
                 >
