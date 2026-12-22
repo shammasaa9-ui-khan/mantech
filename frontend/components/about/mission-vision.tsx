@@ -8,22 +8,6 @@ export default function MissionVision() {
       <div className="grid grid-cols-1 md:grid-cols-2">
         {/* LEFT HALF: MISSION (Dark Forest Green #083C2F) */}
         <div className="relative bg-[#083C2F] text-[#FAF3DF] px-6 sm:px-10 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-center overflow-hidden">
-          {/* Subtle spaced square grid pattern */}
-          <div className="pointer-events-none absolute inset-0 p-4 sm:p-6 grid grid-cols-6 gap-3 sm:gap-4 opacity-20">
-            {Array.from({ length: 24 }).map((_, idx) => (
-              <div
-                key={idx}
-                className={`aspect-square rounded-md ${
-                  idx % 3 === 0
-                    ? "bg-[#FAF3DF]/20"
-                    : idx % 2 === 0
-                      ? "bg-black/20"
-                      : "bg-[#FAF3DF]/10"
-                }`}
-              />
-            ))}
-          </div>
-
           <div className="relative z-10 max-w-lg">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#FAF3DF]">
               MISSION
