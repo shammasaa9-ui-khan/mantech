@@ -6,9 +6,20 @@ export default function MissionVision() {
   return (
     <section className="relative w-full overflow-hidden select-none">
       <div className="grid grid-cols-1 md:grid-cols-2">
-        {/* LEFT HALF: MISSION (Plain Dark Green #083C2F) */}
-        <div className="bg-[#083C2F] text-[#FAF3DF] px-6 sm:px-10 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-start">
-          <div className="max-w-lg">
+        {/* LEFT HALF: MISSION (Plain Dark Green #083C2F with Architectural Grid) */}
+        <div className="relative bg-[#083C2F] text-[#FAF3DF] px-6 sm:px-10 md:px-12 lg:px-16 py-16 md:py-24 flex flex-col justify-start overflow-hidden">
+          {/* Subtle architectural grid background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-10"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #FAF3DF 1px, transparent 1px), linear-gradient(to bottom, #FAF3DF 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+            }}
+          />
+
+          <div className="relative z-10 max-w-lg">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#FAF3DF]">
               MISSION
             </h2>
