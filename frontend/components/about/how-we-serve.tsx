@@ -51,9 +51,9 @@ export default function HowWeServe() {
             </span>
           </div>
 
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12]">
-            <span className="block text-white">Precision Engineering.</span>
-            <span className="block text-[#FAF3DF]">Built for every project.</span>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] text-[#FAF3DF]">
+            <span className="block">Precision Engineering.</span>
+            <span className="block">Built for every project.</span>
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-[#FAF3DF]/80 leading-relaxed">
