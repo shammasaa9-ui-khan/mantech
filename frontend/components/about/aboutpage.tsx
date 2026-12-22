@@ -62,14 +62,24 @@ export default function AboutPage() {
               A COMPLETE RANGE OF TRENCHLESS &amp; HDD SOLUTIONS FOR MODERN INFRASTRUCTURE.
             </p>
 
-            {/* 3-Row Feature Card (Dark Green) */}
-            <div className="mt-8 rounded-2xl border border-[#083C2F] bg-[#083C2F] shadow-md divide-y divide-[#FAF3DF]/15 overflow-hidden text-[#FAF3DF]">
+            {/* 3-Row Feature Card (Dark Green Gradient + Grid) */}
+            <div className="relative mt-8 rounded-2xl border border-[#FAF3DF]/20 bg-gradient-to-r from-[#02100B] via-[#05261D] to-[#083C2F] shadow-md divide-y divide-[#FAF3DF]/15 overflow-hidden text-[#FAF3DF]">
+              {/* Subtle architectural grid background */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-10"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, #FAF3DF 1px, transparent 1px), linear-gradient(to bottom, #FAF3DF 1px, transparent 1px)",
+                  backgroundSize: "64px 64px",
+                }}
+              />
               {HIGHLIGHTS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="flex items-center gap-4 p-4 sm:p-5"
+                    className="relative z-10 flex items-center gap-4 p-4 sm:p-5"
                   >
                     <div className="w-10 h-10 rounded-full bg-[#FAF3DF]/15 text-[#FAF3DF] flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
