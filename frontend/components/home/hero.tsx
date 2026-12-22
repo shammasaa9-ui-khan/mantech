@@ -85,7 +85,7 @@ export default function Hero() {
       <section className="relative w-full h-screen min-h-[640px] max-h-[1080px] overflow-hidden bg-[#FAF3DF] text-[#083C2F] select-none hidden md:block">
 
         {/* 1. TOP-LEFT CONTENT BLOCK (Slides in from the left side) */}
-        <div className="absolute left-[3.5%] sm:left-[4%] lg:left-[4.5%] xl:left-[5%] ml-[3px] top-[18%] sm:top-[20%] lg:top-[22%] z-30 max-w-sm sm:max-w-md lg:max-w-[460px] pointer-events-auto animate-slide-in-left">
+        <div className="absolute left-[3.5%] sm:left-[4%] lg:left-[4.5%] xl:left-[5%] ml-[7px] top-[18%] sm:top-[20%] lg:top-[22%] z-30 max-w-sm sm:max-w-md lg:max-w-[460px] pointer-events-auto animate-slide-in-left">
           <p className="text-xs sm:text-sm font-normal tracking-wide text-[#083C2F]/80 mb-2 sm:mb-2.5">
             Horizontal Directional Drilling Company in Oman
           </p>
