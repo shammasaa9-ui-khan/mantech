@@ -24,15 +24,13 @@ export const aboutPageData = {
     label: "OUR MISSION",
     title: "Delivering Excellence Through Innovation",
     description:
-      "We are committed to delivering quality service at a competitive cost and on time execution period and delivery time with utmost honesty.",
-    details:
-      "We believe success in trenchless technology requires continuous efforts to introduce the latest state-of-the-art technology, equipment, machinery, and tools, alongside the periodic upgrading of our in-house team's knowledge and expertise."
+      "We are committed to delivering quality service at a competitive cost and on time execution period and delivery time with utmost honesty."
   },
 
   vision: {
     label: "OUR VISION",
     title: "Leading the Future of Trenchless Technology",
     description:
-      "To become a leading trenchless technology and HDD service provider across Qatar and the GCC, delivering innovative, sustainable, and reliable underground infrastructure solutions."
+      "We believe success in trenchless technology requires continuous efforts to introduce the latest state-of-the-art technology, equipment, machinery, and tools, alongside the periodic upgrading of our in-house team's knowledge and expertise."
   }
 };
