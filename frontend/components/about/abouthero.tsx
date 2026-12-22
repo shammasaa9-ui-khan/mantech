@@ -17,7 +17,7 @@ export default function AboutHero() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* LEFT COLUMN: Bold Multi-line Headline + Short Intro */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
               <span className="block text-white">Built on</span>
               <span className="block text-white">Precision.</span>
@@ -34,8 +34,8 @@ export default function AboutHero() {
             </p>
           </div>
 
-          {/* RIGHT COLUMN: Framed Square Image + Brand Caption */}
-          <div className="lg:col-span-5 flex flex-col items-center">
+          {/* RIGHT COLUMN: Framed Image + Brand Caption */}
+          <div className="lg:col-span-6 flex flex-col items-center">
             <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-full h-[340px] sm:h-[400px] lg:h-[430px] rounded-lg overflow-hidden border border-[#FAF3DF]/40 shadow-2xl bg-[#062E24]">
               <Image
                 src="/images/hero/hero1.png"
