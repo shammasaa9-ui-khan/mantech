@@ -81,6 +81,7 @@ export default function ChatBot() {
   const [inputText, setInputText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const msgCounterRef = useRef(0);
 
   // Auto scroll to latest message
   useEffect(() => {
@@ -93,8 +94,9 @@ export default function ChatBot() {
     const query = textToSend || inputText.trim();
     if (!query) return;
 
+    msgCounterRef.current += 1;
     const userMsg: Message = {
-      id: `user-${Date.now()}`,
+      id: `user-${msgCounterRef.current}`,
       sender: "user",
       text: query,
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -107,8 +109,9 @@ export default function ChatBot() {
     // Simulate intelligent response delay
     setTimeout(() => {
       const botReplyText = getBotResponse(query);
+      msgCounterRef.current += 1;
       const botMsg: Message = {
-        id: `bot-${Date.now()}`,
+        id: `bot-${msgCounterRef.current}`,
         sender: "bot",
         text: botReplyText,
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),

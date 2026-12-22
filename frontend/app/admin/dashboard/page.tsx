@@ -80,7 +80,10 @@ export default function AdminDashboardPage() {
   };
 
   useEffect(() => {
-    fetchDashboardData();
+    const timer = setTimeout(() => {
+      void fetchDashboardData();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleRefresh = () => {

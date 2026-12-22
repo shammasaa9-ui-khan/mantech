@@ -30,6 +30,11 @@ export default function Testimonials({
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
+  // Touch & Mouse Drag support
+  const dragStartX = useRef<number | null>(null);
+  const dragCurrentX = useRef<number | null>(null);
+  const isDragging = useRef<boolean>(false);
+
   // Auto-slide: automatically advances smoothly every 4 seconds
   useEffect(() => {
     const timer = setInterval(() => {
@@ -39,11 +44,6 @@ export default function Testimonials({
     }, 4000);
     return () => clearInterval(timer);
   }, [nextSlide]);
-
-  // Touch & Mouse Drag support
-  const dragStartX = useRef<number | null>(null);
-  const dragCurrentX = useRef<number | null>(null);
-  const isDragging = useRef<boolean>(false);
 
   const handlePointerDown = (clientX: number) => {
     dragStartX.current = clientX;

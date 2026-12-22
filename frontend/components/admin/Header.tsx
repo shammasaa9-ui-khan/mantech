@@ -18,13 +18,16 @@ export default function Header({
   const [currentDate, setCurrentDate] = useState<string>("");
 
   useEffect(() => {
-    setCurrentDate(
-      new Date().toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      })
-    );
+    const timer = setTimeout(() => {
+      setCurrentDate(
+        new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })
+      );
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

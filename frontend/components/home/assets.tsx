@@ -38,6 +38,11 @@ export default function Assets({
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
+  // Mouse & Touch Drag Navigation
+  const dragStartX = useRef<number | null>(null);
+  const dragCurrentX = useRef<number | null>(null);
+  const isDragging = useRef<boolean>(false);
+
   // Auto Move: continuous smooth automatic sliding every 2.8 seconds
   useEffect(() => {
     const timer = setInterval(() => {
@@ -47,11 +52,6 @@ export default function Assets({
     }, 2800);
     return () => clearInterval(timer);
   }, [total]);
-
-  // Mouse & Touch Drag Navigation
-  const dragStartX = useRef<number | null>(null);
-  const dragCurrentX = useRef<number | null>(null);
-  const isDragging = useRef<boolean>(false);
 
   const handlePointerDown = (clientX: number) => {
     dragStartX.current = clientX;
