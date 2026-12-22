@@ -175,7 +175,7 @@ export default function Testimonials({
                         <h3 className="text-[#083C2F] font-bold text-base sm:text-xl leading-snug">
                           {item.headline}
                         </h3>
-                        <p className="mt-2 text-[#083C2F]/85 text-xs sm:text-base leading-relaxed font-normal">
+                        <p className="mt-2 text-[#083C2F]/85 text-xs sm:text-base leading-relaxed font-normal text-justify">
                           &ldquo;{item.quote}&rdquo;
                         </p>
                       </div>
