@@ -50,7 +50,7 @@ export default function Contact() {
           {contactData.heading}
         </h1>
 
-        <div className="mt-10 sm:mt-12 rounded-2xl border border-[#083C2F]/15 bg-white/70 shadow-lg p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="mt-10 sm:mt-12 rounded-2xl border border-[#083C2F]/15 bg-[#FAF3DF] shadow-lg p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Meta Info */}
           <div className="lg:col-span-3 space-y-6 text-xs sm:text-sm text-[#083C2F]/80 font-medium">
             <div>
