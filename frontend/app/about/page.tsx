@@ -10,8 +10,8 @@ export default function Page() {
     <main>
       <AboutHero />
       <AboutPage />
-      <HowWeServe />
       <MissionVision />
+      <HowWeServe />
     </main>
   );
 }
