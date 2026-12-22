@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function AboutHero() {
   return (
-    <section className="relative w-full bg-[#083C2F] text-[#FAF3DF] pt-28 sm:pt-32 pb-16 sm:pb-20 lg:pb-24 overflow-hidden select-none">
+    <section className="relative w-full bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] pt-28 sm:pt-32 pb-16 sm:pb-20 lg:pb-24 overflow-hidden select-none">
       {/* Subtle architectural grid background */}
       <div
         aria-hidden="true"
@@ -36,7 +36,7 @@ export default function AboutHero() {
 
           {/* RIGHT COLUMN: Framed Image + Brand Caption */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-full h-[340px] sm:h-[400px] lg:h-[430px] rounded-lg overflow-hidden border border-[#FAF3DF]/40 shadow-2xl bg-[#062E24]">
+            <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-full h-[340px] sm:h-[400px] lg:h-[430px] rounded-lg overflow-hidden border border-[#FAF3DF]/30 shadow-2xl bg-black">
               <Image
                 src="/images/hero/hero1.png"
                 alt="MANTECH Trenchless Solutions"
@@ -45,6 +45,8 @@ export default function AboutHero() {
                 sizes="(max-width: 1024px) 95vw, 520px"
                 className="object-cover"
               />
+              {/* Subtle green & black gradient cover over image */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-[#083C2F]/25" />
             </div>
 
             <div className="mt-5 text-center">
