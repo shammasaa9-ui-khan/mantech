@@ -19,16 +19,12 @@ export default function Nave() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>(
-    pathname === "/about"
-      ? "/about"
-      : pathname === "/assets"
-        ? "/assets"
-        : pathname === "/contact"
-          ? "/contact"
-          : "#home"
-  );
+  const [activeHref, setActiveHref] = useState<string>("#home");
   const showPill = isScrolled || pathname !== "/";
+  const currentActiveHref =
+    pathname === "/about" || pathname === "/assets" || pathname === "/contact"
+      ? pathname
+      : activeHref;
   const scrollRafRef = useRef<number | null>(null);
   const activeHrefRef = useRef<string>("#home");
 
@@ -189,7 +185,7 @@ export default function Nave() {
   );
 
   const renderDesktopLink = (item: NavItem) => {
-    const isActive = activeHref === item.href;
+    const isActive = currentActiveHref === item.href;
     return (
       <Link
         key={item.href}
@@ -336,7 +332,7 @@ export default function Nave() {
           <div className="lg:hidden mt-2 pt-3 pb-1 border-t border-[#FAF3DF]/15 animate-in slide-in-from-top-2 duration-200 bg-transparent text-[#FAF3DF]">
             <nav className="flex flex-col space-y-2.5 px-1">
               {navData.links.map((item, idx) => {
-                const isActive = activeHref === item.href;
+                const isActive = currentActiveHref === item.href;
                 return (
                   <Link
                     key={item.href}
