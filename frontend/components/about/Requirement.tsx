@@ -40,7 +40,7 @@ export default function Requirement() {
         {/* CTA Button */}
         <div className="mt-8">
           <Link
-            href="/#contact"
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 bg-[#FAF3DF] hover:bg-white text-[#083C2F] font-bold text-xs sm:text-sm tracking-wide px-7 py-3.5 rounded-xl shadow-md hover:scale-103 active:scale-95 transition-all duration-200 cursor-pointer"
           >
             <span>Contact MANTECH</span>
