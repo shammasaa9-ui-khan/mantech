@@ -29,7 +29,7 @@ const STEPS = [
 
 export default function HowWeServe() {
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] py-16 sm:py-20 lg:py-24 overflow-hidden select-none">
+    <section className="relative w-full bg-gradient-to-r from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] py-16 sm:py-20 lg:py-24 overflow-hidden select-none">
       {/* Subtle architectural grid background */}
       <div
         aria-hidden="true"
