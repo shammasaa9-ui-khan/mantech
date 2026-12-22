@@ -96,7 +96,7 @@ export default function About({ data = aboutData }: AboutProps) {
 
             {/* Paragraphs */}
             <div className="mt-4 text-[#FAF3DF]/85 text-sm sm:text-base leading-relaxed font-normal text-justify">
-              <p>{data.paragraphs.join(" ")}</p>
+              <p className="text-justify">{data.paragraphs.join(" ")}</p>
             </div>
 
             {/* Feature Bullets / Mini Badges */}
