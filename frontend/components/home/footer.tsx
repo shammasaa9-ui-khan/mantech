@@ -73,7 +73,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="#assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+                  <Link href="/assets" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
                     <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />
                     <span>Asset</span>
                   </Link>
@@ -400,7 +400,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#assets"
+                  href="/assets"
                   className="inline-flex items-center gap-1.5 hover:text-white hover:translate-x-1 transition-all"
                 >
                   <ChevronRight className="w-3 h-3 text-[#FAF3DF]/75" />

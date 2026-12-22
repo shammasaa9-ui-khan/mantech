@@ -22,9 +22,11 @@ export default function Nave() {
   const [activeHref, setActiveHref] = useState<string>(
     pathname === "/about"
       ? "/about"
-      : pathname === "/contact"
-        ? "/contact"
-        : "#home"
+      : pathname === "/assets"
+        ? "/assets"
+        : pathname === "/contact"
+          ? "/contact"
+          : "#home"
   );
   const showPill = isScrolled || pathname !== "/";
   const scrollRafRef = useRef<number | null>(null);
