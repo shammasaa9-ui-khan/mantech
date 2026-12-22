@@ -37,7 +37,9 @@ export default function Nave() {
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setIsScrolled(y > 30);
+      const homeEl = document.getElementById("home");
+      const heroThreshold = homeEl ? Math.max(homeEl.offsetHeight - 100, 300) : 550;
+      setIsScrolled(y > heroThreshold);
 
       // Skip scroll-spy updates while programmatic smooth scroll is running
       if (scrollRafRef.current !== null) return;
