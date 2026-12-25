@@ -71,7 +71,7 @@ export default function AboutHero() {
 
           {/* RIGHT COLUMN: Framed Image + Brand Caption (Slow Pop-up on page open) */}
           <div
-            className={`lg:col-span-6 flex flex-col items-center transition-all duration-[1200ms] ease-out ${
+            className={`lg:col-span-6 mt-6 sm:mt-8 lg:mt-10 flex flex-col items-center transition-all duration-[1200ms] ease-out ${
               isVisible
                 ? "opacity-100 scale-100 translate-y-0"
                 : "opacity-0 scale-90 translate-y-4"
