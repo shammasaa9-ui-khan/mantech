@@ -58,7 +58,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "HEAVY DRILLING MACHINERY",
     description:
       "All-terrain horizontal directional drilling system engineered for hard rock and challenging ground conditions.",
-    image: "",
+    image: "/images/assets/asset-2.jpg",
   },
   {
     id: 3,
@@ -67,7 +67,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "HEAVY DRILLING MACHINERY",
     description:
       "Versatile mid-size all-terrain directional drill delivering high torque and precision in urban and rocky strata.",
-    image: "",
+    image: "/images/assets/asset-3.jpg",
   },
   {
     id: 4,
