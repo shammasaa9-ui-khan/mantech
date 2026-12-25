@@ -52,24 +52,6 @@ const UPLOADED_ASSETS: AssetItem[] = [
     image: "/images/assets/asset-1.jpg",
   },
   {
-    id: 2,
-    number: "02",
-    title: "Ditch Witch JT4020 AT",
-    category: "HEAVY DRILLING MACHINERY",
-    description:
-      "All-terrain horizontal directional drilling system engineered for hard rock and challenging ground conditions.",
-    image: "/images/assets/asset-2.jpg",
-  },
-  {
-    id: 3,
-    number: "03",
-    title: "Ditch Witch JT3020 All Terrain",
-    category: "HEAVY DRILLING MACHINERY",
-    description:
-      "Versatile mid-size all-terrain directional drill delivering high torque and precision in urban and rocky strata.",
-    image: "/images/assets/asset-3.jpg",
-  },
-  {
     id: 4,
     number: "04",
     title: "HDPE Butt Fusion Welding Machine",
