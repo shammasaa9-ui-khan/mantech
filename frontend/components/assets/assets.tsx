@@ -186,9 +186,13 @@ export default function AssetsPageSection() {
           {filteredAssets.map((item) => (
             <div
               key={item.id}
-              className="group relative bg-white rounded-2xl border border-[#083C2F]/12 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
+              className="group relative bg-white rounded-2xl border-2 border-[#C89B3C]/60 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
             >
-
+              {/* Top Golden Accent Bar */}
+              <div
+                aria-hidden="true"
+                className="h-1.5 w-full bg-gradient-to-r from-[#C89B3C] via-[#E5C158] to-[#C89B3C]"
+              />
 
               {/* Full-Machine Visible Image Container (object-contain) */}
               {item.image && (
@@ -206,18 +210,18 @@ export default function AssetsPageSection() {
               )}
 
               {/* Bottom Card Details + View Details Button */}
-              <div className="p-4 sm:p-5 bg-white border-t border-[#083C2F]/10 flex flex-col justify-between gap-3 flex-1">
+              <div className="p-4 sm:p-5 bg-[#083C2F] border-t border-[#C89B3C]/30 flex flex-col justify-between gap-3 flex-1">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#083C2F]/65">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#E5C158]">
                       {item.category}
                     </span>
-                    <span className="w-5 h-[1px] bg-[#083C2F]/25" />
+                    <span className="w-5 h-[1px] bg-[#E5C158]/40" />
                   </div>
-                  <h2 className="text-base sm:text-lg font-black text-[#083C2F] mt-1 leading-snug">
+                  <h2 className="text-base sm:text-lg font-black text-[#FAF3DF] mt-1 leading-snug">
                     {item.title}
                   </h2>
-                  <p className="text-xs text-[#083C2F]/70 mt-1 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#FAF3DF]/80 mt-1 line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -225,7 +229,7 @@ export default function AssetsPageSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedAsset(item)}
-                  className="shrink-0 inline-flex items-center gap-1.5 bg-[#083C2F] hover:bg-[#052920] text-[#FAF3DF] font-bold text-xs px-4 py-2 rounded-full shadow-sm hover:scale-103 active:scale-95 transition-all cursor-pointer self-start"
+                  className="shrink-0 inline-flex items-center gap-1.5 bg-[#FAF3DF] hover:bg-[#E5C158] text-[#083C2F] font-bold text-xs px-4 py-2 rounded-full shadow-sm hover:scale-103 active:scale-95 transition-all cursor-pointer self-start"
                 >
                   <span>View Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
