@@ -3,12 +3,26 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
+const ABOUT_HERO_IMAGES = [
+  { src: "/images/hero/hero1.png", alt: "MANTECH Trenchless Solutions" },
+  { src: "/images/hero/hero2.png", alt: "MANTECH Precision Engineering" },
+  { src: "/images/hero/hero3.png", alt: "MANTECH Infrastructure Fleet" },
+];
+
 export default function AboutHero() {
   const [isVisible, setIsVisible] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 80);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const slideTimer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % ABOUT_HERO_IMAGES.length);
+    }, 3000);
+    return () => clearInterval(slideTimer);
   }, []);
   return (
     <section className="relative w-full min-h-screen flex items-center bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden select-none">
@@ -55,14 +69,23 @@ export default function AboutHero() {
             }`}
           >
             <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-full h-[340px] sm:h-[400px] lg:h-[430px] rounded-lg overflow-hidden border border-[#FAF3DF]/30 shadow-2xl bg-black">
-              <Image
-                src="/images/hero/hero1.png"
-                alt="MANTECH Trenchless Solutions"
-                fill
-                priority
-                sizes="(max-width: 1024px) 95vw, 520px"
-                className="object-cover"
-              />
+              <div
+                className="flex w-full h-full transition-transform duration-700 ease-out"
+                style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+              >
+                {ABOUT_HERO_IMAGES.map((img, idx) => (
+                  <div key={img.src} className="relative w-full h-full shrink-0">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1024px) 95vw, 520px"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
               {/* Subtle green & black gradient cover over image */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-[#083C2F]/25" />
             </div>
