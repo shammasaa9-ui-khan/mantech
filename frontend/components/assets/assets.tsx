@@ -186,14 +186,8 @@ export default function AssetsPageSection() {
           {filteredAssets.map((item) => (
             <div
               key={item.id}
-              className="group relative bg-white rounded-2xl border-2 border-[#C89B3C]/60 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
+              className="group relative bg-white rounded-2xl border-2 border-black shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
             >
-              {/* Top Golden Accent Bar */}
-              <div
-                aria-hidden="true"
-                className="h-1.5 w-full bg-gradient-to-r from-[#C89B3C] via-[#E5C158] to-[#C89B3C]"
-              />
-
               {/* Full-Machine Visible Image Container (object-contain) */}
               {item.image && (
                 <div className="relative w-full aspect-[16/10] bg-white p-3 sm:p-4 overflow-hidden">
@@ -210,7 +204,7 @@ export default function AssetsPageSection() {
               )}
 
               {/* Bottom Card Details + View Details Button */}
-              <div className="p-4 sm:p-5 bg-[#083C2F] border-t border-[#C89B3C]/30 flex flex-col justify-between gap-3 flex-1">
+              <div className="p-4 sm:p-5 bg-[#083C2F] border-t border-black/20 flex flex-col justify-between gap-3 flex-1">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#E5C158]">
