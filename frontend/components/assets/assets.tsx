@@ -189,13 +189,7 @@ export default function AssetsPageSection() {
               key={item.id}
               className="group relative bg-white rounded-2xl border border-[#083C2F]/12 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
             >
-              {/* Top-left decorative corner ribbon */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 w-12 h-12 z-10 overflow-hidden"
-              >
-                <div className="absolute -top-6 -left-6 w-12 h-12 bg-[#083C2F] rotate-45" />
-              </div>
+
 
               {/* Full-Machine Visible Image Container (object-contain) */}
               <div className="relative w-full aspect-[16/10] bg-white p-3 sm:p-4 overflow-hidden">
