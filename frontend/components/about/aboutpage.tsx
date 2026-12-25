@@ -43,7 +43,7 @@ export default function AboutPage() {
   const restParagraphs = about.paragraphs.slice(1).join(" ");
 
   return (
-    <section className="w-full bg-[#FAF3DF] text-[#083C2F] py-16 sm:py-20 lg:py-24">
+    <section className="w-full bg-[#FAF3DF] text-[#083C2F] pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-10">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* LEFT COLUMN: Tag, Big Heading, Accent Bar, Subtitle & Feature Card */}

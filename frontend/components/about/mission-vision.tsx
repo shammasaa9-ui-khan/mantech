@@ -4,7 +4,7 @@ export default function MissionVision() {
   const { mission, vision } = aboutPageData;
 
   return (
-    <section className="w-full bg-[#FAF3DF] text-[#083C2F] py-16 sm:py-20 select-none">
+    <section className="w-full bg-[#FAF3DF] text-[#083C2F] pt-6 sm:pt-8 pb-16 sm:pb-20 select-none">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
           {/* LEFT BOX: MISSION */}
