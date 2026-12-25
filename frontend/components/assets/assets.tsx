@@ -182,8 +182,8 @@ export default function AssetsPageSection() {
           })}
         </div>
 
-        {/* 2-Column Asset Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        {/* Compact Asset Cards Grid */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredAssets.map((item) => (
             <div
               key={item.id}
@@ -192,35 +192,37 @@ export default function AssetsPageSection() {
               {/* Top-left decorative corner ribbon */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 w-16 h-16 z-10 overflow-hidden"
+                className="pointer-events-none absolute top-0 left-0 w-12 h-12 z-10 overflow-hidden"
               >
-                <div className="absolute -top-8 -left-8 w-16 h-16 bg-[#083C2F] rotate-45" />
+                <div className="absolute -top-6 -left-6 w-12 h-12 bg-[#083C2F] rotate-45" />
               </div>
 
-              {/* Full-Bleed Image Container */}
-              <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+              {/* Full-Machine Visible Image Container (object-contain) */}
+              <div className="relative w-full aspect-[16/10] bg-white p-3 sm:p-4 overflow-hidden">
+                <div className="relative w-full h-full">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
               </div>
 
               {/* Bottom Card Details + View Details Button */}
-              <div className="p-5 sm:p-6 bg-white border-t border-[#083C2F]/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 flex-1">
-                <div className="min-w-0 flex-1">
+              <div className="p-4 sm:p-5 bg-white border-t border-[#083C2F]/10 flex flex-col justify-between gap-3 flex-1">
+                <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#083C2F]/65">
                       {item.category}
                     </span>
-                    <span className="w-6 h-[1px] bg-[#083C2F]/25" />
+                    <span className="w-5 h-[1px] bg-[#083C2F]/25" />
                   </div>
-                  <h2 className="text-lg sm:text-xl font-black text-[#083C2F] mt-1 leading-snug">
+                  <h2 className="text-base sm:text-lg font-black text-[#083C2F] mt-1 leading-snug">
                     {item.title}
                   </h2>
-                  <p className="text-xs sm:text-[13px] text-[#083C2F]/70 mt-1.5 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#083C2F]/70 mt-1 line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -228,7 +230,7 @@ export default function AssetsPageSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedAsset(item)}
-                  className="shrink-0 inline-flex items-center gap-1.5 bg-[#083C2F] hover:bg-[#052920] text-[#FAF3DF] font-bold text-xs px-4 py-2.5 rounded-full shadow-sm hover:scale-103 active:scale-95 transition-all cursor-pointer self-start sm:self-end"
+                  className="shrink-0 inline-flex items-center gap-1.5 bg-[#083C2F] hover:bg-[#052920] text-[#FAF3DF] font-bold text-xs px-4 py-2 rounded-full shadow-sm hover:scale-103 active:scale-95 transition-all cursor-pointer self-start"
                 >
                   <span>View Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -261,13 +263,13 @@ export default function AssetsPageSection() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="relative w-full aspect-[16/10] bg-white">
+            <div className="relative w-full aspect-[16/10] bg-white p-4">
               <Image
                 src={selectedAsset.image}
                 alt={selectedAsset.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 672px"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
 
