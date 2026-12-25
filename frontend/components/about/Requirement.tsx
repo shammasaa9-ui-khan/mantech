@@ -5,17 +5,6 @@ export default function Requirement() {
   return (
     <section className="w-full bg-[#FAF3DF] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 select-none">
       <div className="relative overflow-hidden max-w-5xl mx-auto rounded-2xl border border-[#FAF3DF]/20 bg-gradient-to-r from-[#02100B] via-[#05261D] to-[#083C2F] shadow-xl shadow-[#083C2F]/15 px-6 sm:px-12 py-12 sm:py-16 text-center text-[#FAF3DF]">
-        {/* Subtle architectural grid background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #FAF3DF 1px, transparent 1px), linear-gradient(to bottom, #FAF3DF 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
-        />
-
         <div className="relative z-10">
         {/* Top Tagline with Side Lines */}
         <div className="flex items-center justify-center gap-3">
