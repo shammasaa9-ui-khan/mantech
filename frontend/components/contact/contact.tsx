@@ -48,7 +48,7 @@ export default function Contact() {
           {contactData.heading}
         </h1>
 
-        <div className="mt-8 sm:mt-10 rounded-2xl border border-[#083C2F]/15 bg-[#FAF3DF] shadow-lg p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="mt-8 sm:mt-10 rounded-2xl border-2 border-[#083C2F] bg-[#FAF3DF] shadow-lg p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Meta Info */}
           <div className="lg:col-span-3 space-y-6 text-xs sm:text-sm text-[#083C2F]/80 font-medium">
             <div>
@@ -94,7 +94,7 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, firstName: e.target.value })
                         }
-                        className="w-full bg-transparent border-b border-[#083C2F]/40 focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors"
+                        className="w-full bg-transparent border-b border-[#083C2F] focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors"
                       />
                     </div>
                     <div>
@@ -107,7 +107,7 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, lastName: e.target.value })
                         }
-                        className="w-full bg-transparent border-b border-[#083C2F]/40 focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors"
+                        className="w-full bg-transparent border-b border-[#083C2F] focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -122,7 +122,7 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, service: e.target.value })
                     }
-                    className="w-full bg-transparent border-b border-[#083C2F]/40 focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors cursor-pointer"
+                    className="w-full bg-transparent border-b border-[#083C2F] focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors cursor-pointer"
                   >
                     <option value="">Select a service</option>
                     {contactData.services.map((srv) => (
@@ -144,7 +144,7 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full bg-transparent border-b border-[#083C2F]/40 focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-[#083C2F] focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -170,7 +170,7 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData({ ...formData, description: e.target.value })
                     }
-                    className="w-full bg-transparent border-b border-[#083C2F]/40 focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors resize-none"
+                    className="w-full bg-transparent border-b border-[#083C2F] focus:border-[#083C2F] py-2 text-sm text-[#083C2F] focus:outline-none transition-colors resize-none"
                   />
                 </div>
 
