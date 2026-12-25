@@ -1,21 +1,82 @@
 "use client";
 
-import React from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
-import { assetsData, assetsHeaderData } from "@/data/home/assetsData";
+import {
+  ArrowRight,
+  LayoutGrid,
+  Drill,
+  Wrench,
+  Recycle,
+  Pickaxe,
+  X,
+} from "lucide-react";
+import { assetsData, assetsHeaderData, AssetItem } from "@/data/home/assetsData";
+
+const FILTER_TABS = [
+  { id: "all", label: "All Assets", icon: LayoutGrid },
+  { id: "drilling", label: "Drilling Machinery", icon: Drill },
+  { id: "pipeline", label: "Pipeline Equipment", icon: Wrench },
+  { id: "mud", label: "Mud Recycling", icon: Recycle },
+  { id: "excavation", label: "Excavation", icon: Pickaxe },
+] as const;
+
+type FilterId = (typeof FILTER_TABS)[number]["id"];
+
+function matchesFilter(item: AssetItem, filter: FilterId): boolean {
+  if (filter === "all") return true;
+  const cat = item.category.toLowerCase();
+  const title = item.title.toLowerCase();
+  switch (filter) {
+    case "drilling":
+      return cat.includes("drilling") || title.includes("rig") || title.includes("hdd");
+    case "pipeline":
+      return cat.includes("pipeline") || cat.includes("navigation") || title.includes("pipe");
+    case "mud":
+      return cat.includes("fluid") || cat.includes("slurry") || title.includes("mud");
+    case "excavation":
+      return cat.includes("excavation") || cat.includes("earthworks");
+    default:
+      return true;
+  }
+}
 
 export default function AssetsPageSection() {
+  const [activeFilter, setActiveFilter] = useState<FilterId>("all");
+  const [selectedAsset, setSelectedAsset] = useState<AssetItem | null>(null);
+
+  const filteredAssets = useMemo(
+    () => assetsData.filter((item) => matchesFilter(item, activeFilter)),
+    [activeFilter]
+  );
+
   return (
-    <section className="w-full bg-[#FAF3DF] text-[#083C2F] pt-28 sm:pt-32 pb-16 sm:pb-24 select-none">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+    <section className="relative w-full bg-[#FAF3DF] text-[#083C2F] pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden select-none">
+      {/* Subtle decorative corner accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 w-48 h-48 bg-[#083C2F]/5 rounded-br-full"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 w-64 h-64 bg-[#083C2F]/5 rounded-tl-full"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-14">
-          <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#083C2F]/70">
+        <div className="text-center mb-8 sm:mb-10">
+          <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#083C2F]/70">
             {assetsHeaderData.tag}
           </span>
-          <h1 className="mt-2 text-3xl sm:text-4xl md:text-5xl font-black text-[#083C2F] tracking-tight">
-            {assetsHeaderData.heading}
-          </h1>
+
+          <div className="mt-2 flex items-center justify-center gap-4 sm:gap-6">
+            <span className="hidden sm:block w-12 md:w-20 h-[1.5px] bg-[#083C2F]/35" />
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#083C2F] tracking-tight">
+              {assetsHeaderData.heading}
+            </h1>
+            <span className="hidden sm:block w-12 md:w-20 h-[1.5px] bg-[#083C2F]/35" />
+          </div>
+
           {assetsHeaderData.subtitle && (
             <p className="mt-3 text-sm sm:text-base text-[#083C2F]/75 max-w-2xl mx-auto leading-relaxed">
               {assetsHeaderData.subtitle}
@@ -23,13 +84,44 @@ export default function AssetsPageSection() {
           )}
         </div>
 
-        {/* 2-Column Clean White Card Grid */}
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 sm:mb-12">
+          {FILTER_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveFilter(tab.id)}
+                className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-bold transition-all duration-200 cursor-pointer shadow-xs ${
+                  isActive
+                    ? "bg-[#083C2F] text-[#FAF3DF] shadow-md"
+                    : "bg-white/85 hover:bg-white text-[#083C2F] border border-[#083C2F]/20"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 2-Column Asset Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {assetsData.map((item) => (
+          {filteredAssets.map((item) => (
             <div
               key={item.id}
-              className="group bg-white rounded-2xl border border-[#083C2F]/10 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
+              className="group relative bg-white rounded-2xl border border-[#083C2F]/12 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
             >
+              {/* Top-left decorative corner ribbon */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 w-16 h-16 z-10 overflow-hidden"
+              >
+                <div className="absolute -top-8 -left-8 w-16 h-16 bg-[#083C2F] rotate-45" />
+              </div>
+
               {/* Full-Bleed Image Container */}
               <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
                 <Image
@@ -41,24 +133,83 @@ export default function AssetsPageSection() {
                 />
               </div>
 
-              {/* Subtle Bottom Caption */}
-              <div className="px-6 pb-5 pt-2 border-t border-[#083C2F]/10 flex items-center justify-between gap-4">
-                <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#083C2F]/60">
-                    {item.category}
-                  </span>
-                  <h2 className="text-base sm:text-lg font-extrabold text-[#083C2F] mt-0.5">
+              {/* Bottom Card Details + View Details Button */}
+              <div className="p-5 sm:p-6 bg-white border-t border-[#083C2F]/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 flex-1">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#083C2F]/65">
+                      {item.category}
+                    </span>
+                    <span className="w-6 h-[1px] bg-[#083C2F]/25" />
+                  </div>
+                  <h2 className="text-lg sm:text-xl font-black text-[#083C2F] mt-1 leading-snug">
                     {item.title}
                   </h2>
+                  <p className="text-xs sm:text-[13px] text-[#083C2F]/70 mt-1.5 line-clamp-2 leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#083C2F]/50 shrink-0">
-                  {item.number}
-                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedAsset(item)}
+                  className="shrink-0 inline-flex items-center gap-1.5 bg-[#083C2F] hover:bg-[#052920] text-[#FAF3DF] font-bold text-xs px-4 py-2.5 rounded-full shadow-sm hover:scale-103 active:scale-95 transition-all cursor-pointer self-start sm:self-end"
+                >
+                  <span>View Details</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      {/* Asset Details Modal */}
+      {selectedAsset && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedAsset.title}
+          onClick={() => setSelectedAsset(null)}
+          className="fixed inset-0 z-[90] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-2xl bg-[#FAF3DF] text-[#083C2F] rounded-2xl overflow-hidden shadow-2xl border border-[#083C2F]/20 animate-in zoom-in-95 duration-200"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedAsset(null)}
+              aria-label="Close modal"
+              className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-[#083C2F] text-[#FAF3DF] hover:bg-[#052920] flex items-center justify-center shadow-md cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="relative w-full aspect-[16/10] bg-white">
+              <Image
+                src={selectedAsset.image}
+                alt={selectedAsset.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="p-6 sm:p-8">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#083C2F]/65">
+                {selectedAsset.number} • {selectedAsset.category}
+              </span>
+              <h3 className="text-2xl font-black text-[#083C2F] mt-1">
+                {selectedAsset.title}
+              </h3>
+              <p className="mt-3 text-sm sm:text-base text-[#083C2F]/85 leading-relaxed text-justify">
+                {selectedAsset.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
