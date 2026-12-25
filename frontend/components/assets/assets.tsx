@@ -136,16 +136,6 @@ export default function AssetsPageSection() {
 
   return (
     <section className="relative w-full bg-[#FAF3DF] text-[#083C2F] pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden select-none">
-      {/* Subtle decorative corner accents */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 w-48 h-48 bg-[#083C2F]/5 rounded-br-full"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 w-64 h-64 bg-[#083C2F]/5 rounded-tl-full"
-      />
-
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-10">
