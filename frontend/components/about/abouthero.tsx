@@ -11,7 +11,7 @@ export default function AboutHero() {
     return () => clearTimeout(timer);
   }, []);
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] pt-28 sm:pt-32 pb-16 sm:pb-20 lg:pb-24 overflow-hidden select-none">
+    <section className="relative w-full min-h-screen flex items-center bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden select-none">
       {/* Subtle architectural grid background */}
       <div
         aria-hidden="true"
