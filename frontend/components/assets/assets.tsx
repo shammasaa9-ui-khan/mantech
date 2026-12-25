@@ -52,6 +52,24 @@ const UPLOADED_ASSETS: AssetItem[] = [
     image: "/images/assets/asset-1.jpg",
   },
   {
+    id: 2,
+    number: "02",
+    title: "Ditch Witch JT4020 AT",
+    category: "HEAVY DRILLING MACHINERY",
+    description:
+      "All-terrain horizontal directional drilling system engineered for hard rock and challenging ground conditions.",
+    image: "",
+  },
+  {
+    id: 3,
+    number: "03",
+    title: "Ditch Witch JT3020 All Terrain",
+    category: "HEAVY DRILLING MACHINERY",
+    description:
+      "Versatile mid-size all-terrain directional drill delivering high torque and precision in urban and rocky strata.",
+    image: "",
+  },
+  {
     id: 4,
     number: "04",
     title: "HDPE Butt Fusion Welding Machine",
@@ -183,17 +201,19 @@ export default function AssetsPageSection() {
 
 
               {/* Full-Machine Visible Image Container (object-contain) */}
-              <div className="relative w-full aspect-[16/10] bg-white p-3 sm:p-4 overflow-hidden">
-                <div className="relative w-full h-full">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain transition-transform duration-500 group-hover:scale-105"
-                  />
+              {item.image && (
+                <div className="relative w-full aspect-[16/10] bg-white p-3 sm:p-4 overflow-hidden">
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Bottom Card Details + View Details Button */}
               <div className="p-4 sm:p-5 bg-white border-t border-[#083C2F]/10 flex flex-col justify-between gap-3 flex-1">
@@ -248,15 +268,17 @@ export default function AssetsPageSection() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="relative w-full aspect-[16/10] bg-white p-4">
-              <Image
-                src={selectedAsset.image}
-                alt={selectedAsset.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 672px"
-                className="object-contain"
-              />
-            </div>
+            {selectedAsset.image && (
+              <div className="relative w-full aspect-[16/10] bg-white p-4">
+                <Image
+                  src={selectedAsset.image}
+                  alt={selectedAsset.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 672px"
+                  className="object-contain"
+                />
+              </div>
+            )}
 
             <div className="p-6 sm:p-8">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#083C2F]/65">
