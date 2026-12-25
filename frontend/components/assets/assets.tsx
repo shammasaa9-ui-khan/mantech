@@ -11,7 +11,7 @@ import {
   Pickaxe,
   X,
 } from "lucide-react";
-import { assetsData, assetsHeaderData, AssetItem } from "@/data/home/assetsData";
+import { assetsHeaderData, AssetItem } from "@/data/home/assetsData";
 
 const FILTER_TABS = [
   { id: "all", label: "All Assets", icon: LayoutGrid },
@@ -41,12 +41,87 @@ function matchesFilter(item: AssetItem, filter: FilterId): boolean {
   }
 }
 
+const UPLOADED_ASSETS: AssetItem[] = [
+  {
+    id: 1,
+    number: "01",
+    title: "Ditch Witch JT4020 Mach 1",
+    category: "HEAVY DRILLING MACHINERY",
+    description:
+      "High-thrust horizontal directional drilling rig equipped for complex geological formations and long-distance crossings.",
+    image: "/images/assets/asset-1.jpg",
+  },
+  {
+    id: 2,
+    number: "02",
+    title: "Ditch Witch JT4020 AT",
+    category: "HEAVY DRILLING MACHINERY",
+    description:
+      "All-terrain horizontal directional drilling system engineered for hard rock and challenging ground conditions.",
+    image: "/images/assets/asset-2.jpg",
+  },
+  {
+    id: 3,
+    number: "03",
+    title: "Ditch Witch JT3020 All Terrain",
+    category: "HEAVY DRILLING MACHINERY",
+    description:
+      "Versatile mid-size all-terrain directional drill delivering high torque and precision in urban and rocky strata.",
+    image: "/images/assets/asset-3.jpg",
+  },
+  {
+    id: 4,
+    number: "04",
+    title: "HDPE Butt Fusion Welding Machine",
+    category: "PIPELINE INSTALLATION UNITS",
+    description:
+      "Hydraulic butt fusion welding system for high-integrity, leak-free HDPE pipeline jointing up to large diameters.",
+    image: "/images/assets/asset-4.jpg",
+  },
+  {
+    id: 5,
+    number: "05",
+    title: "HDD Drilling Bits & Reamers",
+    category: "SITE PREPARATION & EARTHWORKS",
+    description:
+      "Heavy-duty rock bits, tri-cone cutters, and hole-opening reamers built for maximum penetration and durability.",
+    image: "/images/assets/asset-5.jpg",
+  },
+  {
+    id: 6,
+    number: "06",
+    title: "Mincon Hard Rock HDD System",
+    category: "HEAVY DRILLING MACHINERY",
+    description:
+      "Pneumatic DTH hammer and hard-rock directional drilling assembly for extreme bedrock crossings.",
+    image: "/images/assets/asset-6.jpg",
+  },
+  {
+    id: 7,
+    number: "07",
+    title: "Drilling Fluid Mixing System",
+    category: "FLUID MANAGEMENT & RECYCLING",
+    description:
+      "High-capacity Ditch Witch bentonite mud mixing and fluid management plant for clean, eco-friendly operations.",
+    image: "/images/assets/asset-7.jpg",
+  },
+  {
+    id: 8,
+    number: "08",
+    title: "FS P-Scan Digital Guidance System",
+    category: "NAVIGATION & PRECISION TOOLS",
+    description:
+      "Advanced electromagnetic walk-over locating and telemetry system for millimeter-precise bore tracking.",
+    image: "/images/assets/asset-8.jpg",
+  },
+];
+
 export default function AssetsPageSection() {
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
   const [selectedAsset, setSelectedAsset] = useState<AssetItem | null>(null);
 
   const filteredAssets = useMemo(
-    () => assetsData.filter((item) => matchesFilter(item, activeFilter)),
+    () => UPLOADED_ASSETS.filter((item) => matchesFilter(item, activeFilter)),
     [activeFilter]
   );
 
