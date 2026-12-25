@@ -186,7 +186,7 @@ export default function AssetsPageSection() {
           {filteredAssets.map((item) => (
             <div
               key={item.id}
-              className="group relative bg-white rounded-2xl border-2 border-black shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
+              className="group relative bg-white rounded-2xl border-2 border-[#083C2F] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
             >
               {/* Full-Machine Visible Image Container (object-contain) */}
               {item.image && (
