@@ -12,6 +12,7 @@ const ABOUT_HERO_IMAGES = [
 export default function AboutHero() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 80);
@@ -20,10 +21,18 @@ export default function AboutHero() {
 
   useEffect(() => {
     const slideTimer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % ABOUT_HERO_IMAGES.length);
+      setIsTransitioning(true);
+      setActiveSlide((prev) => prev + 1);
     }, 3000);
     return () => clearInterval(slideTimer);
   }, []);
+
+  const handleTransitionEnd = () => {
+    if (activeSlide >= ABOUT_HERO_IMAGES.length) {
+      setIsTransitioning(false);
+      setActiveSlide(0);
+    }
+  };
   return (
     <section className="relative w-full min-h-screen flex items-center bg-gradient-to-br from-[#02100B] via-[#05261D] to-[#083C2F] text-[#FAF3DF] pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden select-none">
       {/* Subtle architectural grid background */}
@@ -70,11 +79,14 @@ export default function AboutHero() {
           >
             <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-full h-[340px] sm:h-[400px] lg:h-[430px] rounded-lg overflow-hidden border border-[#FAF3DF]/30 shadow-2xl bg-black">
               <div
-                className="flex w-full h-full transition-transform duration-700 ease-out"
+                onTransitionEnd={handleTransitionEnd}
+                className={`flex w-full h-full ${
+                  isTransitioning ? "transition-transform duration-700 ease-out" : ""
+                }`}
                 style={{ transform: `translateX(-${activeSlide * 100}%)` }}
               >
-                {ABOUT_HERO_IMAGES.map((img, idx) => (
-                  <div key={img.src} className="relative w-full h-full shrink-0">
+                {[...ABOUT_HERO_IMAGES, ABOUT_HERO_IMAGES[0]].map((img, idx) => (
+                  <div key={`${img.src}-${idx}`} className="relative w-full h-full shrink-0">
                     <Image
                       src={img.src}
                       alt={img.alt}
