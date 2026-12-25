@@ -114,6 +114,15 @@ const UPLOADED_ASSETS: AssetItem[] = [
       "Advanced electromagnetic walk-over locating and telemetry system for millimeter-precise bore tracking.",
     image: "/images/assets/asset-8.jpg",
   },
+  {
+    id: 9,
+    number: "09",
+    title: "HDD Hole Openers & Reamers",
+    category: "SITE PREPARATION & EARTHWORKS",
+    description:
+      "Heavy-duty fluted and barrel reamers engineered for efficient borehole enlargement and pullback stability.",
+    image: "/images/assets/asset-9.jpg",
+  },
 ];
 
 export default function AssetsPageSection() {
