@@ -18,7 +18,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
         }
         .page-roll-wrapper main > *:not(header):not(nav),
         .page-roll-wrapper > div > *:not(header):not(nav) {
-          animation: textRollDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: textRollDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
         }
       `}</style>
       {children}
