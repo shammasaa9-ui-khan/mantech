@@ -20,14 +20,33 @@ export default function Testimonials({
   header = testimonialsHeaderData,
 }: TestimonialsProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [disableTransition, setDisableTransition] = useState(false);
   const total = items.length;
 
   const nextSlide = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % total);
+    setActiveIndex((prev) => {
+      if (prev === total - 1) {
+        setDisableTransition(true);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setDisableTransition(false));
+        });
+        return 0;
+      }
+      return prev + 1;
+    });
   }, [total]);
 
   const prevSlide = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
+    setActiveIndex((prev) => {
+      if (prev === 0) {
+        setDisableTransition(true);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setDisableTransition(false));
+        });
+        return total - 1;
+      }
+      return prev - 1;
+    });
   }, [total]);
 
   // Touch & Mouse Drag support
@@ -147,7 +166,11 @@ export default function Testimonials({
         >
           {/* Smooth Sliding Track */}
           <div
-            className="flex w-full transition-transform duration-700 ease-out"
+            className={`flex w-full ${
+              disableTransition
+                ? "transition-none"
+                : "transition-transform duration-700 ease-out"
+            }`}
             style={{
               transform: `translateX(-${activeIndex * 100}%)`,
             }}
