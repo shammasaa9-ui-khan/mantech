@@ -14,7 +14,7 @@ export interface StatementSection {
 
 export const statementsHeaderData = {
   eyebrow: "STATEMENTS",
-  heading: "Method Statements",
+  heading: "Statements",
   introduction:
     "Comprehensive operational procedures, site preparation, and trenchless execution standards for Horizontal Directional Drilling (HDD).",
 };

@@ -28,9 +28,6 @@ export default function StatementsSection() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#083C2F] mt-3 leading-tight">
             {statementsHeaderData.heading}
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#083C2F]/80 leading-relaxed">
-            {statementsHeaderData.introduction}
-          </p>
         </div>
 
         {/* Accordion List */}
