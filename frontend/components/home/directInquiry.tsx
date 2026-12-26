@@ -33,8 +33,8 @@ export default function DirectInquiry() {
       className="relative w-full bg-[#FAF3DF] text-[#083C2F] pt-6 sm:pt-8 lg:pt-10 pb-16 sm:pb-20 lg:pb-24 select-none"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Title & Subtitle (Placed Outside the card on cream background) */}
-        <div className="text-center mb-8 sm:mb-12">
+        {/* Header Title (Placed Outside the card on cream background) */}
+        <div className="text-center mt-4 sm:mt-6 mb-6 sm:mb-8">
           <h2 className="text-3xl sm:text-4xl md:text-[42px] font-black tracking-tight text-[#083C2F] leading-tight">
             Direct Inquiry
           </h2>
