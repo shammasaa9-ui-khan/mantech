@@ -67,16 +67,16 @@ export default function Projects({
                 />
               </div>
 
-              {/* Bottom White Content */}
-              <div className="p-6 flex flex-col flex-1 justify-between">
+              {/* Bottom Green Content */}
+              <div className="p-6 bg-[#083C2F] flex flex-col flex-1 justify-between">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#0B7A69]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#FAF3DF]/75">
                     {project.category}
                   </span>
-                  <h3 className="text-xl font-extrabold text-[#0B1F1D] mt-2 leading-snug">
+                  <h3 className="text-xl font-extrabold text-[#FAF3DF] mt-2 leading-snug">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-[#083C2F]/70 mt-2.5 leading-relaxed">
+                  <p className="text-sm text-[#FAF3DF]/80 mt-2.5 leading-relaxed">
                     {project.overview}
                   </p>
                 </div>
@@ -89,7 +89,7 @@ export default function Projects({
                         ? "/pipe-jacking"
                         : "/contact"
                   }
-                  className="mt-6 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0B7A69] hover:text-[#083C2F] transition-colors self-start"
+                  className="mt-6 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#FAF3DF] hover:text-white transition-colors self-start"
                 >
                   <span>{project.contractor}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
