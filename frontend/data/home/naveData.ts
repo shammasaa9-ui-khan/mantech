@@ -44,7 +44,7 @@ export const navData: NavData = {
   ],
   cta: {
     label: "GET A QUOTE",
-    href: "#contact",
+    href: "/quote",
   },
 };
 
