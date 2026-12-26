@@ -136,7 +136,7 @@ export default function ChatBot() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Open MANTECH AI Assistant"
-        className="fixed bottom-26 right-5 sm:bottom-32 sm:right-8 z-50 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 md:w-[70px] md:h-[70px] rounded-full transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] group focus:outline-hidden"
+        className="fixed bottom-24 right-5 sm:bottom-28 sm:right-7 z-50 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] group focus:outline-hidden"
       >
         <span className="relative w-full h-full block">
           <Image
