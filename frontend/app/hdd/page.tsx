@@ -150,10 +150,10 @@ export default function HddPage() {
                 <br />
                 Directional
                 <br />
-                Drilling <span className="text-[#FFD600]">Solutions</span>
+                Drilling <span className="text-[#C89B3C]">Solutions</span>
               </h1>
 
-              <div className="w-16 h-1 bg-[#FFD600] my-4 rounded-full" />
+              <div className="w-16 h-1 bg-[#C89B3C] my-4 rounded-full" />
 
               <h2 className="text-base sm:text-lg font-bold text-white">
                 Introduction
@@ -166,7 +166,7 @@ export default function HddPage() {
 
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center gap-2 bg-[#FFD600] hover:bg-[#f2ca00] text-[#083C2F] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-md transition-all"
+                className="mt-6 inline-flex items-center gap-2 bg-[#C89B3C] hover:bg-[#b5892e] text-[#083C2F] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-md transition-all"
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight className="w-4 h-4" />
