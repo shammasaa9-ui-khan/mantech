@@ -7,8 +7,8 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { navData, NavItem } from "@/data/home/naveData";
 
-const LEFT_NAV_LINKS = navData.links.slice(0, 4);
-const RIGHT_NAV_LINKS = navData.links.slice(4);
+const LEFT_NAV_LINKS = navData.links.slice(0, 3);
+const RIGHT_NAV_LINKS = navData.links.slice(3);
 const SCROLL_SECTIONS = ["#home", "#projects", "#about", "#assets", "#statements", "#contact"] as const;
 
 function easeInOutCubic(t: number): number {
