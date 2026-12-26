@@ -191,7 +191,7 @@ export default function Nave() {
         key={item.href}
         href={resolveHref(item.href)}
         onClick={(e) => handleNavClick(e, item.href)}
-        className={`relative text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
+        className={`group relative text-xs xl:text-sm font-bold tracking-wider uppercase pb-1.5 cursor-pointer whitespace-nowrap transition-colors duration-300 ${
           isActive
             ? showPill
               ? "text-[#FAF3DF]"
@@ -201,7 +201,17 @@ export default function Nave() {
               : "text-[#083C2F] hover:opacity-75"
         }`}
       >
-        <span>{item.label}</span>
+        <span className="relative block overflow-hidden leading-tight">
+          <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+            {item.label}
+          </span>
+          <span
+            aria-hidden="true"
+            className="block absolute top-full left-0 transition-transform duration-300 ease-out group-hover:-translate-y-full"
+          >
+            {item.label}
+          </span>
+        </span>
         {isActive && (
           <span
             className={`absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full transition-colors duration-300 ${
