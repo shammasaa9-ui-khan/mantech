@@ -35,7 +35,7 @@ export const projectsData: ProjectItem[] = [
     location: "Oman & Qatar",
     contractor: "EXPLORE HDD",
     length: "HDD",
-    image: "/images/projects/project1.png",
+    image: "/images/projects/service-1.jpg",
     tag: "HDD",
   },
   {
@@ -47,7 +47,7 @@ export const projectsData: ProjectItem[] = [
     location: "Oman & Qatar",
     contractor: "EXPLORE PIPE JACKING",
     length: "PIPE JACKING",
-    image: "/images/projects/project2.png",
+    image: "/images/projects/service-2.jpg",
     tag: "PIPE JACKING",
   },
   {
@@ -59,7 +59,7 @@ export const projectsData: ProjectItem[] = [
     location: "Oman & Qatar",
     contractor: "ENQUIRE",
     length: "TRENCHLESS",
-    image: "/images/projects/project3.png",
+    image: "/images/projects/service-3.jpg",
     tag: "TRENCHLESS",
   },
 ];
