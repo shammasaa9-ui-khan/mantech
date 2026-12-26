@@ -114,25 +114,52 @@ export default function HddPage() {
             <span>Back to Services</span>
           </Link>
 
-          {/* Header */}
-          <div className="max-w-4xl">
-            <div className="flex items-center gap-3">
-              <span className="w-7 h-[2px] bg-[#0B7A69]" />
-              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0B7A69]">
-                01 / HORIZONTAL DIRECTIONAL DRILLING
-              </span>
+          {/* Hero Banner */}
+          <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[#083C2F]/15 min-h-[380px] sm:min-h-[440px] flex items-center">
+            <Image
+              src="/images/projects/service-1.jpg"
+              alt="Horizontal Directional Drilling Solutions"
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-right"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#041B3A] via-[#041B3A]/85 to-transparent"
+            />
+
+            <div className="relative z-10 max-w-xl p-7 sm:p-10 lg:p-12 text-white">
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08]">
+                Horizontal
+                <br />
+                Directional
+                <br />
+                Drilling <span className="text-[#FFD600]">Solutions</span>
+              </h1>
+
+              <div className="w-16 h-1 bg-[#FFD600] my-4 rounded-full" />
+
+              <h2 className="text-base sm:text-lg font-bold text-white">
+                Introduction
+              </h2>
+              <p className="mt-1.5 text-sm sm:text-base text-white/85 leading-relaxed">
+                We specialize in trenchless pipeline and underground utility
+                installation using advanced Horizontal Directional Drilling
+                technology.
+              </p>
+
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-2 bg-[#FFD600] hover:bg-[#f2ca00] text-[#041B3A] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-md transition-all"
+              >
+                <span>Get in Touch</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B1F1D] mt-3 leading-[1.08]">
-              Horizontal Directional Drilling Solutions
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#083C2F]/80 leading-relaxed">
-              We specialize in trenchless pipeline and underground utility
-              installation using advanced Horizontal Directional Drilling
-              technology.
-            </p>
           </div>
 
-          {/* Diagram / Hero Image */}
+          {/* Diagram / Process Image */}
           <div className="mt-8 sm:mt-10 rounded-2xl overflow-hidden border border-[#083C2F]/15 bg-white shadow-lg">
             <div className="relative w-full aspect-[16/8] sm:aspect-[16/7]">
               <Image
