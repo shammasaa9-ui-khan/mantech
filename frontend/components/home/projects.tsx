@@ -9,7 +9,7 @@ import {
   projectsHeaderData,
   ProjectItem,
   ProjectsHeaderData,
-} from "@/data/home/projectsData";
+} from "@/data/home/what-we-doData";
 
 interface ProjectsProps {
   items?: ProjectItem[];
