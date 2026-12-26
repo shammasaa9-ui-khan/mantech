@@ -7,92 +7,107 @@ import Footer from "@/components/home/footer";
 
 const HDD_SECTIONS = [
   {
-    number: "01",
+    number: "1",
     title: "HDD Overview",
+    image: "/images/projects/service-1.jpg",
     description:
-      "Horizontal Directional Drilling (HDD) is a steerable trenchless method for installing underground pipelines, conduits, and cables along a prescribed bore path with minimal surface disruption.",
+      "Horizontal Directional Drilling (HDD) is a steerable trenchless method for installing underground pipelines, conduits, and cables with minimal surface disruption.",
   },
   {
-    number: "02",
+    number: "2",
     title: "HDD Construction Sequence",
+    image: "/images/services/hdd-diagram.jpg",
     description:
       "Every crossing follows a disciplined engineering sequence—from site survey and pilot bore to progressive reaming, swabbing, and final product pipe pullback.",
   },
   {
-    number: "03",
+    number: "3",
     title: "Site Preparation",
+    image: "/images/projects/service-2.jpg",
     description:
       "Clearing, grading, and establishing entry and exit workspaces, mud containment pits, and safe access routes for heavy drilling and support equipment.",
   },
   {
-    number: "04",
+    number: "4",
     title: "Site Inspection",
+    image: "/images/projects/service-3.jpg",
     description:
       "Comprehensive pre-construction walkthroughs, underground utility scanning, geotechnical verification, and safety clearance checks.",
   },
   {
-    number: "05",
+    number: "5",
     title: "Site Mobilization & Setup",
+    image: "/images/assets/asset-1.jpg",
     description:
       "Transporting and positioning the HDD rig, mud mixing plant, vacuum trucks, and power units at the designated entry and exit pads.",
   },
   {
-    number: "06",
+    number: "6",
     title: "Equipment Deployment",
+    image: "/images/assets/asset-2.jpg",
     description:
       "Rigging drill rods, downhole tooling, bentonite slurry pumps, and fluid recycling systems calibrated for the specific ground conditions.",
   },
   {
-    number: "07",
+    number: "7",
     title: "Survey Tools",
+    image: "/images/assets/asset-8.jpg",
     description:
       "High-precision walk-over and wireline electromagnetic guidance systems used to monitor pitch, roll, depth, and azimuth in real time.",
   },
   {
-    number: "08",
+    number: "8",
     title: "Pilot Hole Drilling",
+    image: "/images/assets/asset-3.jpg",
     description:
       "Drilling a small-diameter steerable pilot bore from the entry pit to the exit pit along the engineered profile while avoiding existing utilities.",
   },
   {
-    number: "09",
+    number: "9",
     title: "Reaming Process",
+    image: "/images/assets/asset-5.jpg",
     description:
       "Enlarging the pilot bore in one or more back-reaming passes using rock or barrel reamers until the borehole reaches 1.25x–1.5x the product pipe diameter.",
   },
   {
     number: "10",
     title: "Clean Pass / Swab Pass",
+    image: "/images/assets/asset-9.jpg",
     description:
       "Running a dedicated cleaning pass through the enlarged borehole to remove residual cuttings and condition the drilling fluid prior to pullback.",
   },
   {
     number: "11",
     title: "Pipeline Fabrication & Positioning",
+    image: "/images/assets/asset-4.jpg",
     description:
       "Butt-fusing HDPE or welding steel pipe strings on the exit side, performing hydro-testing/NDT, and staging rollers for smooth entry.",
   },
   {
     number: "12",
     title: "Pipeline Pullback Process",
+    image: "/images/assets/asset-6.jpg",
     description:
       "Attaching the product pipe via a swivel and reamer assembly and pulling it continuously into the conditioned borehole under controlled tension.",
   },
   {
     number: "13",
     title: "Drilling Logs",
+    image: "/images/assets/asset-8.jpg",
     description:
       "Continuous recording of bore depth, inclination, annular pressure, mud viscosity, and pullback forces for as-built engineering documentation.",
   },
   {
     number: "14",
     title: "Drilling Fluid Control",
+    image: "/images/assets/asset-7.jpg",
     description:
       "Closed-loop bentonite/polymer mud formulation, solids control, and annular pressure management to stabilize the borehole and prevent frac-outs.",
   },
   {
     number: "15",
     title: "Contingency & Spill Response",
+    image: "/images/projects/service-1.jpg",
     description:
       "On-site vacuum recovery units, containment berms, and rapid-response protocols to immediately manage any inadvertent fluid returns.",
   },
@@ -160,23 +175,32 @@ export default function HddPage() {
           </div>
 
           {/* 15 Technical Sections */}
-          <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {HDD_SECTIONS.map((sec) => (
               <div
                 key={sec.number}
-                className="bg-white rounded-xl border border-[#083C2F]/12 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="bg-white rounded-xl border border-[#083C2F]/12 p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex items-center gap-4 sm:gap-5"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-extrabold tracking-widest text-[#0B7A69]">
+                <div className="relative w-28 h-24 sm:w-36 sm:h-28 rounded-lg overflow-hidden shrink-0 bg-[#FAF3DF]">
+                  <Image
+                    src={sec.image}
+                    alt={sec.title}
+                    fill
+                    sizes="144px"
+                    className="object-cover"
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-6 h-6 rounded-full bg-[#083C2F] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
                       {sec.number}
                     </span>
-                    <CheckCircle2 className="w-4 h-4 text-[#0B7A69]/70" />
+                    <h2 className="text-base sm:text-lg font-extrabold text-[#0B1F1D] leading-snug">
+                      {sec.title}
+                    </h2>
                   </div>
-                  <h2 className="text-lg font-extrabold text-[#0B1F1D] leading-snug">
-                    {sec.title}
-                  </h2>
-                  <p className="mt-2 text-sm text-[#083C2F]/75 leading-relaxed">
+                  <p className="mt-1.5 text-xs sm:text-sm text-[#083C2F]/75 leading-relaxed line-clamp-3">
                     {sec.description}
                   </p>
                 </div>
