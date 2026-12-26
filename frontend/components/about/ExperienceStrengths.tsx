@@ -6,7 +6,7 @@ export default function ExperienceStrengths() {
   const { managementExperience, strengths } = aboutPageData;
 
   return (
-    <section className="w-full bg-[#FAF3DF] text-[#083C2F] pt-4 pb-12 sm:pt-6 sm:pb-16">
+    <section className="w-full bg-[#FAF3DF] text-[#083C2F] pt-0 -mt-6 sm:-mt-8 pb-12 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
         {/* Section 4 – Management Experience */}
         <div className="bg-white rounded-2xl border border-[#083C2F]/15 p-7 sm:p-9 shadow-sm">
