@@ -6,7 +6,7 @@ export default function QuotePage() {
   return (
     <main className="min-h-screen bg-[#FAF3DF] flex flex-col">
       <Nave />
-      <div className="flex-1 pt-16 sm:pt-20">
+      <div className="flex-1 pt-8 sm:pt-10">
         <DirectInquiry />
       </div>
       <Footer />
