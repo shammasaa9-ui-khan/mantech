@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, Factory, Zap } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   projectsData,
   projectsHeaderData,
@@ -20,97 +20,74 @@ export default function Projects({
   items = projectsData,
   header = projectsHeaderData,
 }: ProjectsProps) {
-  // Map icons for project categories
-  const getCategoryIcon = (category: string) => {
-    if (category.includes("POWER")) {
-      return <Zap className="w-5 h-5 text-[#FAF3DF]" />;
-    }
-    if (category.includes("OIL") || category.includes("PLANT")) {
-      return <Factory className="w-5 h-5 text-[#FAF3DF]" />;
-    }
-    return <Building2 className="w-5 h-5 text-[#FAF3DF]" />;
-  };
-
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#FAF3DF] text-[#083C2F] py-16 sm:py-20 lg:py-24 overflow-x-clip"
+      className="relative w-full bg-[#F7FAF9] text-[#083C2F] py-16 sm:py-20 lg:py-24 overflow-x-clip"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
-          <div>
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[#083C2F]/75">
-              {header.tag}
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#083C2F] mt-1.5 leading-none">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6 mb-10 sm:mb-12">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <span className="w-7 h-[2px] bg-[#0B7A69]" />
+              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0B7A69]">
+                {header.tag}
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0B1F1D] mt-3 leading-[1.08]">
               {header.heading}
             </h2>
           </div>
 
-          <Link
-            href={header.viewAllLink}
-            className="group inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#083C2F] hover:opacity-75 transition-all"
-          >
-            <span>{header.viewAllText}</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-base text-[#083C2F]/70 leading-relaxed">
+              Trenchless installation methods that help deliver underground
+              utilities while reducing disruption to roads, communities and
+              existing infrastructure.
+            </p>
+          </div>
         </div>
 
-        {/* 3 Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* 3 Service Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {items.map((project) => (
             <div
               key={project.id}
-              className="group relative bg-[#083C2F] rounded-2xl overflow-hidden border border-[#083C2F]/20 hover:border-[#083C2F] transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-[#083C2F]/15 flex flex-col justify-between"
+              className="group bg-white rounded-xl border border-[#083C2F]/10 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col"
             >
-              {/* Card Image with Floating Category Badge */}
-              <div className="relative w-full aspect-[16/10] overflow-hidden bg-black/20">
+              {/* Top Image */}
+              <div className="relative w-full aspect-[16/9] overflow-hidden bg-gradient-to-b from-[#ECEEEF] to-[#B7BCC0]">
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-
-                {/* Subtle Gradient Overlay on Image */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-70 group-hover:opacity-50 transition-opacity" />
-
-                {/* Top-Left Category Icon Badge */}
-                <div className="absolute top-4 left-4 w-10 h-10 rounded-lg bg-[#083C2F] border border-[#FAF3DF]/25 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
-                  {getCategoryIcon(project.category)}
-                </div>
               </div>
 
-              {/* Card Bottom Meta & Title Content (Green Portion) */}
-              <div className="p-5 sm:p-6 bg-[#083C2F] flex items-end justify-between gap-4">
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-base sm:text-lg font-bold uppercase text-[#FAF3DF] tracking-wide group-hover:text-white transition-colors truncate">
+              {/* Bottom White Content */}
+              <div className="p-6 flex flex-col flex-1 justify-between">
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#0B7A69]">
+                    {project.category}
+                  </span>
+                  <h3 className="text-xl font-extrabold text-[#0B1F1D] mt-2 leading-snug">
                     {project.title}
                   </h3>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#FAF3DF]/80 mt-1">
-                    {project.category}
+                  <p className="text-sm text-[#083C2F]/70 mt-2.5 leading-relaxed">
+                    {project.overview}
                   </p>
-
-                  {/* Project Specs / Overview Pill */}
-                  <div className="mt-2.5 flex items-center gap-2 text-[11px] text-[#FAF3DF]/85">
-                    <span className="font-semibold text-[#FAF3DF]">
-                      {project.contractor}
-                    </span>
-                    <span className="text-[#FAF3DF]/35">•</span>
-                    <span className="font-extrabold text-[#FAF3DF]">
-                      {project.length}
-                    </span>
-                  </div>
                 </div>
 
-                {/* Arrow Action Indicator (Cream Circle with Dark Green Arrow) */}
-                <div className="shrink-0">
-                  <div className="w-9 h-9 rounded-full bg-[#FAF3DF] group-hover:bg-white flex items-center justify-center text-[#083C2F] transition-all duration-200 group-hover:scale-105 shadow-sm">
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </div>
+                <Link
+                  href="/contact"
+                  className="mt-6 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0B7A69] hover:text-[#083C2F] transition-colors self-start"
+                >
+                  <span>{project.contractor}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           ))}
