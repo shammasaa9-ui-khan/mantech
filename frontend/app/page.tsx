@@ -9,8 +9,7 @@ import Testimonials from "@/components/home/testimonials";
 import Faq from "@/components/home/faq";
 import DirectInquiry from "@/components/home/directInquiry";
 import Footer from "@/components/home/footer";
-import WhatsAppButton from "@/components/home/whatsappButton";
-import ChatBot from "@/components/home/chatBot";
+
 
 export default function Home() {
   return (
@@ -56,10 +55,7 @@ export default function Home() {
       <Footer />
 
       {/* 11. Floating WhatsApp Chat Button */}
-      <WhatsAppButton />
 
-      {/* 12. Floating MANTECH AI Assistant Chatbot */}
-      <ChatBot />
     </main>
   );
 }
