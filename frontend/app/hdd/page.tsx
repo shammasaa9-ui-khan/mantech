@@ -159,20 +159,6 @@ export default function HddPage() {
             </div>
           </div>
 
-          {/* Diagram / Process Image */}
-          <div className="mt-8 sm:mt-10 rounded-2xl overflow-hidden border border-[#083C2F]/15 bg-white shadow-lg">
-            <div className="relative w-full aspect-[16/8] sm:aspect-[16/7]">
-              <Image
-                src="/images/services/hdd-diagram.jpg"
-                alt="Horizontal Directional Drilling Process Diagram"
-                fill
-                priority
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="object-cover"
-              />
-            </div>
-          </div>
-
           {/* 15 Technical Sections */}
           <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {HDD_SECTIONS.map((sec) => (
