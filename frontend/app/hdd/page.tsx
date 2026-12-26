@@ -117,7 +117,7 @@ export default function HddPage() {
           {/* Hero Banner */}
           <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[#083C2F]/15 min-h-[380px] sm:min-h-[440px] flex items-center">
             <Image
-              src="/images/projects/service-1.jpg"
+              src="/images/services/hdd-diagram.jpg"
               alt="Horizontal Directional Drilling Solutions"
               fill
               priority
@@ -126,7 +126,7 @@ export default function HddPage() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#041B3A] via-[#041B3A]/85 to-transparent"
+              className="absolute inset-0 bg-gradient-to-r from-[#083C2F] via-[#083C2F]/85 to-transparent"
             />
 
             <div className="relative z-10 max-w-xl p-7 sm:p-10 lg:p-12 text-white">
@@ -151,7 +151,7 @@ export default function HddPage() {
 
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center gap-2 bg-[#FFD600] hover:bg-[#f2ca00] text-[#041B3A] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-md transition-all"
+                className="mt-6 inline-flex items-center gap-2 bg-[#FFD600] hover:bg-[#f2ca00] text-[#083C2F] font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-md transition-all"
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight className="w-4 h-4" />
