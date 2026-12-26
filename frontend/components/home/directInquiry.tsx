@@ -38,9 +38,6 @@ export default function DirectInquiry() {
           <h2 className="text-3xl sm:text-4xl md:text-[42px] font-black tracking-tight text-[#083C2F] leading-tight">
             Direct Inquiry
           </h2>
-          <p className="mt-3 text-xs sm:text-sm md:text-base text-[#083C2F]/75 max-w-xl mx-auto leading-relaxed font-normal">
-            Have a question or a project requirement? Get in touch with our team for expert assistance and project inquiries.
-          </p>
         </div>
 
         {/* Centered Direct Inquiry Card (Green Theme with Cream Inputs & Text) */}
