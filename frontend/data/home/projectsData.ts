@@ -19,8 +19,8 @@ export interface ProjectsHeaderData {
 }
 
 export const projectsHeaderData: ProjectsHeaderData = {
-  tag: "RECENT PROJECTS",
-  heading: "BUILT TO LAST",
+  tag: "WHAT WE DO",
+  heading: "Specialist services. Engineered with precision.",
   viewAllText: "VIEW ALL PROJECTS",
   viewAllLink: "#projects",
 };
@@ -28,36 +28,39 @@ export const projectsHeaderData: ProjectsHeaderData = {
 export const projectsData: ProjectItem[] = [
   {
     id: 1,
-    title: "FLOW LINES IN DUKHAN OIL FIELD",
-    category: "OIL & GAS INFRASTRUCTURE",
-    overview: 'Installation of 24" & 12" CS Pipe by method of HDD',
-    location: "Marmul & Fahud - Oman",
-    contractor: "Petroleum Development Oman (PDO)",
-    length: "750 Mtr",
+    title: "Horizontal Directional Drilling",
+    category: "01 / HDD",
+    overview:
+      "Controlled underground pipeline and utility installation for road crossings, cable ducts and infrastructure corridors.",
+    location: "Oman & Qatar",
+    contractor: "EXPLORE HDD",
+    length: "HDD",
     image: "/images/projects/project1.png",
-    tag: "OIL & GAS",
+    tag: "HDD",
   },
   {
     id: 2,
-    title: "ASHGHAL NEW ORBITAL HIGHWAY",
-    category: "HIGHWAY & ROAD INFRASTRUCTURE",
-    overview: "Installation of 2x300mm, 2x160mm & 12x110 mm HDPE by method of HDD",
-    location: "Batinah Expressway, Oman",
-    contractor: "Ministry of Transport / Galfar",
-    length: "840 Mtr",
+    title: "Pipe Jacking",
+    category: "02 / PIPE JACKING",
+    overview:
+      "Hydraulic installation of underground pipelines from launching shafts to receiving shafts with controlled excavation.",
+    location: "Oman & Qatar",
+    contractor: "EXPLORE PIPE JACKING",
+    length: "PIPE JACKING",
     image: "/images/projects/project2.png",
-    tag: "HIGHWAY",
+    tag: "PIPE JACKING",
   },
   {
     id: 3,
-    title: "KAHRAMAA ELECTRIC DISTRIBUTION",
-    category: "POWER & UTILITY NETWORKS",
-    overview: "Installation of 2x160mm, 1x300mm & 4x160 mm HDPE by method of HDD",
-    location: "Greater Muscat, Oman",
-    contractor: "Nama Distribution & Electricity",
-    length: "1,200 Mtr",
+    title: "Thrust Boring",
+    category: "03 / TRENCHLESS",
+    overview:
+      "Trenchless service offering for underground crossings. Project-specific scope and technical details to be confirmed.",
+    location: "Oman & Qatar",
+    contractor: "ENQUIRE",
+    length: "TRENCHLESS",
     image: "/images/projects/project3.png",
-    tag: "POWER",
+    tag: "TRENCHLESS",
   },
 ];
 
