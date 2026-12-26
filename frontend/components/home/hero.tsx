@@ -118,7 +118,7 @@ export default function Hero() {
         </div>
 
         {/* 3. CENTRAL WALKING ENGINEER (Positioned in front of navbar with z-[75]) */}
-        <div className="absolute top-[7%] -bottom-[3px] sm:-bottom-[4px] md:-bottom-[5px] left-1/2 -translate-x-1/2 z-[75] pointer-events-none flex items-end justify-center">
+        <div className="absolute top-[2%] -bottom-[3px] sm:-bottom-[4px] md:-bottom-[5px] left-1/2 -translate-x-1/2 z-[75] pointer-events-none flex items-end justify-center">
           <div className="relative h-full aspect-[1024/1535]">
             {/* Ambient Ground Shadow across feet */}
             <div className="absolute -bottom-1 sm:-bottom-1.5 left-1/2 -translate-x-1/2 w-[82%] h-6 sm:h-8 bg-black/35 rounded-[100%] blur-md pointer-events-none" />
