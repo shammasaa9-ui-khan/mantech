@@ -1,36 +1,56 @@
-
 export const aboutPageData = {
   about: {
-    label: "ABOUT US",
-    title: "The Best HDD Professionals With 20 Years of Experience",
+    label: "COMPANY OVERVIEW",
+    title: "Who We Are",
     image: "/images/hero/hero1.png",
     imageAlt: "ManTech Horizontal Directional Drilling Equipment",
     paragraphs: [
-      "ManTech Trading and Contracting is a leading Horizontal Directional Drilling (HDD) company in Qatar, specializing in trenchless technology for efficient underground construction.",
+      "Mantech Engineering & Investment LLC is an Oman-based engineering and infrastructure company focused on specialized underground utility installation and trenchless construction solutions.",
+      "With 21 years of management experience in the GCC underground construction industry and a dedicated technical team, we support infrastructure projects through HDD and Pipe Jacking methodologies, modern equipment, and a commitment to safe, reliable project delivery.",
+      "Our expert team delivers cost-effective and efficient trenchless services that reduce road damage, pollution, and traffic congestion, offering a sustainable alternative to traditional open-cut construction methods across the Sultanate of Oman and the GCC.",
+    ],
+  },
 
-      "With over 20 years of combined professional experience in HDD services, we provide advanced drilling solutions using state-of-the-art equipment to minimize environmental disruption.",
-
-      "Our expert team delivers cost-effective and efficient HDD services that reduce road damage, pollution, and traffic congestion, offering a sustainable alternative to traditional open-cut construction methods.",
-
-      "As demand for trenchless services in Qatar grows, ManTech is committed to delivering high-quality and eco-friendly drilling solutions to meet the evolving needs of the industry.",
-
-      "ManTech has been actively involved in trenchless activities for the past three years. With specialist knowledge and a comprehensive fleet of equipment, we own one of the largest fleets of trenchless tools, machinery, and equipment in Qatar.",
-
-      "As a pioneer in trenchless technology in Qatar, ManTech aims to extend its expertise across the GCC region. Our Drilling Division brings together experienced professionals in construction, infrastructure projects, and trenchless utility installations."
-    ]
+  vision: {
+    label: "OUR VISION",
+    title: "Leading Underground Infrastructure in Oman",
+    description:
+      "To become a trusted and leading underground infrastructure solutions provider in Sultanate of Oman, recognized for technical excellence, innovation, reliability and customer satisfaction.",
   },
 
   mission: {
     label: "OUR MISSION",
     title: "Delivering Excellence Through Innovation",
     description:
-      "We are committed to delivering quality service at a competitive cost and on time execution period and delivery time with utmost honesty."
+      "To deliver high-quality, safe and sustainable underground construction solutions through advanced technology, experienced management, skilled personnel and a customer-focused approach.",
   },
 
-  vision: {
-    label: "OUR VISION",
-    title: "Leading the Future of Trenchless Technology",
-    description:
-      "We believe success in trenchless technology requires continuous efforts to introduce the latest state-of-the-art technology, equipment, machinery, and tools, alongside the periodic upgrading of our in-house team's knowledge and expertise."
-  }
+  managementExperience: {
+    label: "MANAGEMENT EXPERIENCE",
+    title: "21 Years of Industry Experience",
+    items: [
+      "Construction Standards & Project Requirements",
+      "Underground Utility Installation",
+      "HDD & Trenchless Methodologies",
+      "Project Planning & Execution",
+      "Equipment & Resource Management",
+      "Technical Coordination",
+      "HSE & Quality Requirements",
+    ],
+  },
+
+  strengths: {
+    label: "OUR STRENGTHS",
+    title: "Why Choose Mantech",
+    items: [
+      "21 years of management experience in the GCC underground construction industry.",
+      "Specialized focus on HDD and Pipe Jacking.",
+      "Strong technical, specialized machinery and supporting equipments.",
+      "Knowledge of regional construction practices.",
+      "Commitment to quality and safety.",
+      "Efficient project planning and execution.",
+      "Customer-focused engineering solutions.",
+      "Cost-effective trenchless construction methods.",
+    ],
+  },
 };
