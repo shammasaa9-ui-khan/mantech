@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -55,8 +56,16 @@ export default function Projects({
               key={project.id}
               className="group bg-white rounded-xl border border-[#083C2F]/10 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col"
             >
-              {/* Top Placeholder */}
-              <div className="relative w-full aspect-[16/9] overflow-hidden bg-gradient-to-b from-[#ECEEEF] to-[#B7BCC0]" />
+              {/* Top Image */}
+              <div className="relative w-full aspect-[16/9] overflow-hidden bg-gradient-to-b from-[#ECEEEF] to-[#B7BCC0]">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
 
               {/* Bottom White Content */}
               <div className="p-6 flex flex-col flex-1 justify-between">
