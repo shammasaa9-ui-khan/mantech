@@ -36,7 +36,7 @@ export const navData: NavData = {
   links: [
     { label: "HOME", href: "#home", isActive: true },
     { label: "ABOUT US", href: "/about" },
-    { label: "STATEMENTS", href: "#statements" },
+    { label: "STATEMENTS", href: "/statements" },
     { label: "ASSET", href: "/assets" },
     { label: "PROJECTS", href: "/projects" },
     { label: "CONTACT", href: "/contact" },
