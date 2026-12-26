@@ -47,8 +47,8 @@ export default function StatementsSection() {
                   onClick={() => toggle(sec.id)}
                   className={`w-full flex items-center justify-between px-6 py-4 text-left font-bold text-base sm:text-lg transition-colors cursor-pointer ${
                     isOpen
-                      ? "bg-[#0B7A69] text-white"
-                      : "bg-[#083C2F] text-[#FAF3DF] hover:bg-[#0B7A69]"
+                      ? "bg-[#083C2F] text-[#FAF3DF]"
+                      : "bg-[#083C2F] text-[#FAF3DF] hover:bg-[#052920]"
                   }`}
                 >
                   <span>{sec.title}</span>
