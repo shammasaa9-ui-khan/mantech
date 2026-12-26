@@ -290,7 +290,7 @@ export default function Nave() {
                 onClick={(e) => handleNavClick(e, navData.centerBrand.href, "#about")}
                 className="px-2 xl:px-4 pb-0.5 cursor-pointer transition-transform hover:scale-103 shrink-0 flex items-center animate-in fade-in duration-300"
               >
-                <span className="font-sans text-2xl sm:text-3xl lg:text-[30px] xl:text-[36px] 2xl:text-[40px] font-bold tracking-[0.02em] text-[#083C2F] uppercase leading-none hover:opacity-85 transition-opacity whitespace-nowrap">
+                <span className="font-sans text-2xl sm:text-3xl lg:text-[36px] xl:text-[44px] 2xl:text-[48px] font-bold tracking-[0.02em] text-[#083C2F] uppercase leading-none hover:opacity-85 transition-opacity whitespace-nowrap">
                   {navData.centerBrand.title}
                 </span>
               </Link>
