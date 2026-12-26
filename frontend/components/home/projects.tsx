@@ -82,7 +82,7 @@ export default function Projects({
                 </div>
 
                 <Link
-                  href="/contact"
+                  href={project.id === 1 ? "/hdd" : "/contact"}
                   className="mt-6 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#0B7A69] hover:text-[#083C2F] transition-colors self-start"
                 >
                   <span>{project.contractor}</span>
