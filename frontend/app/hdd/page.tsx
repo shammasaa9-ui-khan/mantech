@@ -146,9 +146,11 @@ export default function HddPage() {
 
             <div className="relative z-10 max-w-xl p-7 sm:p-10 lg:p-12 text-white">
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08]">
-                Horizontal
-                <br />
-                Directional
+                <span className="text-black">
+                  Horizontal
+                  <br />
+                  Directional
+                </span>
                 <br />
                 Drilling <span className="text-[#FAF3DF]">Solutions</span>
               </h1>
