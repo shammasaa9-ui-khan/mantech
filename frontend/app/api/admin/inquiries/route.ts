@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import Inquiry from "@/models/Inquiry";
+import { requireAdminSession } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
+  const authError = requireAdminSession(req);
+  if (authError) return authError;
+
   try {
     await connectToDatabase();
     const source = req.nextUrl.searchParams.get("source");

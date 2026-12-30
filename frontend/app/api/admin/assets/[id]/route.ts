@@ -3,11 +3,15 @@ import fs from "fs/promises";
 import path from "path";
 import connectToDatabase from "@/lib/mongodb";
 import Asset from "@/models/Asset";
+import { requireAdminSession } from "@/lib/auth";
 
 export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const authError = requireAdminSession(req);
+  if (authError) return authError;
+
   try {
     await connectToDatabase();
     const { id } = await context.params;
@@ -26,9 +30,12 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _req: NextRequest,
+  req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const authError = requireAdminSession(req);
+  if (authError) return authError;
+
   try {
     await connectToDatabase();
     const { id } = await context.params;

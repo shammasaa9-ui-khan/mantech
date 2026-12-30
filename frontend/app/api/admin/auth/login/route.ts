@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import AdminUser from "@/models/AdminUser";
-import { verifyPassword } from "@/lib/auth";
+import { verifyPassword, createAdminSessionToken } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
@@ -23,6 +23,8 @@ export async function POST(req: NextRequest) {
     user.lastLoginAt = new Date();
     await user.save();
 
+    const token = createAdminSessionToken(user.email, user.role);
+
     const res = NextResponse.json({
       success: true,
       message: "Signed in successfully.",
@@ -33,20 +35,12 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    res.cookies.set("mantech_admin_session", "mantech_authenticated_v1", {
+    res.cookies.set("mantech_admin_session", token, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 60 * 60 * 24 * 7, // 7 days
-    });
-
-    res.cookies.set("mantech_admin_email", user.email, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7,
     });
 
     return res;

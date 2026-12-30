@@ -10,10 +10,18 @@ const successResponse = (res, data, message = 'Success', statusCode = 200) => {
 };
 
 const errorResponse = (res, message = 'Internal Server Error', statusCode = 500, error = null) => {
+  if (error && statusCode >= 500) {
+    console.error('Server Error:', error);
+  }
+
+  const isProd = process.env.NODE_ENV === 'production';
+  const safeMessage =
+    isProd && statusCode >= 500 ? 'Internal Server Error' : message;
+
   return res.status(statusCode).json({
     success: false,
-    message,
-    error: process.env.NODE_ENV === 'development' && error ? error.message : undefined
+    message: safeMessage,
+    error: !isProd && error ? error.message : undefined
   });
 };
 

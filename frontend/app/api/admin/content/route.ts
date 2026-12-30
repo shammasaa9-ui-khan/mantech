@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import { ensureSeeded } from "@/lib/seedDatabase";
 import SiteContent from "@/models/SiteContent";
+import { requireAdminSession } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
   try {
@@ -29,6 +30,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
+  const authError = requireAdminSession(req);
+  if (authError) return authError;
+
   try {
     await connectToDatabase();
     const body = await req.json();

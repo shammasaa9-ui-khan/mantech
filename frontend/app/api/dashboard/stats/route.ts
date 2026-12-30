@@ -1,11 +1,15 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
+import { requireAdminSession } from "@/lib/auth";
 import Project from "@/models/Project";
 import Asset from "@/models/Asset";
 import Statement from "@/models/Statement";
 import Inquiry from "@/models/Inquiry";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const authError = requireAdminSession(req);
+  if (authError) return authError;
+
   try {
     await connectToDatabase();
     const [

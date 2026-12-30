@@ -5,12 +5,7 @@ export async function POST() {
   res.cookies.set("mantech_admin_session", "", {
     httpOnly: true,
     sameSite: "lax",
-    path: "/",
-    maxAge: 0,
-  });
-  res.cookies.set("mantech_admin_email", "", {
-    httpOnly: true,
-    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 0,
   });

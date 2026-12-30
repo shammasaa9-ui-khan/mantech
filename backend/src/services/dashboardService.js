@@ -1,49 +1,64 @@
-const { supabase, isConfigured } = require('../config/db');
-const { TABLES } = require('../models');
+const { connectToDatabase, isConfigured } = require('../config/db');
+const {
+  Project,
+  Asset,
+  Statement,
+  Inquiry,
+  Faq,
+  Testimonial,
+} = require('../models');
 
 /**
- * Service to fetch dashboard data from Supabase or return clean zero/empty state
+ * Service to fetch dashboard data from MongoDB via Mongoose
  */
 class DashboardService {
   /**
-   * Helper to safely get count of a table
+   * Clamp and validate pagination limit to prevent excessive DB fetches
    */
-  async getTableCount(tableName, filterFn = null) {
-    if (!isConfigured()) return 0;
-    try {
-      let query = supabase.from(tableName).select('*', { count: 'exact', head: true });
-      if (filterFn) {
-        query = filterFn(query);
-      }
-      const { count, error } = await query;
-      if (error) {
-        // Table might not exist yet
-        return 0;
-      }
-      return count || 0;
-    } catch {
-      return 0;
-    }
+  sanitizeLimit(limit, defaultLimit = 5, maxLimit = 50) {
+    const parsed = Number.parseInt(limit, 10);
+    if (!Number.isFinite(parsed) || parsed <= 0) return defaultLimit;
+    return Math.min(parsed, maxLimit);
   }
 
   /**
-   * Get 6 summary statistics
+   * Get summary statistics from MongoDB collections
    */
   async getStats() {
+    if (!isConfigured()) {
+      return {
+        totalAssets: 0,
+        totalProjects: 0,
+        majorProjects: 0,
+        totalStatements: 0,
+        contactMessages: 0,
+        unreadMessages: 0,
+        totalFaqs: 0,
+        totalTestimonials: 0,
+        websiteSections: 8,
+      };
+    }
+
+    await connectToDatabase();
+
     const [
       totalAssets,
       totalProjects,
       majorProjects,
       totalStatements,
       contactMessages,
-      websiteSections
+      unreadMessages,
+      totalFaqs,
+      totalTestimonials,
     ] = await Promise.all([
-      this.getTableCount(TABLES.ASSETS),
-      this.getTableCount(TABLES.PROJECTS),
-      this.getTableCount(TABLES.PROJECTS, (q) => q.eq('is_major', true)),
-      this.getTableCount(TABLES.STATEMENTS),
-      this.getTableCount(TABLES.CONTACT_MESSAGES),
-      this.getTableCount(TABLES.CONTENT_SECTIONS)
+      Asset.countDocuments(),
+      Project.countDocuments(),
+      Project.countDocuments({ isMajor: true }),
+      Statement.countDocuments(),
+      Inquiry.countDocuments(),
+      Inquiry.countDocuments({ isRead: false }),
+      Faq.countDocuments(),
+      Testimonial.countDocuments(),
     ]);
 
     return {
@@ -52,113 +67,112 @@ class DashboardService {
       majorProjects,
       totalStatements,
       contactMessages,
-      websiteSections
+      unreadMessages,
+      totalFaqs,
+      totalTestimonials,
+      websiteSections: 8,
     };
   }
 
   /**
-   * Get recent projects (empty array if no data)
+   * Get recent projects from MongoDB
    */
   async getRecentProjects(limit = 5) {
     if (!isConfigured()) return [];
-    try {
-      const { data, error } = await supabase
-        .from(TABLES.PROJECTS)
-        .select('id, title, category, status, is_major, created_at, updated_at')
-        .order('created_at', { ascending: false })
-        .limit(limit);
+    const safeLimit = this.sanitizeLimit(limit);
+    await connectToDatabase();
 
-      if (error || !data) return [];
-      return data;
-    } catch {
-      return [];
-    }
+    const docs = await Project.find()
+      .sort({ createdAt: -1 })
+      .limit(safeLimit)
+      .lean();
+
+    return docs.map((p) => ({
+      id: String(p._id),
+      title: p.title,
+      category: p.category || 'HDD',
+      status: p.status || 'Completed',
+      is_major: Boolean(p.isMajor),
+      created_at: p.createdAt ? new Date(p.createdAt).toISOString() : undefined,
+    }));
   }
 
   /**
-   * Get recent assets (empty array if no data)
+   * Get recent assets from MongoDB
    */
   async getRecentAssets(limit = 5) {
     if (!isConfigured()) return [];
-    try {
-      const { data, error } = await supabase
-        .from(TABLES.ASSETS)
-        .select('id, title, type, category, file_url, created_at')
-        .order('created_at', { ascending: false })
-        .limit(limit);
+    const safeLimit = this.sanitizeLimit(limit);
+    await connectToDatabase();
 
-      if (error || !data) return [];
-      return data;
-    } catch {
-      return [];
-    }
+    const docs = await Asset.find()
+      .sort({ createdAt: -1 })
+      .limit(safeLimit)
+      .lean();
+
+    return docs.map((a) => ({
+      id: String(a._id),
+      title: a.title,
+      type: 'Image',
+      category: a.category,
+      file_url: a.image,
+      created_at: a.createdAt ? new Date(a.createdAt).toISOString() : undefined,
+    }));
   }
 
   /**
-   * Get recent contact messages (empty array if no data)
+   * Get recent inquiries / contact messages from MongoDB
    */
   async getRecentMessages(limit = 5) {
     if (!isConfigured()) return [];
-    try {
-      const { data, error } = await supabase
-        .from(TABLES.CONTACT_MESSAGES)
-        .select('id, name, email, subject, message, is_read, created_at')
-        .order('created_at', { ascending: false })
-        .limit(limit);
+    const safeLimit = this.sanitizeLimit(limit);
+    await connectToDatabase();
 
-      if (error || !data) return [];
-      return data;
-    } catch {
-      return [];
-    }
+    const docs = await Inquiry.find()
+      .sort({ createdAt: -1 })
+      .limit(safeLimit)
+      .lean();
+
+    return docs.map((m) => ({
+      id: String(m._id),
+      name: m.name,
+      email: m.email || m.phone || 'No contact info',
+      subject: m.service
+        ? `[${String(m.source).toUpperCase()}] ${m.service}`
+        : `[${String(m.source).toUpperCase()}] Inquiry`,
+      message: m.message,
+      is_read: Boolean(m.isRead),
+      created_at: m.createdAt ? new Date(m.createdAt).toISOString() : undefined,
+    }));
   }
 
   /**
    * Get website content sections status
    */
   async getWebsiteSections() {
-    if (!isConfigured()) {
-      return [
-        { key: 'hero', name: 'Hero Section', status: 'Ready for config' },
-        { key: 'about', name: 'About Us Section', status: 'Ready for config' },
-        { key: 'statements', name: 'Statements & Vision', status: 'Ready for config' },
-        { key: 'projects', name: 'Projects Showcase', status: 'Ready for config' },
-        { key: 'assets', name: 'Assets & Resources', status: 'Ready for config' },
-        { key: 'contact', name: 'Contact Form', status: 'Ready for config' }
-      ];
-    }
-    try {
-      const { data, error } = await supabase
-        .from(TABLES.CONTENT_SECTIONS)
-        .select('id, key, name, status, updated_at');
-
-      if (error || !data || data.length === 0) {
-        return [
-          { key: 'hero', name: 'Hero Section', status: 'Ready for config' },
-          { key: 'about', name: 'About Us Section', status: 'Ready for config' },
-          { key: 'statements', name: 'Statements & Vision', status: 'Ready for config' },
-          { key: 'projects', name: 'Projects Showcase', status: 'Ready for config' },
-          { key: 'assets', name: 'Assets & Resources', status: 'Ready for config' },
-          { key: 'contact', name: 'Contact Form', status: 'Ready for config' }
-        ];
-      }
-      return data;
-    } catch {
-      return [];
-    }
+    const stats = await this.getStats();
+    return [
+      { key: 'services', name: 'What We Do (Services)', status: 'Live & Editable' },
+      { key: 'about', name: 'About Us & Mission', status: 'Live & Editable' },
+      { key: 'statements', name: 'Statements & SOPs', status: `${stats.totalStatements} Active` },
+      { key: 'projects', name: 'Projects Showcase', status: `${stats.totalProjects} Projects` },
+      { key: 'assets', name: 'Assets & Fleet', status: `${stats.totalAssets} Assets` },
+      { key: 'faqs', name: 'FAQs & Testimonials', status: `${stats.totalFaqs} FAQs • ${stats.totalTestimonials} Reviews` },
+    ];
   }
 
   /**
    * Complete overview combining all sections
    */
   async getOverview() {
-    const [stats, recentProjects, recentAssets, recentMessages, websiteSections] = await Promise.all([
-      this.getStats(),
-      this.getRecentProjects(5),
-      this.getRecentAssets(5),
-      this.getRecentMessages(5),
-      this.getWebsiteSections()
-    ]);
+    const [stats, recentProjects, recentAssets, recentMessages, websiteSections] =
+      await Promise.all([
+        this.getStats(),
+        this.getRecentProjects(5),
+        this.getRecentAssets(5),
+        this.getRecentMessages(5),
+        this.getWebsiteSections(),
+      ]);
 
     return {
       stats,
@@ -166,7 +180,7 @@ class DashboardService {
       recentAssets,
       recentMessages,
       websiteSections,
-      isDatabaseConnected: isConfigured()
+      isDatabaseConnected: isConfigured(),
     };
   }
 }

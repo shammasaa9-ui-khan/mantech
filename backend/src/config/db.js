@@ -1,23 +1,28 @@
-const { createClient } = require('@supabase/supabase-js');
+const mongoose = require('mongoose');
 require('dotenv').config();
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+const cached = globalThis;
 
-let supabase = null;
+async function connectToDatabase() {
+  const MONGODB_URI = process.env.MONGODB_URI;
 
-if (supabaseUrl && supabaseKey) {
-  try {
-    supabase = createClient(supabaseUrl, supabaseKey);
-    console.log('✅ Supabase client initialized');
-  } catch (err) {
-    console.warn('⚠️ Supabase initialization failed:', err.message);
+  if (!MONGODB_URI) {
+    throw new Error('MONGODB_URI environment variable is not configured.');
   }
-} else {
-  console.log('ℹ️ Supabase credentials not set in backend/.env. Dashboard will serve clean empty states (0 counts).');
+
+  if (cached.__mantechMongoose && mongoose.connection.readyState === 1) {
+    return cached.__mantechMongoose;
+  }
+
+  const connection = await mongoose.connect(MONGODB_URI, {
+    dbName: 'mantuch',
+  });
+
+  cached.__mantechMongoose = connection;
+  return connection;
 }
 
 module.exports = {
-  supabase,
-  isConfigured: () => Boolean(supabase)
+  connectToDatabase,
+  isConfigured: () => Boolean(process.env.MONGODB_URI),
 };

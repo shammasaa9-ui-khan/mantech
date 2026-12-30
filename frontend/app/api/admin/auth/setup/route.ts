@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import AdminUser from "@/models/AdminUser";
-import { hashPassword } from "@/lib/auth";
+import { hashPassword, createAdminSessionToken } from "@/lib/auth";
 
 export async function GET() {
   try {
@@ -59,6 +59,8 @@ export async function POST(req: NextRequest) {
       lastLoginAt: new Date(),
     });
 
+    const token = createAdminSessionToken(user.email, user.role);
+
     const res = NextResponse.json({
       success: true,
       message: "Super Admin account created successfully.",
@@ -69,15 +71,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    res.cookies.set("mantech_admin_session", "mantech_authenticated_v1", {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7,
-    });
-
-    res.cookies.set("mantech_admin_email", user.email, {
+    res.cookies.set("mantech_admin_session", token, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
