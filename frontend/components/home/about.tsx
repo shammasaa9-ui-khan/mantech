@@ -12,17 +12,17 @@ interface AboutProps {
 
 const heroSlides = [
   {
-    src: "/images/hero/hero1.png",
+    src: "/images/hero/hero1.webp",
     alt: "HDD Pipeline Construction 1",
     tag: "Trenchless Drilling",
   },
   {
-    src: "/images/hero/hero2.png",
+    src: "/images/hero/hero2.webp",
     alt: "HDD Pipeline Construction 2",
     tag: "Underground Infrastructure",
   },
   {
-    src: "/images/hero/hero3.png",
+    src: "/images/hero/hero3.webp",
     alt: "HDD Pipeline Construction 3",
     tag: "Heavy Equipment & Precision",
   },

@@ -43,8 +43,8 @@ export default function DashboardCard({
       bar: "bg-rose-500",
     },
     purple: {
-      iconBg: "bg-purple-50 text-purple-600 border-purple-100",
-      bar: "bg-purple-500",
+      iconBg: "bg-[#00B2A9]/15 text-[#00B2A9] border-[#00B2A9]/30",
+      bar: "bg-[#00B2A9]",
     },
   }[colorScheme];
 

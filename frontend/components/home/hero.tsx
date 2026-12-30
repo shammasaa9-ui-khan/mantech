@@ -23,7 +23,7 @@ export default function Hero() {
         <div className="relative w-full max-w-[540px] mx-auto aspect-[941/1672] min-h-[580px]">
           {/* Background Graphic with Walking Engineer, Glowing MANTECH & Waves */}
           <Image
-            src="/images/hero/man.png"
+            src="/images/hero/man.webp"
             alt="Innovative Trenchless Solutions for Modern Infrastructure - Mantech Oman"
             fill
             priority
@@ -130,7 +130,7 @@ export default function Hero() {
             <div className="absolute bottom-1 sm:bottom-1.5 right-[16%] sm:right-[18%] w-[32%] h-3.5 sm:h-4.5 bg-black/45 rounded-[100%] blur-[5px] sm:blur-[6px] pointer-events-none" />
 
             <Image
-              src="/images/hero/final.png"
+              src="/images/hero/final.webp"
               alt="Mantech Infrastructure Engineer"
               fill
               priority

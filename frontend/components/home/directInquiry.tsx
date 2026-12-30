@@ -14,17 +14,31 @@ export default function DirectInquiry() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone || !formData.message) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "direct_inquiry",
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+      if (res.ok) {
+        setIsSubmitted(true);
+        setFormData({ name: "", phone: "", email: "", message: "" });
+        setTimeout(() => setIsSubmitted(false), 5000);
+      }
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
-      setFormData({ name: "", phone: "", email: "", message: "" });
-      setTimeout(() => setIsSubmitted(false), 5000);
-    }, 800);
+    }
   };
 
   return (

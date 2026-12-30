@@ -24,7 +24,7 @@ export interface NavData {
 
 export const navData: NavData = {
   logo: {
-    src: "/images/logo/logo-clean.png",
+    src: "/images/logo/logo-clean.webp",
     alt: "MANTECH Trenchless Solutions",
     text: "MANTECH",
   },

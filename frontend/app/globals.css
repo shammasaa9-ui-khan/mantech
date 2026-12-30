@@ -113,3 +113,28 @@ body {
 .section-arrive {
   animation: sectionArrive 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* Clean White Content Area + Solid Green Accent Overrides for Admin Sub-pages */
+.admin-dark-shell .bg-teal-600 {
+  background-color: #083C2F !important;
+  border: 1px solid #083C2F !important;
+  color: #ffffff !important;
+}
+.admin-dark-shell .bg-teal-600:hover {
+  background-color: #0E7C6B !important;
+}
+.admin-dark-shell .bg-teal-50,
+.admin-dark-shell .bg-teal-50 .text-teal-700,
+.admin-dark-shell .bg-emerald-50,
+.admin-dark-shell .bg-emerald-50 .text-emerald-700 {
+  color: #09090b !important;
+}
+.admin-dark-shell,
+.admin-dark-shell * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.admin-dark-shell::-webkit-scrollbar,
+.admin-dark-shell *::-webkit-scrollbar {
+  display: none;
+}

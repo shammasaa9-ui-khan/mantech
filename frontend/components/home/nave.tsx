@@ -251,7 +251,7 @@ export default function Nave() {
             <div className="relative flex items-center h-9 sm:h-11 md:h-12 w-auto transition-all duration-300">
               {/* Mobile (< lg): Light Logo */}
               <Image
-                src="/images/logo/logo-light.png"
+                src="/images/logo/logo-light.webp"
                 alt={navData.logo.alt}
                 width={220}
                 height={75}
@@ -261,7 +261,7 @@ export default function Nave() {
               />
               {/* Desktop (>= lg): Dynamic based on showPill */}
               <Image
-                src={showPill ? "/images/logo/logo-light.png" : navData.logo.src}
+                src={showPill ? "/images/logo/logo-light.webp" : navData.logo.src}
                 alt={navData.logo.alt}
                 width={220}
                 height={75}

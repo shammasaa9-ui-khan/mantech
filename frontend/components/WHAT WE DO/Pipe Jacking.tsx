@@ -117,7 +117,7 @@ export default function PipeJackingPage() {
           {/* Hero Banner */}
           <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[#083C2F]/15 min-h-[380px] sm:min-h-[440px] flex items-center">
             <Image
-              src="/images/services/pipe-jacking-hero.jpg"
+              src="/images/services/pipe-jacking-hero.webp"
               alt="Pipe Jacking Solutions"
               fill
               priority

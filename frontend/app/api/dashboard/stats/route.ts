@@ -1,30 +1,45 @@
 import { NextResponse } from "next/server";
-
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000";
+import connectToDatabase from "@/lib/mongodb";
+import Project from "@/models/Project";
+import Asset from "@/models/Asset";
+import Statement from "@/models/Statement";
+import Inquiry from "@/models/Inquiry";
 
 export async function GET() {
   try {
-    const backendRes = await fetch(`${BACKEND_URL}/api/dashboard/stats`, {
-      cache: "no-store",
-    });
-    if (backendRes.ok) {
-      const data = await backendRes.json();
-      return NextResponse.json(data);
-    }
-  } catch {
-    // Graceful fallback
-  }
+    await connectToDatabase();
+    const [
+      totalAssets,
+      totalProjects,
+      majorProjects,
+      totalStatements,
+      contactMessages,
+      unreadMessages,
+    ] = await Promise.all([
+      Asset.countDocuments(),
+      Project.countDocuments(),
+      Project.countDocuments({ isMajor: true }),
+      Statement.countDocuments(),
+      Inquiry.countDocuments(),
+      Inquiry.countDocuments({ isRead: false }),
+    ]);
 
-  return NextResponse.json({
-    success: true,
-    message: "Dashboard stats baseline",
-    data: {
-      totalAssets: 0,
-      totalProjects: 0,
-      majorProjects: 0,
-      totalStatements: 0,
-      contactMessages: 0,
-      websiteSections: 6,
-    },
-  });
+    return NextResponse.json({
+      success: true,
+      data: {
+        totalAssets,
+        totalProjects,
+        majorProjects,
+        totalStatements,
+        contactMessages,
+        unreadMessages,
+        websiteSections: 8,
+      },
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { success: false, message: error instanceof Error ? error.message : "Error" },
+      { status: 500 }
+    );
+  }
 }

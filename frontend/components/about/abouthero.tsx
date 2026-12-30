@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 const ABOUT_HERO_IMAGES = [
-  { src: "/images/hero/hero1.png", alt: "MANTECH Trenchless Solutions" },
-  { src: "/images/hero/hero2.png", alt: "MANTECH Precision Engineering" },
-  { src: "/images/hero/hero3.png", alt: "MANTECH Infrastructure Fleet" },
+  { src: "/images/hero/hero1.webp", alt: "MANTECH Trenchless Solutions" },
+  { src: "/images/hero/hero2.webp", alt: "MANTECH Precision Engineering" },
+  { src: "/images/hero/hero3.webp", alt: "MANTECH Infrastructure Fleet" },
 ];
 
 export default function AboutHero() {

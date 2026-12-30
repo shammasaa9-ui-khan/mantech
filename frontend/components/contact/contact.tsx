@@ -21,19 +21,37 @@ export default function Contact() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.firstName || !formData.email) return;
-    setIsSubmitted(true);
-    setFormData({
-      firstName: "",
-      lastName: "",
-      service: "",
-      email: "",
-      newsletter: false,
-      description: "",
-    });
-    setTimeout(() => setIsSubmitted(false), 5000);
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "contact",
+          name: `${formData.firstName} ${formData.lastName}`.trim(),
+          email: formData.email,
+          service: formData.service,
+          newsletter: formData.newsletter,
+          message: formData.description || "Contact form inquiry",
+        }),
+      });
+      if (res.ok) {
+        setIsSubmitted(true);
+        setFormData({
+          firstName: "",
+          lastName: "",
+          service: "",
+          email: "",
+          newsletter: false,
+          description: "",
+        });
+        setTimeout(() => setIsSubmitted(false), 5000);
+      }
+    } catch {
+      // Ignore network error
+    }
   };
 
   const { branchCard } = contactData;

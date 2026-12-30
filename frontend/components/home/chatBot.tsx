@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { X, RotateCcw, Send, Phone, MessageSquare } from "lucide-react";
 
 interface Message {
@@ -76,6 +77,7 @@ function getBotResponse(query: string): string {
 }
 
 export default function ChatBot() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [inputText, setInputText] = useState("");
@@ -125,6 +127,8 @@ export default function ChatBot() {
     setMessages(INITIAL_MESSAGES);
     setIsTyping(false);
   };
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <>

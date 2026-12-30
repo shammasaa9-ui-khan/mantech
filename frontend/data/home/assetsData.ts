@@ -28,7 +28,7 @@ export const assetsData: AssetItem[] = [
     category: "HEAVY DRILLING MACHINERY",
     description:
       "High-thrust horizontal directional drilling rigs equipped for complex geological formations and long-distance crossings.",
-    image: "/images/assets/m1.png",
+    image: "/images/assets/m1.webp",
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ export const assetsData: AssetItem[] = [
     category: "FLUID MANAGEMENT & RECYCLING",
     description:
       "Eco-friendly closed-loop bentonite mud mixing and recycling plants for clean and efficient operations.",
-    image: "/images/assets/m2.png",
+    image: "/images/assets/m2.webp",
   },
   {
     id: 3,
@@ -46,7 +46,7 @@ export const assetsData: AssetItem[] = [
     category: "PIPELINE INSTALLATION UNITS",
     description:
       "High-capacity hydraulic pulling spread, barrel reamers, and heavy-duty swivels for large diameter pipes.",
-    image: "/images/assets/m3.png",
+    image: "/images/assets/m3.webp",
   },
   {
     id: 4,
@@ -55,7 +55,7 @@ export const assetsData: AssetItem[] = [
     category: "SITE PREPARATION & EARTHWORKS",
     description:
       "Heavy tracked excavators, support vehicles, and trenchers tailored for urban and desert terrain.",
-    image: "/images/assets/m4.png",
+    image: "/images/assets/m4.webp",
   },
   {
     id: 5,
@@ -64,7 +64,7 @@ export const assetsData: AssetItem[] = [
     category: "NAVIGATION & PRECISION TOOLS",
     description:
       "Advanced digitrak steering tool locators and electromagnetic guidance systems for sub-millimeter precision.",
-    image: "/images/assets/m5.png",
+    image: "/images/assets/m5.webp",
   },
   {
     id: 6,
@@ -73,7 +73,7 @@ export const assetsData: AssetItem[] = [
     category: "SLURRY & PRESSURE SYSTEMS",
     description:
       "High-pressure triplex mud pumps delivering continuous flow for deep bore lubrication and spoils removal.",
-    image: "/images/assets/m6.png",
+    image: "/images/assets/m6.webp",
   },
   {
     id: 7,
@@ -82,7 +82,7 @@ export const assetsData: AssetItem[] = [
     category: "DOWNHOLE DRILLING TOOLS",
     description:
       "Fluted, fly-cutter, and hole opener reamers designed for rocky, clay, and mixed ground strata.",
-    image: "/images/assets/m7.png",
+    image: "/images/assets/m7.webp",
   },
   {
     id: 8,
@@ -91,7 +91,7 @@ export const assetsData: AssetItem[] = [
     category: "SPECIALIZED PIPELINE RIGS",
     description:
       "Pipe rollers, side-booms, and fusion welding machines for continuous seamless pipeline pullback.",
-    image: "/images/assets/m8.png",
+    image: "/images/assets/m8.webp",
   },
   {
     id: 9,
@@ -100,7 +100,7 @@ export const assetsData: AssetItem[] = [
     category: "SITE SUPPORT & LOGISTICS",
     description:
       "Lowbed trailers, mobile generator power spreads, and rapid deployment field maintenance workshops.",
-    image: "/images/assets/m9.png",
+    image: "/images/assets/m9.webp",
   },
 ];
 

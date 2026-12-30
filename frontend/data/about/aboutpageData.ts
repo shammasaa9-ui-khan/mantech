@@ -2,7 +2,7 @@ export const aboutPageData = {
   about: {
     label: "COMPANY OVERVIEW",
     title: "Who We Are",
-    image: "/images/hero/hero1.png",
+    image: "/images/hero/hero1.webp",
     imageAlt: "ManTech Horizontal Directional Drilling Equipment",
     paragraphs: [
       "Mantech Engineering & Investment LLC is an Oman-based engineering and infrastructure company focused on specialized underground utility installation and trenchless construction solutions.",

@@ -32,7 +32,7 @@ export default function QuickActions() {
       subtitle: "Update vision, mission & goals",
       href: "/admin/statements",
       icon: FileEdit,
-      iconColor: "text-purple-600 bg-purple-50 border-purple-100",
+      iconColor: "text-[#00B2A9] bg-[#00B2A9]/15 border-[#00B2A9]/30",
     },
     {
       title: "Major Projects",

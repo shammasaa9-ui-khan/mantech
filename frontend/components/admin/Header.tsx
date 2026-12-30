@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, ArrowLeft, Calendar, Building2, ChevronDown } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, Bell, User } from "lucide-react";
 
 interface HeaderProps {
   onToggleSidebar: () => void;
@@ -15,74 +16,102 @@ export default function Header({
   title,
   subtitle,
 }: HeaderProps) {
-  const [currentDate, setCurrentDate] = useState<string>("");
+  const pathname = usePathname();
+  const [adminUser, setAdminUser] = useState<{
+    name: string;
+    email: string;
+  } | null>(null);
+  const [unreadCount, setUnreadCount] = useState<number>(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setCurrentDate(
-        new Date().toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        })
-      );
-    }, 0);
-    return () => clearTimeout(timer);
+    let active = true;
+    fetch("/api/admin/auth/me")
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json.success && json.user) {
+          setAdminUser(json.user);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    const loadUnread = () => {
+      fetch("/api/dashboard/stats")
+        .then((res) => res.json())
+        .then((json) => {
+          if (active && json.success && json.data) {
+            setUnreadCount(Number(json.data.unreadMessages || 0));
+          }
+        })
+        .catch(() => {});
+    };
+    loadUnread();
+    const interval = setInterval(loadUnread, 30000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [pathname]);
   return (
-    <header className="sticky top-0 z-30 flex h-20 w-full items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-20 w-full items-center justify-between border-b border-white/10 bg-[#09090b] px-4 sm:px-6 lg:px-7">
       {/* Left: Mobile Toggle & Welcome Message */}
       <div className="flex items-center gap-3 sm:gap-4">
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
+          className="rounded-xl border border-white/15 bg-[#083C2F] p-2 text-zinc-200 hover:text-white lg:hidden"
           aria-label="Open sidebar"
         >
-          <Menu className="h-6 w-6" />
+          <Menu className="h-5 w-5" />
         </button>
 
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-            {title || "Welcome back, Admin"}
-          </h1>
-          <p className="hidden text-xs text-slate-500 sm:block">
-            {subtitle || (
+          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            {title || (
               <>
-                Here&apos;s what&apos;s happening across MANTECH website &amp; operations.
+                Welcome, <span className="text-[#00B2A9]">Admin</span>
               </>
             )}
+          </h1>
+          <p className="hidden text-xs text-zinc-400 sm:block">
+            {subtitle || "Here's your MANTECH website & operations overview"}
           </p>
         </div>
       </div>
 
-      {/* Right: Selectors & Back to Website */}
+      {/* Right: Circular Icon Buttons & Profile */}
       <div className="flex items-center gap-2.5 sm:gap-3">
-        {/* Project Context Pill (SiteSetu style) */}
-        <div className="hidden md:flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs text-slate-700 shadow-2xs">
-          <Building2 className="h-4 w-4 text-teal-600" />
-          <div className="text-left">
-            <span className="block font-bold text-slate-900 leading-tight">MANTECH Official</span>
-            <span className="block text-[10px] text-slate-500 leading-tight">Public Portal</span>
-          </div>
-          <ChevronDown className="h-3.5 w-3.5 text-slate-400 ml-1" />
-        </div>
-
-        {/* Date Pill (SiteSetu style) */}
-        <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs min-w-[110px] justify-center">
-          <Calendar className="h-3.5 w-3.5 text-slate-500" />
-          <span>{currentDate || "Today"}</span>
-        </div>
-
-        {/* Back to Website Button */}
         <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-teal-600/30 bg-teal-50 px-3.5 py-2 text-xs font-bold text-teal-700 shadow-2xs transition-all hover:bg-teal-600 hover:text-white"
+          href="/admin/messages"
+          title="Inquiries & Notifications"
+          className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#111113] text-zinc-200 transition-colors hover:border-[#00B2A9] hover:text-white"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Website</span>
+          <Bell className="h-4 w-4" />
+          {unreadCount > 0 && (
+            <span className="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#00B2A9] px-1 text-[10px] font-extrabold text-[#09090b] ring-2 ring-[#09090b]">
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
         </Link>
+
+        <div className="hidden sm:flex items-center gap-2.5 rounded-full border border-white/15 bg-[#111113] py-1.5 pl-1.5 pr-4">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#083C2F] text-white font-bold">
+            <User className="h-4 w-4" />
+          </div>
+          <div className="text-left">
+            <p className="text-xs font-semibold text-white leading-tight">
+              {adminUser?.name || "Super Admin"}
+            </p>
+            <p className="text-[10px] text-zinc-400 leading-tight">
+              {adminUser?.email || "Loading..."}
+            </p>
+          </div>
+        </div>
       </div>
     </header>
   );

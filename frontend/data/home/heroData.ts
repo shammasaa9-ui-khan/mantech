@@ -32,8 +32,8 @@ export const heroSlides: HeroSlide[] = [
       label: "VIEW PROJECTS",
       href: "#projects",
     },
-    desktopImage: "/images/hero/hero1.png",
-    mobileImage: "/images/hero/mb1.png",
+    desktopImage: "/images/hero/hero1.webp",
+    mobileImage: "/images/hero/mb1.webp",
   },
   {
     id: 2,
@@ -50,8 +50,8 @@ export const heroSlides: HeroSlide[] = [
       label: "VIEW PROJECTS",
       href: "#projects",
     },
-    desktopImage: "/images/hero/hero2.png",
-    mobileImage: "/images/hero/mb2.png",
+    desktopImage: "/images/hero/hero2.webp",
+    mobileImage: "/images/hero/mb2.webp",
   },
   {
     id: 3,
@@ -68,8 +68,8 @@ export const heroSlides: HeroSlide[] = [
       label: "VIEW PROJECTS",
       href: "#projects",
     },
-    desktopImage: "/images/hero/hero3.png",
-    mobileImage: "/images/hero/mb3.png",
+    desktopImage: "/images/hero/hero3.webp",
+    mobileImage: "/images/hero/mb3.webp",
   },
   {
     id: 4,
@@ -86,8 +86,8 @@ export const heroSlides: HeroSlide[] = [
       label: "VIEW PROJECTS",
       href: "#projects",
     },
-    desktopImage: "/images/hero/hero4.png",
-    mobileImage: "/images/hero/mb4.png",
+    desktopImage: "/images/hero/hero4.webp",
+    mobileImage: "/images/hero/mb4.webp",
   },
   {
     id: 5,
@@ -104,8 +104,8 @@ export const heroSlides: HeroSlide[] = [
       label: "VIEW PROJECTS",
       href: "#projects",
     },
-    desktopImage: "/images/hero/hero5.png",
-    mobileImage: "/images/hero/mb5.png",
+    desktopImage: "/images/hero/hero5.webp",
+    mobileImage: "/images/hero/mb5.webp",
   },
 ];
 

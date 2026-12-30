@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   projectsPageHeader,
   hddProjectsData,
@@ -85,6 +85,30 @@ function ProjectTable({
 }
 
 export default function ProjectsPageSection() {
+  const [hddRecords, setHddRecords] = useState<ProjectRecord[]>(hddProjectsData);
+  const [pipeRecords, setPipeRecords] = useState<ProjectRecord[]>(
+    pipeJackingProjectsData
+  );
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/projects")
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json.success && Array.isArray(json.data) && json.data.length > 0) {
+          const all = json.data as Array<ProjectRecord & { category?: string }>;
+          const hdd = all.filter((p) => (p.category || "HDD").toUpperCase() !== "PIPE JACKING");
+          const pipe = all.filter((p) => (p.category || "").toUpperCase() === "PIPE JACKING");
+          if (hdd.length > 0) setHddRecords(hdd);
+          if (pipe.length > 0) setPipeRecords(pipe);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="w-full bg-[#FAF3DF] text-[#083C2F] pt-28 sm:pt-32 pb-16 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -104,16 +128,16 @@ export default function ProjectsPageSection() {
           </p>
         </div>
 
-        {/* Section 1 – Ongoing & Completed HDD Projects (23 records) */}
+        {/* Section 1 – Ongoing & Completed HDD Projects */}
         <ProjectTable
           title="Ongoing & Completed HDD Projects"
-          records={hddProjectsData}
+          records={hddRecords}
         />
 
-        {/* Section 2 – Pipe Jacking Projects (2 records) */}
+        {/* Section 2 – Pipe Jacking Projects */}
         <ProjectTable
           title="Pipe Jacking Projects"
-          records={pipeJackingProjectsData}
+          records={pipeRecords}
         />
       </div>
     </section>

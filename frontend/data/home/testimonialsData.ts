@@ -30,7 +30,7 @@ export const testimonialsData: TestimonialItem[] = [
       "Executing deep directional crossings under high-density infrastructure required pinpoint accuracy. Mantech delivered ahead of deadline with world-class professionalism.",
     author: "Marcus Vance",
     role: "Chief Operations Officer",
-    image: "/images/testimonials/client-executive-2.jpg",
+    image: "/images/testimonials/client-executive-2.webp",
   },
   {
     id: 2,
@@ -41,7 +41,7 @@ export const testimonialsData: TestimonialItem[] = [
       "From start to finish, the team delivered exceptional service. The technical precision and execution brought our vision to life and surpassed anything we imagined.",
     author: "Alexander Wright",
     role: "Chief Executive Officer",
-    image: "/images/testimonials/client-executive-1.jpg",
+    image: "/images/testimonials/client-executive-1.webp",
   },
   {
     id: 3,
@@ -52,7 +52,7 @@ export const testimonialsData: TestimonialItem[] = [
       "They understood our engineering needs perfectly and executed everything seamlessly with zero downtime. We couldn't be happier with the results and safety standards.",
     author: "Julian Hayes",
     role: "Infrastructure Director",
-    image: "/images/testimonials/client-executive-2.jpg",
+    image: "/images/testimonials/client-executive-2.webp",
   },
   {
     id: 4,
@@ -63,6 +63,6 @@ export const testimonialsData: TestimonialItem[] = [
       "Their specialized machinery and rapid mobilization made a complex multi-kilometer pipeline project run like clockwork. A trusted, top-tier partner.",
     author: "Elena Rostova",
     role: "Project Director",
-    image: "/images/testimonials/client-executive-1.jpg",
+    image: "/images/testimonials/client-executive-1.webp",
   },
 ];

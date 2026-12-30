@@ -32,7 +32,7 @@ export default function Footer() {
             <Link href="/" className="inline-block mb-3.5 group">
               <div className="relative w-44 h-12">
                 <Image
-                  src="/images/logo/logo-light.png"
+                  src="/images/logo/logo-light.webp"
                   alt="Mantech Trenchless Solutions"
                   fill
                   sizes="220px"
@@ -278,7 +278,7 @@ export default function Footer() {
             <Link href="/" className="inline-block mb-3.5 group">
               <div className="relative w-44 sm:w-48 h-12 sm:h-14">
                 <Image
-                  src="/images/logo/logo-light.png"
+                  src="/images/logo/logo-light.webp"
                   alt="Mantech Trenchless Solutions"
                   fill
                   sizes="220px"
@@ -559,7 +559,15 @@ export default function Footer() {
 
           <div className="flex items-center gap-3 sm:gap-5">
             <p className="font-medium text-[11px] sm:text-xs">
-              Developed By <span className="font-extrabold text-[#FAF3DF]">SEABRAND AI</span>
+              Developed By{" "}
+              <a
+                href="https://seabrand.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-extrabold text-[#FAF3DF] hover:text-white transition-colors"
+              >
+                SEABRAND AI
+              </a>
             </p>
           </div>
         </div>

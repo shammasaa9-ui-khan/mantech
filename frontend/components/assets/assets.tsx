@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -49,7 +49,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "HEAVY DRILLING MACHINERY",
     description:
       "High-thrust horizontal directional drilling rig equipped for complex geological formations and long-distance crossings.",
-    image: "/images/assets/asset-1.jpg",
+    image: "/images/assets/asset-1.webp",
   },
   {
     id: 2,
@@ -58,7 +58,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "HEAVY DRILLING MACHINERY",
     description:
       "All-terrain horizontal directional drilling system engineered for hard rock and challenging ground conditions.",
-    image: "/images/assets/asset-2.jpg",
+    image: "/images/assets/asset-2.webp",
   },
   {
     id: 3,
@@ -67,7 +67,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "HEAVY DRILLING MACHINERY",
     description:
       "Versatile mid-size all-terrain directional drill delivering high torque and precision in urban and rocky strata.",
-    image: "/images/assets/asset-3.jpg",
+    image: "/images/assets/asset-3.webp",
   },
   {
     id: 4,
@@ -76,7 +76,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "PIPELINE INSTALLATION UNITS",
     description:
       "Hydraulic butt fusion welding system for high-integrity, leak-free HDPE pipeline jointing up to large diameters.",
-    image: "/images/assets/asset-4.jpg",
+    image: "/images/assets/asset-4.webp",
   },
   {
     id: 5,
@@ -85,7 +85,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "SITE PREPARATION & EARTHWORKS",
     description:
       "Heavy-duty rock bits, tri-cone cutters, and hole-opening reamers built for maximum penetration and durability.",
-    image: "/images/assets/asset-5.jpg",
+    image: "/images/assets/asset-5.webp",
   },
   {
     id: 6,
@@ -94,7 +94,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "HEAVY DRILLING MACHINERY",
     description:
       "Pneumatic DTH hammer and hard-rock directional drilling assembly for extreme bedrock crossings.",
-    image: "/images/assets/asset-6.jpg",
+    image: "/images/assets/asset-6.webp",
   },
   {
     id: 7,
@@ -103,7 +103,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "FLUID MANAGEMENT & RECYCLING",
     description:
       "High-capacity Ditch Witch bentonite mud mixing and fluid management plant for clean, eco-friendly operations.",
-    image: "/images/assets/asset-7.jpg",
+    image: "/images/assets/asset-7.webp",
   },
   {
     id: 8,
@@ -112,7 +112,7 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "NAVIGATION & PRECISION TOOLS",
     description:
       "Advanced electromagnetic walk-over locating and telemetry system for millimeter-precise bore tracking.",
-    image: "/images/assets/asset-8.jpg",
+    image: "/images/assets/asset-8.webp",
   },
   {
     id: 9,
@@ -121,17 +121,42 @@ const UPLOADED_ASSETS: AssetItem[] = [
     category: "SITE PREPARATION & EARTHWORKS",
     description:
       "Heavy-duty fluted and barrel reamers engineered for efficient borehole enlargement and pullback stability.",
-    image: "/images/assets/asset-9.jpg",
+    image: "/images/assets/asset-9.webp",
   },
 ];
 
 export default function AssetsPageSection() {
+  const [assetsList, setAssetsList] = useState<AssetItem[]>(UPLOADED_ASSETS);
   const [activeFilter, setActiveFilter] = useState<FilterId>("all");
   const [selectedAsset, setSelectedAsset] = useState<AssetItem | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/assets")
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json.success && Array.isArray(json.data) && json.data.length > 0) {
+          setAssetsList(
+            json.data.map((item: AssetItem & { _id?: string }, idx: number) => ({
+              id: idx + 1,
+              number: item.number || String(idx + 1).padStart(2, "0"),
+              title: item.title,
+              category: item.category,
+              description: item.description,
+              image: item.image,
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const filteredAssets = useMemo(
-    () => UPLOADED_ASSETS.filter((item) => matchesFilter(item, activeFilter)),
-    [activeFilter]
+    () => assetsList.filter((item) => matchesFilter(item, activeFilter)),
+    [assetsList, activeFilter]
   );
 
   return (

@@ -23,7 +23,7 @@ export default function Projects({
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#F7FAF9] text-[#083C2F] py-16 sm:py-20 lg:py-24 overflow-x-clip"
+      className="relative w-full bg-[#FAF3DF] text-[#083C2F] py-16 sm:py-20 lg:py-24 overflow-x-clip"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
